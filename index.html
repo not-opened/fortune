@@ -724,7 +724,24 @@
       min-width: 0;
       word-break: keep-all;
     }
-    .lucky-item.lucky-wide { grid-column: 1 / -1; }
+    .lucky-time .lucky-v { display: block; overflow-wrap: anywhere; }
+    .lucky-lotto .lucky-k { word-break: normal; }
+    .lucky-lotto-balls {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1.65rem));
+      gap: 4px; margin: 4px 0 2px;
+    }
+    .lucky-lotto-ball {
+      display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%;
+      background: var(--accent-soft); border: 1px solid var(--border);
+      color: var(--text); font-size: .76rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .lucky-lotto-note { font-size: .72rem; line-height: 1.45; color: var(--text-muted); word-break: normal; }
+    @media (min-width: 520px) {
+      .lucky-lotto-balls { grid-template-columns: repeat(6, minmax(0, 1.65rem)); }
+    }
+    @media (max-width: 340px) {
+      .lucky-time .lucky-v { font-size: .8rem; }
+    }
     .lucky-k { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }
     .lucky-v { font-size: 0.92rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; min-width: 0; }
     .lucky-v .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); flex: 0 0 auto; }
@@ -1742,6 +1759,21 @@
       };
     }
 
+    // Date-only deterministic draw for entertainment. No birth data, storage, or network.
+    function dailyLottoNumbers(dateKey) {
+      let state = 2166136261;
+      for (const ch of 'notopened-lotto:' + dateKey) {
+        state = Math.imul(state ^ ch.charCodeAt(0), 16777619) >>> 0;
+      }
+      const pool = Array.from({ length: 45 }, (_, i) => i + 1);
+      for (let i = 0; i < 6; i++) {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        const j = i + Math.floor(state / 4294967296 * (pool.length - i));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 6).sort((a, b) => a - b);
+    }
+
     function buildLuckyReport(offsetDays) {
       const today = luckyToday(offsetDays || 0);
       const userDayStem = (currentSajuData && currentSajuData.pillars && currentSajuData.pillars[2] && currentSajuData.pillars[2].s >= 0)
@@ -1761,6 +1793,7 @@
         fillEl,
         dayStemName: STEMS[today.stem].slice(0, 1),
         color, number, dir, food, hourLabel, score,
+        lotto: dailyLottoNumbers(today.key),
         dirHint: LUCKY_DIR_HINTS[dir] || '',
         tip: LUCKY_EL_TIP[today.el] || ''
       };
@@ -1785,10 +1818,13 @@
         { k: '🔢 행운 숫자', v: String(L.number) },
         { k: '🧭 행운 방위', v: `${L.dir} · ${L.dirHint}` },
         { k: '🍽️ 추천 음식', v: L.food },
-        { k: '⏰ 행운의 시간', v: L.hourLabel, wide: true }
+        { k: '⏰ 행운의 시간', v: L.hourLabel, time: true }
       ];
-      grid.innerHTML = items.map(it => `<div class="lucky-item${it.wide ? ' lucky-wide' : ''}"><span class="lucky-k">${it.k}</span>`
-        + `<span class="lucky-v">${it.swatch ? `<span class="swatch" style="background:${it.swatch}"></span>` : ''}${it.v}</span></div>`).join('');
+      grid.innerHTML = items.map(it => `<div class="lucky-item${it.time ? ' lucky-time' : ''}"><span class="lucky-k">${it.k}</span>`
+        + `<span class="lucky-v">${it.swatch ? `<span class="swatch" style="background:${it.swatch}"></span>` : ''}${it.v}</span></div>`).join('')
+        + `<div class="lucky-item lucky-lotto"><span class="lucky-k">🎱 ${offset ? '내일' : '오늘'}의 행운 로또 번호</span>`
+        + `<div class="lucky-lotto-balls">${L.lotto.map(n => `<span class="lucky-lotto-ball">${n}</span>`).join('')}</div>`
+        + '<span class="lucky-lotto-note">재미로 보는 번호예요. 당첨을 예측하지 않아요.</span></div>';
       const tip = document.getElementById('luckyTip');
       if (tip) tip.textContent = `💡 ${L.tip}`;
       return L;
