@@ -650,6 +650,8 @@
       line-height: 1.2;
       white-space: nowrap;
     }
+    .lucky-share-actions { flex-wrap: wrap; }
+    #shareLuckyLinkBtn { flex: 1 0 100%; min-height: 44px; }
     .btn-save-img { background: #120826; color: var(--text); border-color: var(--violet); }
     .btn-save-img:active { background: rgba(167, 139, 250, 0.18); }
     .footer a { color: var(--accent); font-weight: 700; }
@@ -919,9 +921,10 @@
         <div class="row" style="margin-bottom:8px;">
           <button type="button" class="btn btn-secondary" id="luckyTomorrowBtn" style="flex:1;font-size:0.82rem;">내일 행운 미리보기 →</button>
         </div>
-        <div class="share-actions">
+        <div class="share-actions lucky-share-actions">
           <button type="button" class="btn btn-share" id="shareLuckyBtn">📤 행운 카드 공유</button>
           <button type="button" class="btn btn-save-img" id="saveLuckyImgBtn">🖼️ 행운 카드 저장</button>
+          <button type="button" class="btn btn-share" id="shareLuckyLinkBtn">🔗 오늘의 행운 링크 공유</button>
         </div>
       </div>
 
@@ -4087,6 +4090,12 @@
           if (!L) return;
           const text = `오늘의 행운 리포트 (${L.dateLabel}) — 행운 지수 ${L.score}점, 행운 컬러 ${L.color.name}, 행운 숫자 ${L.number}, 행운 방위 ${L.dir}, 추천 음식 ${L.food}, 행운의 시간 ${L.hourLabel}. ${L.tip}`;
           triggerKakaoStyleShare('notopened 오늘의 행운 카드', text, buildShareUrl({ tab: 'saju' }) + '#luckyCard', fortuneCardSpec('lucky'));
+        });
+
+        const shareLuckyLink = document.getElementById('shareLuckyLinkBtn');
+        if (shareLuckyLink) shareLuckyLink.addEventListener('click', () => {
+          // Share the public view only, never the sender's inputs or results.
+          triggerKakaoStyleShare('notopened 오늘의 행운', '오늘의 행운을 확인해 보세요.', CANONICAL_URL + '?tab=saju#luckyCard');
         });
 
         const todayBtn = document.getElementById('todayAutoBtn');
