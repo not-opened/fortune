@@ -650,8 +650,17 @@
       line-height: 1.2;
       white-space: nowrap;
     }
-    .lucky-share-actions { flex-wrap: wrap; }
-    #shareLuckyLinkBtn { flex: 1 0 100%; min-height: 44px; }
+    .lucky-next-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .lucky-next-actions .btn {
+      margin: 0; min-height: 44px; min-width: 0; padding: 8px 6px;
+      font-size: .82rem; line-height: 1.35; white-space: normal;
+    }
+    .lucky-share-actions .btn { min-height: 44px; }
+    .web-shortcuts summary { cursor: pointer; padding: 8px 0; min-height: 44px; font-size: .86rem; color: var(--muted); }
+    .web-shortcuts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .btn-save-img { background: #120826; color: var(--text); border-color: var(--violet); }
     .btn-save-img:active { background: rgba(167, 139, 250, 0.18); }
     .footer a { color: var(--accent); font-weight: 700; }
@@ -918,13 +927,13 @@
         </div>
         <div class="lucky-grid" id="luckyGrid"></div>
         <p class="lucky-tip" id="luckyTip"></p>
-        <div class="row" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-secondary" id="luckyTomorrowBtn" style="flex:1;font-size:0.82rem;">내일 행운 미리보기 →</button>
+        <div class="lucky-next-actions" role="group" aria-label="행운 리포트 이어보기">
+          <button type="button" class="btn btn-primary" id="luckyTomorrowBtn">내일 행운 미리보기 →</button>
+          <button type="button" class="btn btn-share" id="shareLuckyLinkBtn">🔗 오늘의 행운 링크 공유</button>
         </div>
-        <div class="share-actions lucky-share-actions">
+        <div class="share-actions lucky-share-actions" role="group" aria-label="행운 카드 이미지">
           <button type="button" class="btn btn-share" id="shareLuckyBtn">📤 행운 카드 공유</button>
           <button type="button" class="btn btn-save-img" id="saveLuckyImgBtn">🖼️ 행운 카드 저장</button>
-          <button type="button" class="btn btn-share" id="shareLuckyLinkBtn">🔗 오늘의 행운 링크 공유</button>
         </div>
       </div>
 
@@ -1232,8 +1241,8 @@
       </div>
     </section>
 
-    <nav class="web-shortcuts" aria-label="notopened 다른 무료 웹 콘텐츠">
-      <h3>🎲 notopened 다른 무료 웹 콘텐츠</h3>
+    <details class="web-shortcuts" id="fortuneWebShortcuts" open>
+      <summary>🎲 낫오픈드의 다른 무료 콘텐츠 보기</summary>
       <div class="web-shortcut-row">
         <a class="web-shortcut" href="https://notopened.com/quiz/" rel="noopener">
           <span>🧩 30초 상식 퀴즈<small>가입 없이 바로 푸는 데일리 퀴즈</small></span>
@@ -1244,7 +1253,7 @@
           <span class="go">바로가기 →</span>
         </a>
       </div>
-    </nav>
+    </details>
 
     <section class="affiliate-section" id="affiliateSection" aria-label="쿠팡 파트너스 추천 상품" hidden>
       <div class="coupang-wrap" id="coupangWrap">
@@ -1431,6 +1440,17 @@
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('panel' + key.charAt(0).toUpperCase() + key.slice(1));
       if (target) target.classList.add('active');
+      updateFortuneShortcuts();
+    }
+
+    function updateFortuneShortcuts() {
+      const shortcuts = document.getElementById('fortuneWebShortcuts');
+      if (!shortcuts) return;
+      const focused = !!document.querySelector('#panelSaju.active #sajuViewLucky:not([hidden])');
+      const mode = focused ? 'lucky' : 'default';
+      if (shortcuts.dataset.view === mode) return;
+      shortcuts.dataset.view = mode;
+      shortcuts.open = !focused;
     }
 
     function showSajuVisitDialog(savedInput) {
@@ -1511,6 +1531,7 @@
           panels[i].hidden = i !== index;
         });
         if (focus) tabs[index].focus();
+        updateFortuneShortcuts();
       };
       const fromUrl = (isInitial) => {
         const hash = window.location.hash;
