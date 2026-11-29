@@ -1719,7 +1719,9 @@
 
     /* ---------- 오늘의 행운 리포트 (오늘 날짜 + 일간) ---------- */
     let currentLucky = null;
+    let displayedLucky = null;
     let luckyOffset = 0;
+    const LUCKY_LOTTO_NOTE = '재미로 보는 번호예요. 당첨을 예측하지 않아요.';
 
     const LUCKY_COLOR_BY_EL = {
       '木': [{ name: '연두빛', hex: '#4ade80' }, { name: '청록빛', hex: '#2dd4bf' }],
@@ -1797,6 +1799,7 @@
         dayStemName: STEMS[today.stem].slice(0, 1),
         color, number, dir, food, hourLabel, score,
         lotto: dailyLottoNumbers(today.key),
+        isTomorrow: offsetDays === 1,
         dirHint: LUCKY_DIR_HINTS[dir] || '',
         tip: LUCKY_EL_TIP[today.el] || ''
       };
@@ -1807,6 +1810,7 @@
       const grid = document.getElementById('luckyGrid');
       if (!grid) return;
       const L = buildLuckyReport(offset);
+      displayedLucky = L;
       if (!offset) currentLucky = L;
       const badge = document.getElementById('luckyDateBadge');
       if (badge) badge.textContent = offset ? `내일 ${L.dateLabel}` : L.dateLabel;
@@ -1827,7 +1831,7 @@
         + `<span class="lucky-v">${it.swatch ? `<span class="swatch" style="background:${it.swatch}"></span>` : ''}${it.v}</span></div>`).join('')
         + `<div class="lucky-item lucky-lotto"><span class="lucky-k">🎱 ${offset ? '내일' : '오늘'}의 행운 로또 번호</span>`
         + `<div class="lucky-lotto-balls">${L.lotto.map(n => `<span class="lucky-lotto-ball">${n}</span>`).join('')}</div>`
-        + '<span class="lucky-lotto-note">재미로 보는 번호예요. 당첨을 예측하지 않아요.</span></div>';
+        + `<span class="lucky-lotto-note">${LUCKY_LOTTO_NOTE}</span></div>`;
       const tip = document.getElementById('luckyTip');
       if (tip) tip.textContent = `💡 ${L.tip}`;
       return L;
@@ -3890,11 +3894,12 @@
         };
       }
       if (kind === 'lucky') {
-        const L = currentLucky || renderLuckyReport();
+        const L = displayedLucky || renderLuckyReport(luckyOffset);
         if (!L) return null;
+        const day = L.isTomorrow ? '내일' : '오늘';
         return {
           filename: 'notopened-lucky.png',
-          kicker: '오늘의 행운',
+          kicker: `${day}의 행운`,
           title: `${L.dateLabel} 행운 리포트`,
           score: `행운 지수 ${L.score}점 · 행운 숫자 ${L.number}`,
           lines: [
@@ -3902,7 +3907,9 @@
             { label: '행운 방위', text: `${L.dir} · ${L.dirHint}` },
             { label: '추천 음식', text: L.food },
             { label: '행운의 시간', text: L.hourLabel },
-            { label: '오늘의 한마디', text: L.tip }
+            { label: `${day}의 행운 로또 번호`, text: L.lotto.join(' · ') },
+            { text: LUCKY_LOTTO_NOTE },
+            { label: `${day}의 한마디`, text: L.tip }
           ].filter(item => item.text)
         };
       }
@@ -4086,10 +4093,11 @@
 
         const shareLucky = document.getElementById('shareLuckyBtn');
         if (shareLucky) shareLucky.addEventListener('click', () => {
-          const L = currentLucky || renderLuckyReport();
+          const L = displayedLucky || renderLuckyReport(luckyOffset);
           if (!L) return;
-          const text = `오늘의 행운 리포트 (${L.dateLabel}) — 행운 지수 ${L.score}점, 행운 컬러 ${L.color.name}, 행운 숫자 ${L.number}, 행운 방위 ${L.dir}, 추천 음식 ${L.food}, 행운의 시간 ${L.hourLabel}. ${L.tip}`;
-          triggerKakaoStyleShare('notopened 오늘의 행운 카드', text, buildShareUrl({ tab: 'saju' }) + '#luckyCard', fortuneCardSpec('lucky'));
+          const day = L.isTomorrow ? '내일' : '오늘';
+          const text = `${day}의 행운 리포트 (${L.dateLabel}) — 행운 지수 ${L.score}점, 행운 컬러 ${L.color.name}, 행운 숫자 ${L.number}, 행운 방위 ${L.dir}, 추천 음식 ${L.food}, 행운의 시간 ${L.hourLabel}. ${L.tip}\n${day}의 행운 로또 번호: ${L.lotto.join(' · ')}. ${LUCKY_LOTTO_NOTE}`;
+          triggerKakaoStyleShare(`notopened ${day}의 행운 카드`, text, buildShareUrl({ tab: 'saju' }) + '#luckyCard', fortuneCardSpec('lucky'));
         });
 
         const shareLuckyLink = document.getElementById('shareLuckyLinkBtn');
