@@ -999,7 +999,7 @@
         <div class="lucky-week-actions">
           <button type="button" class="btn btn-share" id="shareLuckyWeekBtn">💌 이번 주 최고 길일 친구에게 알려주기</button>
         </div>
-        <p class="sub-note" id="luckyWeekNote">날짜를 누르면 그날의 행운 리포트가 위에 열려요. 공유 링크에는 생년월일이 담기지 않고, 방문 표시와 입력값은 이 브라우저에만 저장되며 점수는 오락·참고용입니다.</p>
+        <p class="sub-note" id="luckyWeekNote">날짜마다 그날의 일진(60갑자)과 오행이 달라 지수도 다르게 나와요. 날짜를 누르면 그날의 행운 리포트가 위에 열려요. 공유 링크에는 생년월일이 담기지 않고, 방문 표시와 입력값은 이 브라우저에만 저장되며 점수는 오락·참고용입니다.</p>
       </div>
 
       </div>
@@ -1845,11 +1845,45 @@
       const wd = ['일', '월', '화', '수', '목', '금', '토'][target.getUTCDay()];
       const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const todaySaju = computeLocalSaju(key, -1);
+      const dayPillar = todaySaju && todaySaju.pillars[2] ? todaySaju.pillars[2] : { s: 0, b: 0 };
+      const idx60 = ((10 + Math.round((target - Date.UTC(1900, 0, 1)) / 86400000)) % 60 + 60) % 60;
       return {
         key, label: `${m}월 ${d}일 (${wd})`, day: d,
-        stem: todaySaju && todaySaju.pillars[2] ? todaySaju.pillars[2].s : 0,
-        el: todaySaju ? STEM_EL[todaySaju.pillars[2].s] : '土'
+        stem: dayPillar.s, branch: dayPillar.b, idx60,
+        ganji: STEMS[dayPillar.s].slice(0, 1) + BRANCHES[dayPillar.b].slice(0, 1),
+        ganjiHan: STEMS[dayPillar.s].slice(2, 3) + BRANCHES[dayPillar.b].slice(2, 3),
+        el: STEM_EL[dayPillar.s]
       };
+    }
+
+    /* 오행 상생(목→화→토→금→수→목)과 상극(목→토→수→화→금→목) */
+    const EL_GEN = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '木' };
+    const EL_KE = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };
+
+    /* 그날 기운(dayEl)이 내게 얼마나 도움이 되는지: 같은 기운·생해 줌 3, 기운을 써서 흐르는 날 2, 상극 0 */
+    function luckyElAffinity(dayEl, targetEl) {
+      if (!dayEl || !targetEl) return 1;
+      if (dayEl === targetEl || EL_GEN[dayEl] === targetEl) return 3;
+      if (EL_GEN[targetEl] === dayEl) return 2;
+      return EL_KE[dayEl] === targetEl || EL_KE[targetEl] === dayEl ? 0 : 1;
+    }
+
+    /* 날짜 문자열용 고정 해시 (FNV-1a). 같은 문자열이면 언제나 같은 값 */
+    function luckyHash(text) {
+      let state = 2166136261;
+      for (const ch of String(text)) state = Math.imul(state ^ ch.charCodeAt(0), 16777619) >>> 0;
+      return state;
+    }
+
+    /* 행운 지수: 그날의 일진(60갑자) 순환 + 그날 오행과 내 일간·부족한 오행의 관계 + 날짜 해시를 함께 반영합니다.
+       그래서 요일이 같아도 날짜가 다르면 점수가 달라지고, 같은 날짜·같은 사주에서는 언제나 같은 점수가 나옵니다. */
+    function luckyScoreFor(info, userDayStem, fillEl) {
+      const userEl = STEM_EL[userDayStem] || info.el;
+      const fillBonus = luckyElAffinity(info.el, fillEl) * 2; // 0~6
+      const selfBonus = luckyElAffinity(info.el, userEl);     // 0~3
+      const cycle = info.idx60 % 4;                           // 0~3 (60갑자 일진 순환)
+      const noise = luckyHash(`notopened-lucky:${info.key}:${userDayStem}`) % 33; // 0~32
+      return 55 + ((fillBonus + selfBonus + cycle + noise) % 44);
     }
 
     // Date-only deterministic draw for entertainment. No birth data, storage, or network.
@@ -1879,12 +1913,13 @@
       const food = LUCKY_FOODS[(today.stem * 5 + userDayStem + today.day) % LUCKY_FOODS.length];
       const hourIdx = (today.stem * 2 + userDayStem * 3 + today.day) % 12;
       const hourLabel = `${BRANCHES[hourIdx].slice(0, 1)}시 (${LUCKY_HOUR_RANGES[hourIdx]})`;
-      const score = 55 + ((today.stem * 7 + userDayStem * 5 + today.day * 3) % 45);
+      const score = luckyScoreFor(today, userDayStem, fillEl);
       return {
         dateLabel: today.label,
         todayEl: today.el,
         fillEl,
-        dayStemName: STEMS[today.stem].slice(0, 1),
+        dayGanji: today.ganji,
+        dayGanjiHan: today.ganjiHan,
         color, number, dir, food, hourLabel, score,
         lotto: dailyLottoNumbers(today.key),
         isTomorrow: offsetDays === 1,
@@ -1908,7 +1943,7 @@
       const scoreLabel = document.getElementById('luckyScoreLabel');
       if (scoreLabel) scoreLabel.textContent = `🍀 ${word}의 행운 지수`;
       const basis = document.getElementById('luckyBasis');
-      if (basis) basis.textContent = `${word}(${L.dateLabel})은 ${L.dayStemName}일 · ${L.todayEl} 기운의 날. 부족한 ${L.fillEl} 기운을 보태는 행운입니다.`;
+      if (basis) basis.textContent = `${word}(${L.dateLabel})은 ${L.dayGanji}일(${L.dayGanjiHan}日) · ${L.todayEl} 기운의 날. 부족한 ${L.fillEl} 기운을 보태는 행운입니다.`;
       const scoreEl = document.getElementById('luckyScoreNum');
       if (scoreEl) scoreEl.textContent = String(L.score);
       const barEl = document.getElementById('luckyBarFill');
