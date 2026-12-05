@@ -531,8 +531,11 @@
       background: #ffffff;
       border-radius: 12px;
       border: 1px solid var(--border);
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
     }
-    .coupang-slot { transform-origin: top left; }
+    .coupang-slot { margin-left: auto; margin-right: auto; transform-origin: top left; }
     .affiliate-note { font-size: 0.68rem; color: var(--muted); line-height: 1.45; margin-top: 6px; text-align: left; }
 
     .toast {
@@ -831,10 +834,14 @@
   .nav-tab.saju-view-tab{padding:6px 3px}
   .saju-actions{gap:6px}
   .saju-visit{max-height:calc(100dvh - 24px);overflow:auto}
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
 }
 @media(min-width:680px){.card{padding:20px}.header p{font-size:.95rem}}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<link rel="stylesheet" href="/fortune/trust-footer.css">
 </head>
 <body>
   <main class="container">
@@ -1337,7 +1344,6 @@
       <p>notopened AI ENTERPRISE · 사주 · 꿈풀이 · MBTI 궁합 무료 서비스</p>
       <p>운세 계산은 기기 안에서만 이뤄지고 입력값은 서버로 전송되지 않습니다. 하단 제휴 배너는 쿠팡 파트너스 활동입니다.</p>
       <p>엔터테인먼트·참고용 결과이며 의학·법률·재무 자문을 대체하지 않습니다.</p>
-      <p><a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">notopened YouTube 채널</a></p>
     </footer>
   </main>
 
@@ -4538,5 +4544,18 @@
     } catch (e) { /* 배너를 그리지 못하면 영역도 숨김 유지 */ }
   })();
   </script>
+<!-- notopened 표준 신뢰 푸터 (4종) -->
+<footer class="trust-footer" aria-label="사이트 신뢰 안내">
+  <nav aria-label="사이트 안내">
+    <a href="/about/">소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="공식 채널">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 @notopened</a>
+    <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+  </nav>
+</footer>
 </body>
 </html>
