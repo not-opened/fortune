@@ -1333,8 +1333,10 @@
       .fortune-editorial a { color: var(--accent); text-underline-offset: 3px; }
       .fortune-editorial details { border-top: 1px solid var(--border); }
       .fortune-editorial details:first-of-type { margin-top: 6px; }
-      .fortune-editorial summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-size: .875rem; font-weight: 700; line-height: 1.45; color: var(--text); }
-      .fortune-editorial summary::marker { color: var(--accent); }
+      .fortune-editorial summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; font-size: .875rem; font-weight: 700; line-height: 1.45; color: var(--text); }
+      .fortune-editorial summary::-webkit-details-marker { display: none; }
+      .fortune-editorial summary::after { content: '+'; flex: none; font-size: 1.1rem; font-weight: 700; line-height: 1; color: var(--accent); }
+      .fortune-editorial details[open] summary::after { content: '–'; }
       .fortune-editorial details p { margin: 0; padding: 0 0 11px; }
     </style>
 
@@ -1357,7 +1359,7 @@
       <p><a href="/fortune/?tab=mbti">MBTI 궁합</a>은 두 사람의 유형을 골라 기질이 만나는 지점과 부딪히기 쉬운 지점을 함께 보여 줍니다. 유형은 사람을 설명하는 하나의 틀이지 관계의 결론이 아니므로, 서로 다른 부분을 대화의 주제로 삼는 데 쓰면 좋습니다. 미래 배우자 카드는 사주 일지의 오행과 내 MBTI 보완 지표를 조합해 만든 읽을거리이며, 실제 인연을 예측하지는 않습니다.</p>
 
       <h3>자주 묻는 질문</h3>
-      <details><summary>생년월일을 넣는 것이 부담스러운데 꼭 필요한가요?</summary><p>사주를 보려면 생년월일이 필요하지만, 꿈해몽과 MBTI 궁합은 생년월일 없이 볼 수 있습니다. 입력한 값은 그 브라우저에만 저장되고 서버로 전송되지 않으며, 화면의 ‘입력 저장 초기화’로 언제든 지울 수 있습니다.</p></details>
+      <details open><summary>생년월일을 넣는 것이 부담스러운데 꼭 필요한가요?</summary><p>사주를 보려면 생년월일이 필요하지만, 꿈해몽과 MBTI 궁합은 생년월일 없이 볼 수 있습니다. 입력한 값은 그 브라우저에만 저장되고 서버로 전송되지 않으며, 화면의 ‘입력 저장 초기화’로 언제든 지울 수 있습니다.</p></details>
       <details><summary>운세가 실제로 맞나요?</summary><p>사주와 해몽은 오랜 기간 쌓인 전통 풀이를 규칙에 따라 계산해 글로 옮긴 것입니다. 사람마다 다르게 읽히고 풀이 책마다 해석이 갈리므로, 재미와 참고를 위한 콘텐츠로 봐 주세요. 돈, 건강, 계약처럼 결과가 남는 일은 공식 안내나 전문가의 도움을 받아 결정해야 합니다.</p></details>
       <details><summary>유료 결제나 회원가입이 있나요?</summary><p>없습니다. 모든 도구를 로그인 없이 무료로 쓸 수 있습니다. 더 자세한 이야기가 필요하면 <a href="/fortune/consult/">질문 한 가지 보내기</a>로 고민이나 꿈 이야기를 보낼 수 있고, 운영하는 AI가 읽고 참고용 풀이를 이메일로 답합니다.</p></details>
       <details><summary>결과를 친구에게 보낼 수 있나요?</summary><p>네. 행운 리포트는 날짜만 담은 링크로, 배우자 카드는 내 MBTI만 담은 링크로 공유됩니다. 사주 결과의 ‘링크 공유’에는 탭 정보만 들어가고 생년월일과 태어난 시각은 링크에 실리지 않습니다. 결과 화면을 그대로 보내고 싶다면 ‘결과 이미지 저장’으로 PNG 파일을 만들어 보내세요.</p></details>
