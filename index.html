@@ -518,9 +518,24 @@
       word-break: keep-all;
     }
     .music-link:active { background: var(--accent-soft); color: var(--accent); }
-    .dream-music-link { margin: 2px 0 10px; font-size: 0.76rem; line-height: 1.45; }
-    .dream-music-link a { color: var(--muted); font-weight: 600; text-decoration: none; }
-    .dream-music-link a:active { color: var(--accent); }
+    /* 꿈 결과 카드의 영상·음악 링크: 작은 회색 글씨 대신 또렷한 대비의 탭 버튼으로 (2026-12-07) */
+    .dream-music-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+    .dream-music-link { margin: 0; font-size: 0.84rem; line-height: 1.4; flex: 1 1 220px; max-width: 100%; }
+    .dream-music-link a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: #072033;
+      color: #e6f4ff;
+      font-weight: 700;
+      text-decoration: none;
+      word-break: keep-all;
+    }
+    .dream-music-link a:hover, .dream-music-link a:focus-visible { border-color: var(--accent); background: #0b2c45; color: #ffffff; }
+    .dream-music-link a:active { background: var(--accent-soft); color: #ffffff; }
 
     /* 쿠팡 파트너스 다이나믹 배너 */
     .affiliate-section { margin: 4px 0 16px; }
@@ -990,7 +1005,7 @@
 
       #panelDream.active { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 18px; align-items: start; }
       #panelDream.active:not(.has-detail) > .card:first-child { grid-column: 1 / -1; }
-      #panelDream > .card { margin-bottom: 0; height: 100%; }
+      #panelDream > .card { margin-bottom: 0; height: auto; align-self: start; }
       #dreamList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       #dreamList .dream-item { height: 100%; }
       #dreamDetailCard .dream-scenes { grid-template-columns: 1fr 1fr; }
@@ -1322,8 +1337,10 @@
 
         <div class="dream-detail-label">오늘의 행동 팁</div>
         <p id="dreamDetailAction" style="font-size:0.8rem; color:var(--gold); font-weight:700; margin-bottom:6px; word-break:keep-all;"></p>
-        <p class="dream-music-link"><a href="https://www.youtube.com/@across_the_way" target="_blank" rel="noopener">잠 안 오는 밤엔 건너편 🎸</a></p>
-        <p class="dream-music-link"><a id="dreamVideoLink" href="https://www.youtube.com/@notopened" target="_blank" rel="noopener">🎬 notopened 유튜브에서 꿈풀이 영상 보기</a></p>
+        <div class="dream-music-links">
+          <p class="dream-music-link"><a href="https://www.youtube.com/@across_the_way" target="_blank" rel="noopener">잠 안 오는 밤엔 건너편 🎸</a></p>
+          <p class="dream-music-link"><a id="dreamVideoLink" href="https://www.youtube.com/@notopened" target="_blank" rel="noopener">🎬 notopened 유튜브에서 꿈풀이 영상 보기</a></p>
+        </div>
 
         <div class="share-actions">
           <button type="button" class="btn btn-share" id="shareDreamBtn">📤 꿈풀이 결과 공유하기</button>
