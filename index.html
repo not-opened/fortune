@@ -1421,6 +1421,10 @@
 
   <script>
     const IS_LIVE_ADS_APPROVED = false;
+    /* 첫 방문 환영 팝업('처음 오셨군요!')과 복귀 방문의 전면 모달을 자동으로 열지 여부.
+       애드센스 심사 기간에는 사이트 진입 즉시 뜨는 전면 모달이 심사에 불리하므로 false로 둡니다.
+       심사 통과 후 이 값을 true로 바꾸면 원래 동작(첫 방문 1회 환영 팝업, 저장된 사주가 있으면 오늘의 행운 팝업)이 그대로 돌아옵니다. */
+    const SHOW_SAJU_VISIT_POPUP = false;
     const CANONICAL_URL = 'https://notopened.com/fortune/';
     const BASE_SHARE_URL = (typeof window !== 'undefined' && window.location && window.location.protocol.startsWith('http'))
       ? (window.location.origin + window.location.pathname)
@@ -1585,6 +1589,8 @@
     }
 
     function showSajuVisitDialog(savedInput) {
+      /* 심사 기간 비활성화: SHOW_SAJU_VISIT_POPUP이 false인 동안에는 어떤 경우에도 자동으로 열지 않습니다. */
+      if (!SHOW_SAJU_VISIT_POPUP) return;
       const dialog = document.getElementById('sajuVisitDialog');
       if (!dialog || typeof dialog.showModal !== 'function') return;
       const params = new URLSearchParams(window.location.search);
