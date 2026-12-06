@@ -994,7 +994,7 @@
       <!-- 행운 리포트에서 유튜브 꿈풀이 영상으로 이어지는 동선 -->
       <div class="music-card" id="luckyYtCard" aria-label="영상으로 더 보기">
         <h2>🎬 영상으로 더 보기</h2>
-        <a class="music-link" href="https://www.youtube.com/watch?v=OvqIrCGrt1w&amp;list=PLOQ3Fes4tn8Q" target="_blank" rel="noopener noreferrer">🌙 꿈풀이 영상 모음 — 이빨·뱀·돈꿈 해몽</a>
+        <a class="music-link" href="https://www.youtube.com/playlist?list=PLOQ3Fes4tn8Q" target="_blank" rel="noopener noreferrer">🌙 꿈풀이 영상 모음 — 이빨 빠지는 꿈 해몽</a>
         <a class="music-link" href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">📺 notopened 유튜브 채널 — 새 영상 보러가기</a>
       </div>
 
@@ -1121,7 +1121,7 @@
         <div class="dream-detail-label">오늘의 행동 팁</div>
         <p id="dreamDetailAction" style="font-size:0.8rem; color:var(--gold); font-weight:700; margin-bottom:6px; word-break:keep-all;"></p>
         <p class="dream-music-link"><a href="https://www.youtube.com/@across_the_way" target="_blank" rel="noopener">잠 안 오는 밤엔 건너편 🎸</a></p>
-        <p class="dream-music-link"><a href="https://www.youtube.com/watch?v=OvqIrCGrt1w&amp;list=PLOQ3Fes4tn8Q" target="_blank" rel="noopener">🎬 이 꿈과 같은 꿈풀이 영상 보기</a></p>
+        <p class="dream-music-link"><a id="dreamVideoLink" href="https://www.youtube.com/@notopened" target="_blank" rel="noopener">🎬 notopened 유튜브에서 꿈풀이 영상 보기</a></p>
 
         <div class="share-actions">
           <button type="button" class="btn btn-share" id="shareDreamBtn">📤 꿈풀이 결과 공유하기</button>
@@ -2500,6 +2500,26 @@
 
     const DREAM_GUIDE_SLUGS = {"d01":"pig","d02":"dragon","d03":"snake","d04":"tiger","d05":"dog","d06":"cat","d07":"water","d08":"fire","d09":"mountain","d10":"rain","d11":"money","d12":"poop","d13":"ancestor","d14":"partner","d15":"baby","d16":"friend","d17":"celebrity","d18":"stranger","d19":"flying","d20":"falling","d21":"chase","d22":"exam","d23":"crying","d24":"laughing","d25":"teeth","d26":"house","d27":"driving","d28":"lost","d29":"key","d30":"mirror","d31":"hair","d32":"blood","d33":"nails","d34":"birth","d35":"wedding","d36":"parents","d37":"ghost","d38":"death","d39":"drowning","d40":"bridge","d41":"door","d42":"stairs","d43":"insects","d44":"bird","d45":"fish","d46":"rat","d47":"food","d48":"fruit","d49":"turtle","d50":"cow","d51":"horse","d52":"butterfly","d53":"whale","d54":"frog","d55":"lottery","d56":"snow","d57":"flood","d58":"earthquake","d59":"flower","d60":"tree","d61":"taemong","d62":"shoes","d63":"phone","d64":"wallet","d65":"knife","d66":"car-accident","d67":"temple","d68":"train"};
 
+    /* 꿈 주제와 실제로 맞는 유튜브 영상만 연결한다.
+       지금 @notopened 꿈풀이 영상은 '이빨 빠지는 꿈' 1편과 그 재생목록뿐이므로,
+       이빨 꿈(d25)에서만 영상으로 보내고 나머지 꿈은 채널로 보낸다. */
+    const DREAM_VIDEOS = {
+      d25: { video: 'OvqIrCGrt1w', list: 'PLOQ3Fes4tn8Q', label: '🎬 이빨 빠지는 꿈 영상 보기 — 앞니만 빠지면 뜻이 다를까?' }
+    };
+
+    function updateDreamVideoLink(d) {
+      const link = document.getElementById('dreamVideoLink');
+      if (!link) return;
+      const match = DREAM_VIDEOS[d && d.id];
+      if (match) {
+        link.href = 'https://www.youtube.com/watch?v=' + match.video + '&list=' + match.list;
+        link.textContent = match.label;
+      } else {
+        link.href = 'https://www.youtube.com/@notopened';
+        link.textContent = '🎬 notopened 유튜브에서 꿈풀이 영상 보기';
+      }
+    }
+
     function showDreamDetail(d, sceneHits) {
       selectedDream = d;
       dreamSceneHits = new Set(Array.isArray(sceneHits) ? sceneHits : []);
@@ -2540,6 +2560,7 @@
         scenesBox.appendChild(scene);
       });
       document.getElementById('dreamDetailAction').textContent = `💡 ${d.action}`;
+      updateDreamVideoLink(d);
       renderRelatedDreams(d);
     }
 
