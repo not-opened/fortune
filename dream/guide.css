@@ -55,3 +55,5 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
   main.article>.article-main .lead{font-size:1.1rem}
 }
 @media(min-width:1000px){main.article>.article-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.faq{margin:.2rem 0 .6rem}.faq dt{font-weight:750;margin-top:.85rem}.faq dd{margin:.15rem 0 0;color:var(--sub)}
