@@ -57,3 +57,15 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 @media(min-width:1000px){main.article>.article-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .faq{margin:.2rem 0 .6rem}.faq dt{font-weight:750;margin-top:.85rem}.faq dd{margin:.15rem 0 0;color:var(--sub)}
+/* 꿈 상세: 공유 (카톡·링크 복사) */
+.share{margin:1.3rem 0 .5rem;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.share-lead{margin:0 0 .65rem;color:var(--sub);font-size:.95rem}
+.share-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.share-btn{min-height:46px;padding:.6rem 1.05rem;border-radius:10px;border:1px solid var(--link);background:var(--link);color:#142036;font:inherit;font-weight:800;cursor:pointer;transition:filter .15s ease,transform .12s ease}
+.share-btn-ghost{background:transparent;color:var(--link)}
+.share-btn:hover{filter:brightness(1.07)}
+.share-btn:active{transform:translateY(1px)}
+.share-btn:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.share-manual{width:100%;min-height:46px;margin-top:.6rem;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:#0f1a2d;color:var(--text);font:inherit;font-size:.92rem}
+.share-status{margin:.55rem 0 0;color:var(--link);font-size:.9rem}
+.share-status:empty{display:none}
