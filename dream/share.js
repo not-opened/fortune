@@ -84,7 +84,7 @@
     if (!slug.test(parts[2])) return;
 
     const label = (document.querySelector('main .note')?.textContent || '').trim();
-    const segments = label.split('·').map(s => s.trim()).filter(Boolean);
+    const segments = label.split(' · ').map(s => s.trim()).filter(Boolean);
     const last = segments[segments.length - 1] || '';
     const map = {
       '동물': 'topic-0', '자연·재물': 'topic-1', '인물': 'topic-2', '행동': 'topic-3',
