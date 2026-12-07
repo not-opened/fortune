@@ -450,6 +450,27 @@
     .play-next-card strong { font-size: 0.86rem; line-height: 1.3; }
     .play-next-desc { font-size: 0.74rem; line-height: 1.45; color: var(--muted); }
     .play-next-go { margin-top: auto; padding-top: 5px; font-size: 0.74rem; font-weight: 800; color: var(--accent); }
+    /* 다음 동선 보조 링크 — 좁은 폭에서는 세로로, 넓은 폭에서는 한 줄 (2026-12-08 4차) */
+    .play-next-more { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 9px 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--muted); }
+    .play-next-more a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .play-next-more a:hover, .play-next-more a:focus-visible { text-decoration: underline; }
+    .play-next-more span[aria-hidden] { color: var(--border); }
+
+    /* 오행 한 줄 요약 — 레이더·막대 아래에서 강한 기운·부족한 기운·보완을 바로 읽게 (2026-12-08 4차) */
+    .ohaeng-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .oh-chip { display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--sub); font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+    .oh-chip b { font-size: 0.8rem; color: var(--text); }
+    .oh-chip.is-strong { border-color: rgba(56, 189, 248, 0.45); }
+    .oh-chip.is-weak { border-color: rgba(245, 165, 36, 0.5); }
+    .oh-chip-go { border-style: dashed; background: transparent; color: var(--accent); font-weight: 800; text-decoration: none; cursor: pointer; }
+    .oh-chip-go:hover, .oh-chip-go:focus-visible { border-color: var(--accent); text-decoration: underline; }
+
+    /* 궁합 3종 요약 한 줄 (2026-12-08 4차) */
+    .compat3-sum { margin: 0 0 9px; padding: 9px 11px; border-radius: 10px; background: var(--sub); border: 1px solid var(--border); font-size: 0.79rem; line-height: 1.5; color: var(--muted); }
+    .compat3-sum strong { color: var(--text); }
+    .compat3-sum .c3-best { color: #86efac; }
+    .compat3-sum .c3-worst { color: #fca5a5; }
+    .share-privacy-note { margin: 8px 0 0; font-size: 0.73rem; line-height: 1.5; color: var(--muted); }
 
     /* 꿈풀이 인기 키워드 칩 */
     .hot-chip-title { font-size: 0.76rem; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
@@ -1185,6 +1206,7 @@
           </div>
           <div class="ohaeng-bar" id="ohaengBar" aria-label="오행 비율"></div>
         </div>
+        <div class="ohaeng-summary" id="ohaengSummary" aria-live="polite"></div>
         <div class="ilgan-card" id="ilganCard" hidden>
           <div class="ilgan-badge" id="ilganEmoji" aria-hidden="true">🌳</div>
           <div>
@@ -1206,6 +1228,7 @@
           <button type="button" class="btn btn-share btn-share-link" id="shareSajuLinkBtn">링크 공유</button>
           <button type="button" class="btn btn-save-img" id="saveSajuImgBtn">🖼️ 결과 이미지 저장</button>
         </div>
+        <p class="share-privacy-note">공유 링크에는 생년월일·출생시간이 담기지 않습니다. 결과를 보내고 싶을 때는 ‘결과 이미지 저장’을 쓰세요.</p>
 
         <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 -->
         <div class="bridge-box">
@@ -1218,12 +1241,12 @@
 
         <section class="play-next" aria-labelledby="sajuPlayNextTitle">
           <p class="play-next-title" id="sajuPlayNextTitle">🎮 이어서 즐길 놀이</p>
-          <p class="play-next-lede">같은 사이트에서 가입 없이 바로, 세 가지 모두 이 브라우저 안에서만 돌아갑니다.</p>
+          <p class="play-next-lede">가입 없이 바로 이어서 즐기세요. 기록은 이 브라우저에만 남습니다.</p>
           <div class="play-next-grid">
             <a class="play-next-card" href="https://notopened.com/quiz/"><span class="play-next-kicker">Quiz</span><strong>상식 퀴즈 88문항</strong><span class="play-next-desc">과학·역사·건강·IT, 한 문제씩 해설과 출처까지.</span><span class="play-next-go">바로 풀기 →</span></a>
             <a class="play-next-card" href="https://notopened.com/quiz/places/"><span class="play-next-kicker">Photo quiz</span><strong>여기 어디게? 사진 퀴즈</strong><span class="play-next-desc">쇼츠 속 장소 23곳을 사진 한 장으로.</span><span class="play-next-go">사진으로 도전 →</span></a>
-            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong><span class="play-next-desc">포의 줄과 마의 멱을 한 수씩 익히기.</span><span class="play-next-go">한 수 두기 →</span></a>
-          </div>
+            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong>          </div>
+          <p class="play-next-more"><a href="https://notopened.com/quiz/#weakMap">🎯 퀴즈에서 내 약점 주제만 풀기</a><span aria-hidden="true">·</span><a href="https://notopened.com/fortune/dream/">🌙 꿈풀이 78편 찾아보기</a><span aria-hidden="true">·</span><a href="https://notopened.com/en/" hreflang="en" lang="en">🌏 English: Explore Korea by Playing</a></p>
         </section>
       </div>
 
@@ -1412,12 +1435,12 @@
 
         <section class="play-next" aria-labelledby="dreamPlayNextTitle">
           <p class="play-next-title" id="dreamPlayNextTitle">🎮 이어서 즐길 놀이</p>
-          <p class="play-next-lede">같은 사이트에서 가입 없이 바로, 세 가지 모두 이 브라우저 안에서만 돌아갑니다.</p>
+          <p class="play-next-lede">가입 없이 바로 이어서 즐기세요. 기록은 이 브라우저에만 남습니다.</p>
           <div class="play-next-grid">
             <a class="play-next-card" href="https://notopened.com/quiz/"><span class="play-next-kicker">Quiz</span><strong>상식 퀴즈 88문항</strong><span class="play-next-desc">과학·역사·건강·IT, 한 문제씩 해설과 출처까지.</span><span class="play-next-go">바로 풀기 →</span></a>
             <a class="play-next-card" href="https://notopened.com/quiz/places/"><span class="play-next-kicker">Photo quiz</span><strong>여기 어디게? 사진 퀴즈</strong><span class="play-next-desc">쇼츠 속 장소 23곳을 사진 한 장으로.</span><span class="play-next-go">사진으로 도전 →</span></a>
-            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong><span class="play-next-desc">포의 줄과 마의 멱을 한 수씩 익히기.</span><span class="play-next-go">한 수 두기 →</span></a>
-          </div>
+            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong>          </div>
+          <p class="play-next-more"><a href="https://notopened.com/quiz/#weakMap">🎯 퀴즈에서 내 약점 주제만 풀기</a><span aria-hidden="true">·</span><a href="https://notopened.com/fortune/dream/">🌙 꿈풀이 78편 찾아보기</a><span aria-hidden="true">·</span><a href="https://notopened.com/en/" hreflang="en" lang="en">🌏 English: Explore Korea by Playing</a></p>
         </section>
       </div>
     </section>
@@ -1508,12 +1531,12 @@
 
         <section class="play-next" aria-labelledby="mbtiPlayNextTitle">
           <p class="play-next-title" id="mbtiPlayNextTitle">🎮 이어서 즐길 놀이</p>
-          <p class="play-next-lede">같은 사이트에서 가입 없이 바로, 세 가지 모두 이 브라우저 안에서만 돌아갑니다.</p>
+          <p class="play-next-lede">가입 없이 바로 이어서 즐기세요. 기록은 이 브라우저에만 남습니다.</p>
           <div class="play-next-grid">
             <a class="play-next-card" href="https://notopened.com/quiz/"><span class="play-next-kicker">Quiz</span><strong>상식 퀴즈 88문항</strong><span class="play-next-desc">과학·역사·건강·IT, 한 문제씩 해설과 출처까지.</span><span class="play-next-go">바로 풀기 →</span></a>
             <a class="play-next-card" href="https://notopened.com/quiz/places/"><span class="play-next-kicker">Photo quiz</span><strong>여기 어디게? 사진 퀴즈</strong><span class="play-next-desc">쇼츠 속 장소 23곳을 사진 한 장으로.</span><span class="play-next-go">사진으로 도전 →</span></a>
-            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong><span class="play-next-desc">포의 줄과 마의 멱을 한 수씩 익히기.</span><span class="play-next-go">한 수 두기 →</span></a>
-          </div>
+            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong>          </div>
+          <p class="play-next-more"><a href="https://notopened.com/quiz/#weakMap">🎯 퀴즈에서 내 약점 주제만 풀기</a><span aria-hidden="true">·</span><a href="https://notopened.com/fortune/dream/">🌙 꿈풀이 78편 찾아보기</a><span aria-hidden="true">·</span><a href="https://notopened.com/en/" hreflang="en" lang="en">🌏 English: Explore Korea by Playing</a></p>
         </section>
       </div>
       </div>
@@ -2149,6 +2172,7 @@
       }
       const svg = document.getElementById('ohaengRadar');
       if (!svg) return;
+      renderOhaengSummary(data, counts, total);
       const cx = 120, cy = 102, R = 70;
       const angle = i => (-90 + i * 72) * Math.PI / 180;
       const pt = (r, i) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
@@ -2178,6 +2202,27 @@
     }
 
     /* 일간(일주) 캐릭터 · 럭키 컬러/아이템 카드 (2026-12-07 3차) */
+    /* 오행 한 줄 요약 — 레이더·막대를 읽지 않아도 강한/부족한 기운과 보완법이 보이게 (2026-12-08 4차) */
+    function renderOhaengSummary(data, counts, total) {
+      const sum = document.getElementById('ohaengSummary');
+      if (!sum) return;
+      const pct = k => Math.round(((counts[k] || 0) / total) * 100);
+      const strong = EL_ORDER.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || EL_ORDER.indexOf(a) - EL_ORDER.indexOf(b))[0];
+      const weak = (data && data.weakEl) || EL_ORDER.slice().sort((a, b) => (counts[a] || 0) - (counts[b] || 0))[0];
+      const info = EL_ADVICE[weak];
+      const strongMeta = EL_META[strong] || { label: strong };
+      const weakMeta = EL_META[weak] || { label: weak };
+      sum.innerHTML = `<span class="oh-chip is-strong">가장 강한 기운 <b>${strongMeta.label} ${strong} ${pct(strong)}%</b></span>`
+        + `<span class="oh-chip is-weak">가장 부족한 기운 <b>${weakMeta.label} ${weak} ${pct(weak)}%</b></span>`
+        + (info ? `<span class="oh-chip">보완 추천 <b>${info.color} · ${info.num}</b></span>` : '')
+        + `<button type="button" class="oh-chip oh-chip-go" id="ohaengGoLucky">행운 탭에서 보완 보기 →</button>`;
+      const go = document.getElementById('ohaengGoLucky');
+      if (go) go.addEventListener('click', () => {
+        const tab = document.getElementById('sajuTabLucky');
+        if (tab) tab.click();
+      });
+    }
+
     function renderIlganCard(data) {
       const card = document.getElementById('ilganCard');
       if (!card) return;
@@ -4211,6 +4256,18 @@
         }
       }
       box.innerHTML = '';
+      if (rows.length > 1) {
+        const sorted = rows.slice().sort((a, b) => b.score - a.score);
+        const best = sorted[0];
+        const worst = sorted[sorted.length - 1];
+        if (best !== worst && best.score !== worst.score) {
+          const sum = document.createElement('p');
+          sum.className = 'compat3-sum';
+          sum.innerHTML = `가장 잘 맞는 항목 <strong class="c3-best">${best.name}</strong> ${best.score}점`
+            + ` · 보완할 항목 <strong class="c3-worst">${worst.name}</strong> ${worst.score}점`;
+          box.appendChild(sum);
+        }
+      }
       rows.forEach(r => {
         const d = document.createElement('div');
         d.className = 'compat3-row';
@@ -4243,8 +4300,9 @@
       let p;
       try { p = new URLSearchParams(window.location.search); } catch (e) { return; }
 
-      const bd = (p.get('bd') || '').trim();
-      const bhRaw = p.get('bh');
+      /* 개인정보 보호 (2026-12-08 4차): 링크를 만드는 쪽은 이미 생년월일·출생시간을 싣지 않지만,
+         예전에 공유된 주소에 남은 bd·bh도 다시 계산하지 않는다. */
+      const birthInUrl = p.has('bd') || p.has('bh');
       const me = (p.get('me') || '').toUpperCase();
       const view = p.get('view') || '';
 
@@ -4255,24 +4313,8 @@
       }
 
       let restoredSaju = false;
-      if (SHARE_DATE_RE.test(bd)) {
-        const dateEl = document.getElementById('birthDate');
-        const hourEl = document.getElementById('birthHour');
-        const hour = (bhRaw === null || bhRaw === '') ? -1 : Number(bhRaw);
-        const safeHour = (Number.isInteger(hour) && hour >= -1 && hour <= 11) ? hour : -1;
-        if (dateEl) dateEl.value = bd;
-        if (hourEl) hourEl.value = String(safeHour);
-        const mine = document.getElementById('myCompatBirthDate');
-        if (mine) mine.value = bd;
-        writeStoredMyBirth(bd);
-        const data = computeLocalSaju(bd, safeHour);
-        if (data) {
-          renderSaju(data);
-          restoredSaju = true;
-          const todayInput = document.getElementById('todayBirthDate');
-          if (todayInput) todayInput.value = bd;
-          v3ApplyTodayBirth();
-        }
+      if (birthInUrl) {
+        showToast('이 링크 주소에 생년월일이 담겨 있어 결과를 다시 계산하지 않았습니다. 생년월일·시진은 이 브라우저에 직접 입력해 주세요.', 5200);
       }
 
       const zIdx = Number(p.get('z'));
