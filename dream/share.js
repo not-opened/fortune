@@ -71,4 +71,43 @@
       });
     }
   }
+
+  /* 2026-12-08 6차: 상세 → 허브로 돌아갈 때 그 꿈의 분류(과 검색어)를 이어 준다. */
+  (() => {
+    const node = document.querySelector('link[rel="canonical"]');
+    if (!node) return;
+    let url;
+    try { url = new URL(node.href); } catch { return; }
+    if (url.origin !== origin) return;
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (parts.length !== 3 || parts[0] !== 'fortune' || parts[1] !== 'dream') return;
+    if (!slug.test(parts[2])) return;
+
+    const label = (document.querySelector('main .note')?.textContent || '').trim();
+    const segments = label.split('·').map(s => s.trim()).filter(Boolean);
+    const last = segments[segments.length - 1] || '';
+    const map = {
+      '동물': 'topic-0', '자연·재물': 'topic-1', '인물': 'topic-2', '행동': 'topic-3',
+      '신체': 'topic-4', '사물·상황': 'topic-5', '음식·생활': 'topic-6', '태몽': 'topic-7'
+    };
+    let topic = '';
+    if (label.indexOf('태몽 세부') > -1) topic = 'topic-7';
+    else if (last === '태몽 종합 가이드') topic = 'topic-2';
+    else topic = map[last] || '';
+
+    const params = new URLSearchParams();
+    if (topic) params.set('topic', topic);
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin && /^\/fortune\/dream\/?$/.test(ref.pathname)) {
+        const q = (ref.searchParams.get('q') || '').trim();
+        if (q) params.set('q', q);
+      }
+    } catch { /* no referrer: 분류만 이어 준다 */ }
+
+    if (!params.toString()) return;
+    for (const a of document.querySelectorAll('a[href="/fortune/dream/"]')) {
+      a.href = '/fortune/dream/?' + params.toString();
+    }
+  })();
 })();

@@ -49,6 +49,24 @@
   var clearBtn=document.getElementById('dreamSearchClear');
   var tryRow=document.getElementById('dreamTry');
   var activeTopic='all';
+  /* 2026-12-08 6차: ?q= / ?topic= 로 들어온 상태를 복원하고, 바꿀 때마다 주소도 맞춘다. */
+  var urlParams=new URLSearchParams(location.search);
+  var initialQ=(urlParams.get('q')||'').trim();
+  var initialTopic=urlParams.get('topic')||urlParams.get('theme')||'';
+  var topicIds=chips.map(function(c){return c.getAttribute('data-topic');});
+  if(initialQ)input.value=initialQ;
+  if(initialTopic&&topicIds.indexOf(initialTopic)>-1&&initialTopic!=='all'){activeTopic=initialTopic;}
+  function markChip(){
+    chips.forEach(function(c){c.setAttribute('aria-current',String(c.getAttribute('data-topic')===activeTopic));});
+  }
+  function syncUrl(){
+    if(!window.history||!history.replaceState)return;
+    var p=new URLSearchParams();
+    if(activeTopic!=='all')p.set('topic',activeTopic);
+    if(input.value.trim())p.set('q',input.value.trim());
+    var qs=p.toString();
+    history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+  }
   function apply(){
     var term=(input.value||'').trim().toLowerCase();
     var shown=0,seen={};
@@ -68,6 +86,8 @@
     if(term){status.innerHTML='‘'+(input.value.trim().replace(/[<>&]/g,''))+'’ 검색 결과 <strong>'+shown+'편</strong>.'+(shown?' 🎲를 눌러 이 중 하나를 뽑아 보세요.':' 다른 낱말로 찾아보거나 지우기를 눌러 보세요.');}
     else{status.innerHTML='<strong>'+shown+'편</strong>을 보고 있어요'+(activeTopic==='all'?'':' · '+label)+'.';}
     if(clearBtn)clearBtn.hidden=!input.value.trim();
+    markChip();
+    syncUrl();
     return shown;
   }
   function firstVisible(){
@@ -120,6 +140,9 @@
     setTimeout(function(){pick.li.classList.remove('picked');},2600);
   });
   apply();
+  if((initialQ||activeTopic!=='all')&&document.getElementById('finderTitle')){
+    setTimeout(function(){document.getElementById('finderTitle').scrollIntoView({behavior:'smooth',block:'start'});},60);
+  }
 })();
 </script>
 </body></html>
