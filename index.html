@@ -1091,6 +1091,60 @@
       .dream-item:hover { transform: translateY(-1px); }
     }
   </style>
+<style id="fortune-r3-1209">/* 2026-12-09 3차: 오늘의 실천 팁 카드, 4축 일치/차이 칩, 대화 오프너, 궁합 링크 미리보기 */
+    .practice-card {
+      margin: 10px 0 4px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(250, 204, 21, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+    .practice-kicker { margin: 0 0 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .practice-item { min-width: 0; padding: 7px 9px; border-radius: 9px; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); }
+    .practice-k { display: block; margin-bottom: 2px; font-size: 0.66rem; font-weight: 800; color: var(--muted); }
+    .practice-v { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 800; line-height: 1.4; }
+    .practice-v .swatch { flex: 0 0 auto; width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .practice-item.practice-habit { grid-column: 1 / -1; }
+    .practice-habit .practice-v { font-size: 0.78rem; font-weight: 600; color: #e2e8f0; }
+    .practice-more { margin-top: 8px; padding: 0; min-height: 0; border: 0; background: none; color: var(--accent); font-size: 0.73rem; font-weight: 800; cursor: pointer; }
+    .practice-more:hover, .practice-more:focus-visible { text-decoration: underline; }
+
+    .axis-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 8px 0 2px; }
+    .axis-chip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 5px; min-width: 0; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.5); font-size: 0.71rem; font-weight: 800; }
+    .axis-chip .ax-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-weight: 700; }
+    .axis-chip .ax-pair { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .axis-chip .ax-tag { padding: 1px 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); color: var(--muted); font-size: 0.62rem; white-space: nowrap; }
+    .axis-chip.same { border-color: rgba(34, 197, 94, 0.45); }
+    .axis-chip.same .ax-tag { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .axis-chip.diff { border-color: rgba(250, 204, 21, 0.42); }
+    .axis-chip.diff .ax-tag { background: rgba(250, 204, 21, 0.18); color: #fde68a; }
+
+    .openers { margin-top: 10px; padding: 11px 12px; border-radius: 12px; background: rgba(254, 229, 0, 0.07); border: 1px dashed rgba(254, 229, 0, 0.38); }
+    .openers[hidden] { display: none; }
+    .openers-title { margin: 0 0 7px; font-size: 0.79rem; font-weight: 800; color: #fde68a; }
+    .openers-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .openers-list li { padding: 7px 9px; border-radius: 9px; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); font-size: 0.78rem; line-height: 1.5; }
+    .openers-list .op-tag { display: inline-block; margin-right: 5px; padding: 1px 6px; border-radius: 999px; background: rgba(56, 189, 248, 0.18); color: #bae6fd; font-size: 0.62rem; font-weight: 800; vertical-align: 1px; }
+    .openers-note { margin: 6px 0 0; font-size: 0.68rem; color: var(--muted); }
+
+    .pair-link { margin-top: 10px; padding: 10px 11px; border-radius: 11px; background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border); }
+    .pair-link-title { margin: 0 0 4px; font-size: 0.76rem; font-weight: 800; color: var(--accent); }
+    .pair-link .invite-url { margin-bottom: 2px; }
+    .pair-link .share-actions { margin-top: 6px; }
+    .pair-link .share-actions .btn { min-height: 40px; }
+    .pair-link-note { margin: 6px 0 0; font-size: 0.68rem; line-height: 1.45; color: var(--muted); }
+
+    @media (min-width: 520px) {
+      .axis-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1000px) {
+      .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .practice-item.practice-habit { grid-column: auto; }
+      .practice-card { padding: 15px 16px; }
+      .openers-list li { font-size: 0.82rem; }
+    }
+  </style>
 </head>
 <body>
   <main class="container">
@@ -1223,12 +1277,32 @@
         <p id="sajuAdvice" style="font-size:0.86rem; margin-bottom:8px;"></p>
         <p id="sajuLucky" style="font-size:0.78rem; color:var(--accent); font-weight:700; margin-bottom:10px;"></p>
 
-        <div class="share-actions">
-          <button type="button" class="btn btn-share" id="shareSajuBtn">📤 사주 결과 공유하기</button>
-          <button type="button" class="btn btn-share btn-share-link" id="shareSajuLinkBtn">링크 공유</button>
-          <button type="button" class="btn btn-save-img" id="saveSajuImgBtn">🖼️ 결과 이미지 저장</button>
+        <!-- 2026-12-09 3차: 오늘의 실천 팁 카드 (행운의 색·숫자·작은 습관) -->
+        <div class="practice-card" id="sajuPracticeCard" aria-live="polite">
+          <p class="practice-kicker">🌤️ 오늘 바로 해보는 실천 팁</p>
+          <div class="practice-grid">
+            <div class="practice-item">
+              <span class="practice-k">행운의 색</span>
+              <span class="practice-v" id="sajuPracticeColor">-</span>
+            </div>
+            <div class="practice-item">
+              <span class="practice-k">행운의 숫자</span>
+              <span class="practice-v" id="sajuPracticeNumber">-</span>
+            </div>
+            <div class="practice-item practice-habit">
+              <span class="practice-k">작은 습관</span>
+              <span class="practice-v" id="sajuPracticeHabit">-</span>
+            </div>
+          </div>
+          <button type="button" class="practice-more" id="sajuPracticeMore">행운 리포트에서 방위·시간까지 보기 →</button>
         </div>
-        <p class="share-privacy-note">공유 링크에는 생년월일·출생시간이 담기지 않습니다. 결과를 보내고 싶을 때는 ‘결과 이미지 저장’을 쓰세요.</p>
+
+        <div class="share-actions" role="group" aria-label="사주 결과 공유">
+          <button type="button" class="btn btn-share" id="shareSajuBtn">📤 결과 공유하기</button>
+          <button type="button" class="btn btn-share btn-share-link" id="shareSajuLinkBtn">📋 링크 복사</button>
+          <button type="button" class="btn btn-save-img" id="saveSajuImgBtn">🖼️ 이미지 저장</button>
+        </div>
+        <p class="share-privacy-note">공유 문구와 링크에는 생년월일·출생시간이 담기지 않습니다. 원국까지 보내려면 ‘결과 공유하기’나 ‘이미지 저장’을 쓰세요.</p>
 
         <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 -->
         <div class="bridge-box">
@@ -1243,10 +1317,11 @@
           <p class="play-next-title" id="sajuPlayNextTitle">🎮 이어서 즐길 놀이</p>
           <p class="play-next-lede">가입 없이 바로 이어서 즐기세요. 기록은 이 브라우저에만 남습니다.</p>
           <div class="play-next-grid">
+            <a class="play-next-card" href="https://notopened.com/fortune/dream/"><span class="play-next-kicker">Dream</span><strong>꿈풀이 78편</strong><span class="play-next-desc">어젯밤 꿈을 문장으로 적으면 키워드로 찾아 줍니다.</span><span class="play-next-go">꿈 찾아보기 →</span></a>
             <a class="play-next-card" href="https://notopened.com/quiz/"><span class="play-next-kicker">Quiz</span><strong>상식 퀴즈 88문항</strong><span class="play-next-desc">과학·역사·건강·IT, 한 문제씩 해설과 출처까지.</span><span class="play-next-go">바로 풀기 →</span></a>
-            <a class="play-next-card" href="https://notopened.com/quiz/places/"><span class="play-next-kicker">Photo quiz</span><strong>여기 어디게? 사진 퀴즈</strong><span class="play-next-desc">쇼츠 속 장소 23곳을 사진 한 장으로.</span><span class="play-next-go">사진으로 도전 →</span></a>
-            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문항</strong>          </div>
-          <p class="play-next-more"><a href="https://notopened.com/quiz/#weakMap">🎯 퀴즈에서 내 약점 주제만 풀기</a><span aria-hidden="true">·</span><a href="https://notopened.com/fortune/dream/">🌙 꿈풀이 78편 찾아보기</a><span aria-hidden="true">·</span><a href="https://notopened.com/en/" hreflang="en" lang="en">🌏 English: Explore Korea by Playing</a></p>
+            <a class="play-next-card" href="https://notopened.com/go-chess/"><span class="play-next-kicker">Board game</span><strong>바둑·체스·장기 57문제</strong><span class="play-next-desc">한 수씩 정답을 찾는 퍼즐, 종목별 랭크까지.</span><span class="play-next-go">한 수 두기 →</span></a>
+          </div>
+          <p class="play-next-more"><a href="https://notopened.com/quiz/places/">📸 여기 어디게? 사진 퀴즈 23곳</a><span aria-hidden="true">·</span><a href="https://notopened.com/quiz/#weakMap">🎯 퀴즈에서 내 약점 주제만 풀기</a><span aria-hidden="true">·</span><a href="https://notopened.com/en/" hreflang="en" lang="en">🌏 English: Explore Korea by Playing</a></p>
         </section>
       </div>
 
@@ -1494,6 +1569,7 @@
           </div>
           <span class="pill pill-good" id="compatGradeBadge">환상의 시너지</span>
           <h3 id="compatPairTitle" style="font-size:0.96rem; margin-bottom:4px;"></h3>
+          <div class="axis-row" id="mbtiAxisChips" aria-label="네 가지 선호 축 비교"></div>
           <div class="chemi-gauge" id="chemiGauge">
             <svg class="chemi-ring" viewBox="0 0 120 120" role="img" aria-labelledby="chemiRingLabel">
               <title id="chemiRingLabel">MBTI 케미 점수 링 게이지</title>
@@ -1513,10 +1589,23 @@
             <span id="compatTalk"></span>
           </div>
           <p class="talk-tip" id="compatTalkTip"></p>
+          <div class="openers" id="mbtiOpeners" hidden>
+            <p class="openers-title">💬 이 조합에 잘 통하는 대화 오프너 3</p>
+            <ol class="openers-list" id="mbtiOpenerList"></ol>
+            <p class="openers-note">그대로 보내도 되고, 한 줄만 바꿔 보내도 좋아요.</p>
+          </div>
           <div class="share-actions">
             <button type="button" class="btn btn-share" id="shareMbtiBtn">📤 궁합 결과 공유하기</button>
-            <button type="button" class="btn btn-share btn-share-link" id="shareMbtiLinkBtn">링크 공유</button>
-            <button type="button" class="btn btn-save-img" id="saveMbtiImgBtn">🖼️ 결과 이미지 저장</button>
+            <button type="button" class="btn btn-save-img" id="saveMbtiImgBtn">🖼️ 이미지 저장</button>
+          </div>
+          <div class="pair-link" id="mbtiPairLink">
+            <p class="pair-link-title">🔗 이 궁합 그대로 보내기</p>
+            <p class="invite-url" id="mbtiPairUrl">https://notopened.com/fortune/?tab=mbti&amp;a=ENFP&amp;b=INTJ</p>
+            <div class="share-actions">
+              <button type="button" class="btn btn-kakao" id="shareMbtiPairBtn">📤 카톡·문자로 보내기</button>
+              <button type="button" class="btn btn-secondary" id="copyMbtiPairBtn">📋 이 궁합 링크 복사</button>
+            </div>
+            <p class="pair-link-note">링크에는 두 MBTI 유형만 담기고, 생년월일·출생시간은 담기지 않습니다.</p>
           </div>
         </div>
         </div>
@@ -2240,6 +2329,28 @@
       card.hidden = false;
     }
 
+    /* 2026-12-09 3차: 사주 결과 안의 오늘의 실천 팁(행운의 색·숫자·작은 습관) */
+    const SAJU_HABITS = {
+      '木': '아침에 물 한 잔 마시고 5분 스트레칭 — 몸을 펴면 시작이 가벼워집니다.',
+      '火': '점심 뒤 3분 햇빛 쬐기 — 기분과 집중이 함께 올라갑니다.',
+      '土': '책상 위 물건 3개만 제자리로 — 정리된 자리에서 결정이 빨라집니다.',
+      '金': '오늘 할 일 3개만 적어 두기 — 우선순위를 좁히면 마무리가 남습니다.',
+      '水': '한 시간에 한 번 물 한 모금 — 머리가 맑아지고 말이 부드러워집니다.'
+    };
+
+    function renderSajuPractice(data) {
+      const color = document.getElementById('sajuPracticeColor');
+      const num = document.getElementById('sajuPracticeNumber');
+      const habit = document.getElementById('sajuPracticeHabit');
+      if (!color || !num || !habit) return;
+      const L = buildLuckyReport(0);
+      const c = (L && L.color) || { name: '빛나리색', hex: '#d6c7a1' };
+      color.innerHTML = `<span class="swatch" style="background:${c.hex}"></span>${c.name}`;
+      num.textContent = String(L && L.number ? L.number : '-');
+      const weak = (data && data.weakEl) || (L && L.fillEl) || '土';
+      habit.textContent = SAJU_HABITS[weak] || SAJU_HABITS['土'];
+    }
+
     function renderSaju(data) {
       if (!data) return;
       currentSajuData = data;
@@ -2264,6 +2375,7 @@
 
       document.getElementById('sajuAdvice').textContent = data.advice;
       document.getElementById('sajuLucky').textContent = data.lucky;
+      renderSajuPractice(data);
       document.getElementById('sajuToMbtiBridge').textContent = `💞 부족한 ${data.weakEl} 기운을 채워줄 오늘의 MBTI 행동 팁·궁합 보기 →`;
       renderLuckyReport(luckyOffset);
       renderLuckyWeek();
@@ -3252,6 +3364,9 @@
       document.getElementById('compatTalk').textContent = compat.talk;
       document.getElementById('compatTalkTip').textContent = `☝️ 이 조합 대화 팁: ${compat.talkTip}`;
       renderChemiGauge(compat);
+      renderMbtiAxisChips(myMbti, friendMbti);
+      renderMbtiOpeners(myMbti, friendMbti);
+      renderMbtiPairLink();
       setCompatDetailVisible(!invitePending);
       updateMbtiInvitePreview();
       if (inviteFromType) updateInviteBannerText();
@@ -3280,6 +3395,106 @@
           `<li><b>대화 팁</b> ${compat.talkTip}</li>`
         ].join('');
       }
+    }
+
+    /* 2026-12-09 3차: 4축 일치/차이 칩 + 궁합 대화 오프너 3 + 궁합 링크 미리보기 */
+    const MBTI_AXES = [
+      { i: 0, key: 'EI', name: '에너지', pair: 'E/I' },
+      { i: 1, key: 'SN', name: '인식', pair: 'S/N' },
+      { i: 2, key: 'TF', name: '판단', pair: 'T/F' },
+      { i: 3, key: 'JP', name: '생활', pair: 'J/P' }
+    ];
+
+    const MBTI_OPENERS = {
+      EI: {
+        diff: ['이번 주엔 사람 많은 자리 대신 조용한 카페에서 30분만 보자. 나는 그 시간에 네 얘기를 다 듣고 싶어.',
+               '만남은 짧게, 대신 자주 보자. 너는 충전이 필요할 때 말만 해 줘.'],
+        same: { E: '우리 둘 다 밖으로 나가는 걸 좋아하니까, 이번 주에 안 가본 동네 한 곳만 골라 걸어 보자.',
+                I: '우리 둘 다 조용한 게 편하니까, 말 없이 있어도 좋은 카페 한 곳 같이 가볼래?' }
+      },
+      SN: {
+        diff: ['네가 요즘 빠져 있는 걸 하나만 보여줘. 나는 그걸 실제로 어떻게 쓰는지가 궁금해.',
+               '다음에 만나면 “만약에” 얘기 10분, “실제로” 얘기 10분씩 번갈아 해 보자.'],
+        same: { S: '우리 둘 다 현실파니까, 실제로 가본 곳 리스트 하나씩 바꿔 보자.',
+                N: '우리 둘 다 상상파니까, “만약에” 하나 정해서 10분만 이어서 말해 보자.' }
+      },
+      TF: {
+        diff: ['요즘 제일 고민인 거 하나 말해 줘. 해결책부터 말하지 않고 끝까지 들을게.',
+               '내가 조언이 필요할 때랑 위로가 필요할 때를 말로 알려 줄게. 너도 그렇게 해 줘.'],
+        same: { T: '둘 다 결론부터 꺼내는 편이니까, 고민 하나를 15분 안에 정리해 보자.',
+                F: '둘 다 마음부터 챙기는 편이니까, 서운했던 거 하나 없이 넘기지 말고 말해 보자.' }
+      },
+      JP: {
+        diff: ['이번 약속은 큰 틀만 정하고 나머지는 그날 기분대로. 만나는 시간만 딱 맞추자.',
+               '계획표는 네가, 즉흥 한 타임은 내가 맡는 걸로 해 보자.'],
+        same: { J: '둘 다 계획형이니까, 다음 달에 같이 갈 곳 하나 날짜까지 미리 정해 두자.',
+                P: '둘 다 즉흥파니까, 이번 주말 하루는 서로에게 열어 두고 그때 정하자.' }
+      }
+    };
+
+    function buildMbtiOpeners(a, b) {
+      const diffs = MBTI_AXES.filter(ax => a[ax.i] !== b[ax.i]);
+      const sames = MBTI_AXES.filter(ax => a[ax.i] === b[ax.i]);
+      const picked = [];
+      const ordered = [...diffs, ...sames];
+      ordered.forEach(ax => {
+        if (picked.length >= 3) return;
+        if (a[ax.i] !== b[ax.i]) {
+          const used = picked.filter(p => p.key === ax.key).length;
+          picked.push({ key: ax.key, name: ax.name, pair: ax.pair, state: '다름', text: MBTI_OPENERS[ax.key].diff[used % 2] });
+        } else {
+          picked.push({ key: ax.key, name: ax.name, pair: ax.pair, state: '같음', text: MBTI_OPENERS[ax.key].same[a[ax.i]] });
+        }
+      });
+      return picked;
+    }
+
+    function renderMbtiAxisChips(a, b) {
+      const box = document.getElementById('mbtiAxisChips');
+      if (!box) return;
+      box.innerHTML = MBTI_AXES.map(ax => {
+        const same = a[ax.i] === b[ax.i];
+        return `<span class="axis-chip ${same ? 'same' : 'diff'}" title="${ax.name} ${ax.pair}">`
+          + `<span class="ax-name">${ax.name}</span>`
+          + `<span class="ax-pair">${a[ax.i]} ${same ? '·' : '↔'} ${b[ax.i]}</span>`
+          + `<span class="ax-tag">${same ? '같음' : '다름'}</span></span>`;
+      }).join('');
+    }
+
+    function renderMbtiOpeners(a, b) {
+      const box = document.getElementById('mbtiOpeners');
+      const list = document.getElementById('mbtiOpenerList');
+      if (!box || !list) return;
+      const openers = buildMbtiOpeners(a, b);
+      list.innerHTML = openers.map(op => `<li><span class="op-tag">${op.name} ${op.state}</span>${op.text}</li>`).join('');
+      box.hidden = openers.length === 0;
+    }
+
+    function buildMbtiPairUrl() {
+      return buildShareUrl({ tab: 'mbti', a: myMbti, b: friendMbti });
+    }
+
+    function renderMbtiPairLink() {
+      const el = document.getElementById('mbtiPairUrl');
+      if (el) el.textContent = buildMbtiPairUrl();
+    }
+
+    function copyMbtiPairLink() {
+      const url = buildMbtiPairUrl();
+      const text = `${myMbti} × ${friendMbti} 궁합, 링크 열면 바로 보여 👇\n${url}`;
+      const ok = () => showToast('궁합 링크를 복사했어요. 두 유형만 담겨 있어요.');
+      if (copyWithExecCommand(text)) { ok(); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, () => window.prompt('아래 링크를 복사하세요.', url));
+        return;
+      }
+      window.prompt('아래 링크를 복사하세요.', url);
+    }
+
+    function shareMbtiPairLink() {
+      const url = buildMbtiPairUrl();
+      const text = `${myMbti} × ${friendMbti} 궁합 — 링크 열면 바로 보여요.`;
+      triggerKakaoStyleShare('notopened MBTI 궁합', text, url, null);
     }
 
     function renderQuickQuiz() {
@@ -3492,7 +3707,22 @@
         const params = new URLSearchParams(window.location.search);
         const tab = params.get('tab');
         const fromMbti = (params.get('from') || '').toUpperCase();
+        const pairA = (params.get('a') || '').toUpperCase();
+        const pairB = (params.get('b') || '').toUpperCase();
         const dreamQ = (params.get('q') || '').trim();
+
+        // 2026-12-09 3차: 두 유형이 담긴 궁합 링크(?tab=mbti&a=ENFP&b=INTJ)는 그대로 결과를 연다.
+        if (MBTI_INFO[pairA] && MBTI_INFO[pairB]) {
+          myMbti = pairA;
+          friendMbti = pairB;
+          inviteFromType = '';
+          invitePending = false;
+          saveLocalMbti();
+          switchTab('mbti');
+          const pairTab = document.getElementById('mbtiViewPairTab');
+          if (pairTab) pairTab.click();
+          return;
+        }
 
         if (fromMbti && MBTI_INFO[fromMbti]) {
           // 초대받은 사람: 친구 유형을 고정하고, 내 유형을 고를 때까지 결과는 비워 둔다
@@ -3577,7 +3807,25 @@
         triggerKakaoStyleShare('notopened 사주 결과', text, url, withImage ? fortuneCardSpec('saju') : null);
       };
       document.getElementById('shareSajuBtn').addEventListener('click', () => shareSajuResult(true));
-      document.getElementById('shareSajuLinkBtn').addEventListener('click', () => shareSajuResult(false));
+      // 2026-12-09 3차: ‘링크 공유’를 ‘링크 복사’로 명확히 — 생년월일 없이 행운 요약+링크만 복사
+      document.getElementById('shareSajuLinkBtn').addEventListener('click', () => {
+        const data = currentSajuData || {};
+        const weak = data.weakEl || '土';
+        const L = buildLuckyReport(0);
+        const text = `오늘의 사주 오행: 부족한 기운 ${weak} · 행운의 색 ${L.color.name} · 행운의 숫자 ${L.number}\n${buildSajuShareUrl(data)}`;
+        const done = () => showToast('사주 링크를 복사했어요. 생년월일은 담기지 않습니다.');
+        if (copyWithExecCommand(text)) { done(); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, () => window.prompt('아래 문구를 복사하세요.', text));
+          return;
+        }
+        window.prompt('아래 문구를 복사하세요.', text);
+      });
+      const practiceMore = document.getElementById('sajuPracticeMore');
+      if (practiceMore) practiceMore.addEventListener('click', () => {
+        const luckyTab = document.getElementById('sajuTabLucky');
+        if (luckyTab) { luckyTab.click(); luckyTab.focus(); }
+      });
 
       // Dream
       renderDreamList();
@@ -3667,12 +3915,17 @@
       document.getElementById('applyQuickQuizBtn').addEventListener('click', applyQuickQuiz);
       const shareMbtiResult = (withImage) => {
         const compat = computeCompatibility(myMbti, friendMbti);
-        const url = `${BASE_SHARE_URL}?tab=mbti&from=${encodeURIComponent(myMbti)}`;
+        const url = buildMbtiPairUrl();
         const text = `${myMbti} × ${friendMbti} 궁합 ${compat.grade} ${compat.score}점. ${compat.talk}`;
         triggerKakaoStyleShare('notopened MBTI 궁합', text, url, withImage ? fortuneCardSpec('mbti') : null);
       };
       document.getElementById('shareMbtiBtn').addEventListener('click', () => shareMbtiResult(true));
-      document.getElementById('shareMbtiLinkBtn').addEventListener('click', () => shareMbtiResult(false));
+      const mbtiLinkBtn = document.getElementById('shareMbtiLinkBtn');
+      if (mbtiLinkBtn) mbtiLinkBtn.addEventListener('click', copyMbtiPairLink);
+      const shareMbtiPairBtn = document.getElementById('shareMbtiPairBtn');
+      if (shareMbtiPairBtn) shareMbtiPairBtn.addEventListener('click', shareMbtiPairLink);
+      const copyMbtiPairBtn = document.getElementById('copyMbtiPairBtn');
+      if (copyMbtiPairBtn) copyMbtiPairBtn.addEventListener('click', copyMbtiPairLink);
 
       // MBTI 친구 초대 (내 유형 보내기 · 복사 · 역전송 루프)
       const inviteFriendBtn = document.getElementById('inviteFriendBtn');
