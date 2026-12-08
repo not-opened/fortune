@@ -35,6 +35,13 @@
     label.className = 'recent-label';
     label.textContent = d.label;
     a.append(em, label);
+    /* 2026-12-09 6차: 최근 본 꿈에 테마 태그(동물·자연·재물·인물·행동·신체·사물·상황·음식·생활·태몽)를 붙인다. */
+    if (d.topic) {
+      const tag = document.createElement('span');
+      tag.className = 'recent-tag';
+      tag.textContent = d.topic;
+      a.append(tag);
+    }
     return a;
   }
   function recentBlock(limit, heading) {

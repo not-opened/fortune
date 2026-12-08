@@ -4996,6 +4996,11 @@
         const weak = data.weakEl || '土';
         const pillars = (data.pillars || []).map(p => `${p.lbl} ${p.val}`).filter(Boolean).join(' · ');
         const counts = data.counts ? Object.entries(data.counts).map(([k, v]) => `${k} ${v}`).join(' · ') : '';
+        /* 2026-12-09 6차: 결과 이미지에 오늘의 실천 팁(행운의 색·숫자·작은 습관)을 함께 그린다. 생년월일은 담지 않는다. */
+        const L = buildLuckyReport(0);
+        const practiceColor = (L && L.color && L.color.name) || '-';
+        const practiceNum = (L && L.number) || '-';
+        const practiceHabit = SAJU_HABITS[weak] || SAJU_HABITS['土'];
         return {
           filename: 'notopened-saju.png',
           kicker: '사주 · 오행',
@@ -5004,6 +5009,7 @@
           lines: [
             { label: data.isExample ? '원국 · 대표 예시' : '원국', text: privateCardText(pillars) },
             { label: '오행', text: counts },
+            { label: '오늘의 실천 팁', text: cardClip(`오늘의 행운 색 ${practiceColor} · 숫자 ${practiceNum}. ${practiceHabit}`, 120) },
             { label: '흐름', text: privateCardText(data.advice || '') }
           ].filter(item => item.text)
         };

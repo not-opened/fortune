@@ -108,3 +108,5 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 .next-links a{display:inline-flex;align-items:center;min-height:42px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;background:#101c31;text-decoration:none;font-size:.9rem;font-weight:700}
 .next-links a:hover{border-color:var(--link);background:var(--card-2)}
 @media(max-width:420px){.daily-pick{grid-template-columns:auto minmax(0,1fr)}.pick-go{grid-column:2;justify-self:start;font-size:.8rem}.next-links a{width:100%;justify-content:center}}
+/* 2026-12-09 6차: 최근 본 꿈 테마 태그 */
+.recent-tag{flex:0 0 auto;padding:0 6px;border-radius:6px;border:1px solid rgba(253,230,138,.38);background:rgba(253,230,138,.12);color:var(--link);font-size:.72rem;font-weight:800;line-height:1.65;white-space:nowrap}
