@@ -26,6 +26,7 @@ input{min-width:0;flex:1}
 button{cursor:pointer}
 #search-result{min-height:1.5em;font-size:.86rem;color:var(--muted)}
 .theme,.empty{padding:clamp(.8rem,3vw,1.35rem);margin-bottom:1.1rem;border:1px solid var(--line);border-radius:17px;background:var(--panel);scroll-margin-top:1rem}
+.theme-index-chips a{overflow-wrap:anywhere}
 .scenes,.lenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .lenses{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
 .scene,.lens{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;padding:.85rem;background:var(--scene)}
@@ -33,3 +34,17 @@ button{cursor:pointer}
 .scene a,.lens a{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
 footer{font-size:.88rem;padding:0 0 2rem}
 @media(max-width:560px){.scenes,.lenses{grid-template-columns:minmax(0,1fr)}}
+/* 2026-12-09 4차: 최근 본 꿈 · 78편 주제 바로가기 */
+.recent-host,.theme-index{padding:clamp(.8rem,3vw,1.1rem);margin:0 0 1.1rem;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+.recent-host h2,.theme-index h2{font-size:1.05rem;margin:0 0 .3rem}
+.recent-host .caption,.theme-index .caption{display:block;margin:0 0 .55rem}
+.recent-strip{display:flex;flex-wrap:wrap;gap:.4rem}
+.recent-strip a{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--scene);text-decoration:none;font-size:.9rem;font-weight:650}
+.recent-strip a:hover{border-color:var(--accent)}
+.recent-emoji{font-size:1rem}
+.theme-index-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.theme-index-chips a{display:flex;align-items:center;justify-content:space-between;gap:.3rem;min-height:44px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--scene);text-decoration:none;font-size:.9rem;font-weight:700}
+.theme-index-chips a:hover{border-color:var(--accent);background:#22375a}
+.theme-index-chips span{font-size:.76rem;font-weight:800;color:#162337;background:var(--accent);border-radius:999px;padding:0 .4rem}
+@media(max-width:660px){.theme-index-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.theme-index-chips{grid-template-columns:1fr}}

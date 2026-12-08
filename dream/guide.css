@@ -83,3 +83,28 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 .share-status{margin:.55rem 0 0;color:var(--link);font-size:.9rem}
 .share-status:empty{display:none}
 .finder-input input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+/* 2026-12-09 4차: 오늘의 길몽·최근 본 꿈·상세 이어가기 */
+.highlight{margin:1rem 0 0;display:grid;gap:.7rem}
+.daily-pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;padding:.8rem .95rem;border:1px solid #6b5a24;border-radius:16px;background:linear-gradient(140deg,#26200f,#18243a 70%);text-decoration:none;color:var(--text);transition:border-color .16s ease,transform .16s ease}
+.daily-pick:hover{border-color:var(--link);transform:translateY(-1px)}
+.pick-emoji{display:inline-flex;align-items:center;justify-content:center;width:2.7rem;height:2.7rem;border-radius:12px;background:rgba(253,230,138,.14);font-size:1.5rem}
+.pick-body{display:block;min-width:0}
+.pick-kicker{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--link);text-transform:uppercase}
+.pick-name{display:block;font-size:1.02rem;line-height:1.35;margin-top:.05rem}
+.pick-desc{display:block;margin-top:.15rem;font-size:.84rem;line-height:1.5;color:var(--sub)}
+.pick-go{font-size:.82rem;font-weight:800;color:var(--link);white-space:nowrap}
+.recent-host{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:.8rem .95rem}
+.recent-host h2{margin:0 0 .45rem;font-size:1rem}
+.recent-strip{display:flex;flex-wrap:wrap;gap:.4rem}
+.recent-strip a{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;background:#101c31;text-decoration:none;font-size:.9rem;font-weight:650;transition:border-color .15s ease,background-color .15s ease}
+.recent-strip a:hover{border-color:var(--link);background:var(--card-2)}
+.recent-emoji{font-size:1rem}
+.recent-label{min-width:0}
+.recent-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:.5rem}
+.recent-clear{min-height:34px;padding:.1rem .65rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer}
+.recent-clear:hover{border-color:var(--link);color:var(--text)}
+.dream-next .grid{margin:.2rem 0 .7rem}
+.next-links{display:flex;flex-wrap:wrap;gap:.45rem}
+.next-links a{display:inline-flex;align-items:center;min-height:42px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;background:#101c31;text-decoration:none;font-size:.9rem;font-weight:700}
+.next-links a:hover{border-color:var(--link);background:var(--card-2)}
+@media(max-width:420px){.daily-pick{grid-template-columns:auto minmax(0,1fr)}.pick-go{grid-column:2;justify-self:start;font-size:.8rem}.next-links a{width:100%;justify-content:center}}
