@@ -39,7 +39,7 @@
     if (d.topic) {
       const tag = document.createElement('span');
       tag.className = 'recent-tag';
-      tag.textContent = d.topic;
+      tag.textContent = d.slug.indexOf('taemong') === 0 ? '태몽' : d.topic;
       a.append(tag);
     }
     return a;
