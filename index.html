@@ -1145,6 +1145,37 @@
       .openers-list li { font-size: 0.82rem; }
     }
   </style>
+<style id="fortune-r2-1210">/* 2026-12-10 2차: 오늘의 행운 포인트(컬러·방위·실천 1줄) 스포트라이트 + 하루 실천 체크 */
+    .lucky-spot { display: grid; gap: 8px; margin: 6px 0 10px; }
+    .lucky-spot-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 11px 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.62); border: 1px solid var(--border); }
+    .lucky-spot-item.is-tip { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+    .lucky-spot-ico { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28); }
+    .lucky-spot-body { min-width: 0; }
+    .lucky-spot-k { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); }
+    .lucky-spot-v { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.98rem; font-weight: 900; line-height: 1.35; color: var(--text); }
+    .lucky-spot-v .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .lucky-spot-v small { font-size: 0.73rem; font-weight: 600; color: var(--muted); }
+    .lucky-spot-item.is-tip .lucky-spot-v { font-size: 0.83rem; font-weight: 600; line-height: 1.5; color: #e2e8f0; }
+    .lucky-compass { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.55); background: rgba(148, 163, 184, 0.12); display: grid; place-items: center; }
+    .lucky-compass span { display: block; font-size: 1.05rem; line-height: 1; transform: rotate(var(--deg, 0deg)); transition: transform 0.3s ease; }
+    .lucky-compass::after { content: 'N'; position: absolute; top: -7px; font-size: 0.5rem; font-weight: 800; color: var(--muted); }
+    .lucky-done { min-height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color: #bae6fd; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .lucky-done[hidden] { display: none; }
+    .lucky-done.is-done { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.16); color: #bbf7d0; }
+    .lucky-done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lucky-spot-note { margin: 0 0 10px; font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
+    .lucky-more-label { margin: 4px 0 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.03em; color: var(--muted); }
+    @media (min-width: 520px) {
+      .lucky-spot { grid-template-columns: 1fr 1fr; }
+      .lucky-spot-item.is-tip { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1000px) {
+      .lucky-spot { grid-template-columns: 1fr 1fr 1.35fr; }
+      .lucky-spot-item.is-tip { grid-column: auto; }
+      #luckyGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #luckyGrid .lucky-lotto { grid-column: 1 / -1; }
+    }
+  </style>
 </head>
 <body>
   <main class="container">
@@ -1342,8 +1373,23 @@
           <span class="lucky-score-num"><strong id="luckyScoreNum">0</strong>점</span>
           <div class="lucky-bar"><span id="luckyBarFill"></span></div>
         </div>
+        <div class="lucky-spot" id="luckySpot" aria-label="오늘의 행운 포인트">
+          <div class="lucky-spot-item is-color">
+            <span class="lucky-spot-ico" aria-hidden="true">🎨</span>
+            <span class="lucky-spot-body"><span class="lucky-spot-k">행운 컬러</span><span class="lucky-spot-v"><span class="swatch" id="luckySpotSwatch"></span><strong id="luckySpotColor">-</strong></span></span>
+          </div>
+          <div class="lucky-spot-item is-dir">
+            <span class="lucky-compass" aria-hidden="true"><span id="luckySpotNeedle">↑</span></span>
+            <span class="lucky-spot-body"><span class="lucky-spot-k">행운 방위</span><span class="lucky-spot-v"><strong id="luckySpotDir">-</strong><small id="luckySpotDirHint"></small></span></span>
+          </div>
+          <div class="lucky-spot-item is-tip">
+            <span class="lucky-spot-body"><span class="lucky-spot-k">작은 실천 1줄</span><span class="lucky-spot-v" id="luckySpotTip">-</span></span>
+            <button type="button" class="lucky-done" id="luckyDoneBtn" aria-pressed="false">오늘 실천했어요</button>
+          </div>
+        </div>
+        <p class="lucky-spot-note">컬러·방위·실천 한 줄만 먼저 보고, 아래에서 숫자·음식·시간까지 확인하세요. 실천 체크는 이 브라우저에만 저장됩니다.</p>
+        <p class="lucky-more-label">숫자·음식·시간·로또</p>
         <div class="lucky-grid" id="luckyGrid"></div>
-        <p class="lucky-tip" id="luckyTip"></p>
         <div class="lucky-next-actions" role="group" aria-label="행운 리포트 이어보기">
           <button type="button" class="btn btn-primary" id="luckyTomorrowBtn">내일 행운 미리보기 →</button>
           <button type="button" class="btn btn-share" id="shareLuckyLinkBtn">🔗 오늘의 행운 링크 공유</button>
@@ -2454,6 +2500,8 @@
       '동남쪽': '창가의 밝은 자리', '서남쪽': '따뜻하고 포근한 자리',
       '동북쪽': '조용히 집중하는 자리', '서북쪽': '생각을 정리하는 자리'
     };
+    /* 나침반 바늘 각도(북=0, 시계 방향) */
+    const LUCKY_DIR_DEG = { '북쪽': 0, '동북쪽': 45, '동쪽': 90, '동남쪽': 135, '남쪽': 180, '서남쪽': 225, '서쪽': 270, '서북쪽': 315 };
     const LUCKY_FOODS = ['따뜻한 국물 요리', '제철 채소 샐러드', '붉은 과일(사과·딸기)', '견과류 한 줌', '생선구이', '두부 요리', '보리차·녹차', '고구마', '달걀 요리', '검은콩 밥', '김치찌개', '유자차'];
     const LUCKY_HOUR_RANGES = ['23:30~01:29', '01:30~03:29', '03:30~05:29', '05:30~07:29', '07:30~09:29', '09:30~11:29', '11:30~13:29', '13:30~15:29', '15:30~17:29', '17:30~19:29', '19:30~21:29', '21:30~23:29'];
     const LUCKY_EL_TIP = {
@@ -2577,10 +2625,22 @@
       if (scoreEl) scoreEl.textContent = String(L.score);
       const barEl = document.getElementById('luckyBarFill');
       if (barEl) barEl.style.width = L.score + '%';
+      /* 컬러·방위·실천은 위 스포트라이트에서 크게 보여 주고, 격자에는 나머지 항목만 둔다. */
+      const spotColor = document.getElementById('luckySpotColor');
+      if (spotColor) spotColor.textContent = L.color.name;
+      const spotSwatch = document.getElementById('luckySpotSwatch');
+      if (spotSwatch) spotSwatch.style.background = L.color.hex;
+      const spotDir = document.getElementById('luckySpotDir');
+      if (spotDir) spotDir.textContent = L.dir;
+      const spotDirHint = document.getElementById('luckySpotDirHint');
+      if (spotDirHint) spotDirHint.textContent = L.dirHint;
+      const spotNeedle = document.getElementById('luckySpotNeedle');
+      if (spotNeedle) spotNeedle.style.setProperty('--deg', (LUCKY_DIR_DEG[L.dir] || 0) + 'deg');
+      const spotTip = document.getElementById('luckySpotTip');
+      if (spotTip) spotTip.textContent = L.tip;
+      syncLuckyPractice(offset);
       const items = [
-        { k: '🎨 행운 컬러', v: L.color.name, swatch: L.color.hex },
         { k: '🔢 행운 숫자', v: String(L.number) },
-        { k: '🧭 행운 방위', v: `${L.dir} · ${L.dirHint}` },
         { k: '🍽️ 추천 음식', v: L.food },
         { k: '⏰ 행운의 시간', v: L.hourLabel, time: true }
       ];
@@ -2589,12 +2649,40 @@
         + `<div class="lucky-item lucky-lotto"><span class="lucky-k">🎱 ${word}의 행운 로또 번호</span>`
         + `<div class="lucky-lotto-balls">${L.lotto.map(n => `<span class="lucky-lotto-ball">${n}</span>`).join('')}</div>`
         + `<span class="lucky-lotto-note">${LUCKY_LOTTO_NOTE}</span></div>`;
-      const tip = document.getElementById('luckyTip');
-      if (tip) tip.textContent = `💡 ${L.tip}`;
       const exampleNote = document.getElementById('luckyExampleNote');
       if (exampleNote) exampleNote.hidden = !(currentSajuData && currentSajuData.isExample);
       syncLuckyWeekSelection();
       return L;
+    }
+
+    /* ---------- 오늘의 실천 체크 (날짜별, 이 브라우저에만) ---------- */
+    const LUCKY_DONE_KEY = 'notopened_saju_practice_v1';
+
+    function luckyPracticeDays() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LUCKY_DONE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed.filter(d => typeof d === 'string' && DATE_KEY_RE.test(d)) : [];
+      } catch (e) { return []; }
+    }
+
+    function syncLuckyPractice(offset) {
+      const btn = document.getElementById('luckyDoneBtn');
+      if (!btn) return;
+      const isToday = Number(offset || 0) === 0;
+      const done = luckyPracticeDays().includes(luckyToday(0).key);
+      btn.hidden = !isToday;
+      btn.setAttribute('aria-pressed', String(done));
+      btn.classList.toggle('is-done', done);
+      btn.textContent = done ? '✓ 오늘 실천 완료' : '오늘 실천했어요';
+    }
+
+    function toggleLuckyPractice() {
+      const key = luckyToday(0).key;
+      const days = luckyPracticeDays();
+      const done = days.includes(key);
+      const next = done ? days.filter(d => d !== key) : days.concat(key).slice(-180);
+      try { localStorage.setItem(LUCKY_DONE_KEY, JSON.stringify(next)); } catch (e) { /* 저장 불가 시 표시만 생략 */ }
+      syncLuckyPractice(0);
     }
 
     /* ---------- 이번 주 행운 달력 (월~일 7일) ---------- */
@@ -5210,6 +5298,9 @@
         if (luckyTomBtn) luckyTomBtn.addEventListener('click', () => {
           selectLuckyDay(luckyOffset === 0 ? 1 : 0);
         });
+
+        const luckyDoneBtn = document.getElementById('luckyDoneBtn');
+        if (luckyDoneBtn) luckyDoneBtn.addEventListener('click', toggleLuckyPractice);
 
         document.querySelectorAll('#luckyWeekCard button[data-week]').forEach(btn => {
           btn.addEventListener('click', () => selectLuckyWeek(Number(btn.dataset.week)));

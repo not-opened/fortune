@@ -110,3 +110,16 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 @media(max-width:420px){.daily-pick{grid-template-columns:auto minmax(0,1fr)}.pick-go{grid-column:2;justify-self:start;font-size:.8rem}.next-links a{width:100%;justify-content:center}}
 /* 2026-12-09 6차: 최근 본 꿈 테마 태그 */
 .recent-tag{flex:0 0 auto;padding:0 6px;border-radius:6px;border:1px solid rgba(253,230,138,.38);background:rgba(253,230,138,.12);color:var(--link);font-size:.72rem;font-weight:800;line-height:1.65;white-space:nowrap}
+/* 2026-12-10 2차: 인기 꿈 키워드 빠른 점프 · 꿈 해석 뒤 오늘의 행운 카드 */
+.dream-jump{margin:.55rem 0 .2rem}
+.dream-jump.is-hub{margin:.65rem 0 .1rem}
+.dream-jump-label{margin:0 0 .4rem;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--link)}
+.dream-jump-row{display:flex;flex-wrap:wrap;gap:.4rem}
+.dream-jump-row a{display:inline-flex;align-items:center;min-height:40px;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:#101c31;text-decoration:none;font-size:.9rem;font-weight:700;transition:border-color .15s ease,background-color .15s ease}
+.dream-jump-row a:hover{border-color:var(--link);background:var(--card-2)}
+.dream-jump-row a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.dream-lucky{background:linear-gradient(150deg,#1a2942,#12202f);border-color:#3b5674}
+.dream-lucky-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.dream-lucky-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0f1b2c;text-decoration:none;font-weight:800;font-size:.92rem}
+.dream-lucky-cta a:first-child{background:var(--link);color:#142036;border-color:var(--link)}
+@media(max-width:420px){.dream-lucky-cta a{width:100%}}
