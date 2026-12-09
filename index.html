@@ -1196,6 +1196,17 @@
       #luckyGrid .lucky-lotto { grid-column: 1 / -1; }
     }
   </style>
+<style id="consult-cta-1210">/* 2026-12-10: 결과 카드 바로 아래 무료 상담 CTA (개인정보 파라미터 없음) */
+    .consult-cta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 11px 13px; border: 1px solid rgba(250, 204, 21, 0.42); border-left: 3px solid var(--gold); border-radius: 12px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(56, 189, 248, 0.06)); text-decoration: none; color: inherit; }
+    .consult-cta:hover { background: linear-gradient(135deg, rgba(250, 204, 21, 0.17), rgba(56, 189, 248, 0.11)); }
+    .consult-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .consult-cta-ico { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(250, 204, 21, 0.16); font-size: 1rem; line-height: 1; }
+    .consult-cta-text { display: block; min-width: 0; }
+    .consult-cta-text strong { display: block; font-size: 0.93rem; font-weight: 800; line-height: 1.35; color: var(--text); word-break: keep-all; }
+    .consult-cta-text span { display: block; margin-top: 2px; font-size: 0.78rem; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+    .consult-cta-go { font-size: 0.8rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    @media (max-width: 400px) { .consult-cta { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; } .consult-cta-go { grid-column: 2; justify-self: start; white-space: normal; } }
+  </style>
 </head>
 <body>
   <main class="container">
@@ -1355,6 +1366,13 @@
         </div>
         <p class="share-privacy-note">공유 문구와 링크에는 생년월일·출생시간이 담기지 않습니다. 원국까지 보내려면 ‘결과 공유하기’나 ‘이미지 저장’을 쓰세요.</p>
 
+        <!-- 2026-12-10: 사주 결과 바로 아래 무료 상담 CTA (생년월일·출생시간은 링크에 담지 않음) -->
+        <a class="consult-cta" href="/fortune/consult/" data-consult-cta="saju">
+          <span class="consult-cta-ico" aria-hidden="true">✉</span>
+          <span class="consult-cta-text"><strong>이 사주, 더 궁금한 건 이메일로 풀이 받기</strong><span>질문 한 가지만 적으면 AI가 참고용 풀이를 보내 드려요. 무료, 로그인 없이.</span></span>
+          <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+        </a>
+
         <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 -->
         <div class="bridge-box">
           <div class="bridge-title">✨ 이어서 보면 딱 좋은 다음 콘텐츠</div>
@@ -1418,6 +1436,12 @@
           <button type="button" class="btn btn-share" id="shareLuckyBtn">📤 행운 카드 공유</button>
           <button type="button" class="btn btn-save-img" id="saveLuckyImgBtn">🖼️ 행운 카드 저장</button>
         </div>
+        <!-- 2026-12-10: 행운 리포트 바로 아래 무료 상담 CTA -->
+        <a class="consult-cta" href="/fortune/consult/" data-consult-cta="lucky">
+          <span class="consult-cta-ico" aria-hidden="true">✉</span>
+          <span class="consult-cta-text"><strong>오늘 행운, 내 고민에 맞춰 물어보기</strong><span>이직·연애·돈 같은 고민 한 가지를 적으면 AI가 참고용으로 풀어 드려요.</span></span>
+          <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+        </a>
       </div>
 
       <!-- 행운 리포트에서 유튜브 꿈풀이 영상으로 이어지는 동선 -->
@@ -1579,6 +1603,13 @@
           <button type="button" class="btn btn-save-img" id="saveDreamImgBtn">🖼️ 결과 이미지 저장</button>
         </div>
 
+        <!-- 2026-12-10: 꿈해몽 결과 바로 아래 무료 상담 CTA (상담 종류만 넘김) -->
+        <a class="consult-cta" href="/fortune/consult/?kind=dream" data-consult-cta="dream">
+          <span class="consult-cta-ico" aria-hidden="true">✉</span>
+          <span class="consult-cta-text"><strong>이 꿈, 내 상황까지 맞춘 풀이 받기</strong><span>꿈 이야기 한 가지만 적으면 AI가 참고용 풀이를 이메일로 보내 드려요.</span></span>
+          <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+        </a>
+
         <div class="bridge-box">
           <div class="bridge-title">✨ 이어서 보면 딱 좋은 다음 콘텐츠</div>
           <div class="bridge-grid">
@@ -1686,6 +1717,12 @@
             </div>
             <p class="pair-link-note">링크에는 두 MBTI 유형만 담기고, 생년월일·출생시간은 담기지 않습니다.</p>
           </div>
+          <!-- 2026-12-10: MBTI 궁합 결과 바로 아래 무료 상담 CTA -->
+          <a class="consult-cta" href="/fortune/consult/" data-consult-cta="mbti">
+            <span class="consult-cta-ico" aria-hidden="true">✉</span>
+            <span class="consult-cta-text"><strong>이 궁합, 관계 고민까지 이어서 물어보기</strong><span>질문 한 가지만 적으면 AI가 참고용 풀이를 이메일로 보내 드려요. 무료.</span></span>
+            <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+          </a>
         </div>
         </div>
 

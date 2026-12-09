@@ -130,3 +130,12 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 @media(max-width:420px){.dream-lucky-cta a{width:100%}}
 /* 인기 키워드 칩·다음 코너 칩이 좁은 폭에서도 한 줄에 과하게 붙지 않도록 */
 @media(max-width:380px){.dream-jump-row a{font-size:.86rem;padding:.3rem .6rem}}
+/* 2026-12-10: 꿈 해석 하단 무료 상담 카드 */
+.dream-ask{border-color:rgba(253,230,138,.45);background:linear-gradient(150deg,#1d2740,#131f33)}
+.dream-ask h2{color:#fff}
+.dream-ask .note{color:#dbe6f5;line-height:1.62}
+.dream-ask-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.dream-ask-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.45rem 1rem;border-radius:10px;border:1px solid var(--link);background:var(--link);color:#142036;font-weight:800;text-decoration:none}
+.dream-ask-cta a:hover{filter:brightness(1.06)}
+.dream-ask-cta a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:420px){.dream-ask-cta a{width:100%}}

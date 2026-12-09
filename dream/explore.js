@@ -151,6 +151,23 @@
       lucky.append(lh, lp, cta);
       article.append(lucky);
 
+      /* 2026-12-10: 꿈 해석을 읽은 직후 무료 상담으로 이어지는 카드 (꿈 종류만 넘기고 개인정보는 담지 않음) */
+      const ask = document.createElement('section');
+      ask.className = 'card dream-ask';
+      const askH = document.createElement('h2');
+      askH.textContent = '이 꿈, 내 상황까지 맞춰 물어보기';
+      const askP = document.createElement('p');
+      askP.className = 'note';
+      askP.textContent = '꿈 이야기 한 가지만 적으면 낫오픈드가 운영하는 AI가 참고용 풀이를 이메일로 보내 드려요. 무료이고, 구글 로그인이나 전화번호는 필요하지 않습니다.';
+      const askCta = document.createElement('div');
+      askCta.className = 'dream-ask-cta';
+      const askA = document.createElement('a');
+      askA.href = '/fortune/consult/?kind=dream';
+      askA.textContent = '✉ 무료로 꿈 상담 신청하기';
+      askCta.append(askA);
+      ask.append(askH, askP, askCta);
+      article.append(ask);
+
       const recent = recentBlock(4, '최근 본 꿈풀이');
       if (recent) article.append(recent);
     }
