@@ -846,6 +846,7 @@
     /* 이번 주 행운 달력 */
     .lucky-week-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .lucky-week-head h3 { margin: 0; font-size: 0.95rem; font-weight: 800; }
+    .lw-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .lucky-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0 4px; }
     .lucky-week-day {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -862,7 +863,7 @@
     .lucky-week-day .visit-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ok); }
     /* 2026-12-10 새벽 3차: 실천 체크를 달력 칸에 표시 */
     .lucky-week-day .marks { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 10px; }
-    .lucky-week-day .practice-check { font-size: 0.58rem; font-weight: 900; line-height: 1; color: var(--gold, #d8b24a); }
+    .lucky-week-day .practice-check { font-size: 0.66rem; font-weight: 900; line-height: 1; color: #f2c14e; text-shadow: 0 0 6px rgba(242, 193, 78, 0.35); }
     .lucky-week-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; font-size: 0.68rem; }
     .lucky-week-legend .legend-item { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); }
     .lucky-week-legend .legend-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
@@ -1419,8 +1420,10 @@
       <div class="card" id="luckyWeekCard">
         <div class="lucky-week-head">
           <h3 id="luckyWeekTitle">🗓️ 이번 주 행운 달력</h3>
-          <span class="pill pill-good" id="luckyWeekStreak">이번 주 1일 방문</span>
-          <span class="pill pill-practice" id="luckyPracticeStreak" hidden>✅ 1일 연속 실천</span>
+          <span class="lw-pills">
+            <span class="pill pill-good" id="luckyWeekStreak">이번 주 1일 방문</span>
+            <span class="pill pill-practice" id="luckyPracticeStreak" hidden>✅ 1일 연속 실천</span>
+          </span>
         </div>
         <div class="lucky-week-switch" role="group" aria-label="행운 달력 주 선택">
           <button type="button" class="lucky-week-switch-btn active" id="luckyWeekThisBtn" data-week="0" aria-pressed="true">이번 주</button>
