@@ -860,6 +860,14 @@
     .lucky-week-day .mini { width: 100%; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.25); overflow: hidden; }
     .lucky-week-day .mini > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #facc15); }
     .lucky-week-day .visit-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ok); }
+    /* 2026-12-10 새벽 3차: 실천 체크를 달력 칸에 표시 */
+    .lucky-week-day .marks { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 10px; }
+    .lucky-week-day .practice-check { font-size: 0.58rem; font-weight: 900; line-height: 1; color: var(--gold, #d8b24a); }
+    .lucky-week-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; font-size: 0.68rem; }
+    .lucky-week-legend .legend-item { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); }
+    .lucky-week-legend .legend-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+    .lucky-week-legend .legend-check { font-weight: 900; color: var(--gold, #d8b24a); }
+    .pill-practice { border-color: rgba(216, 178, 74, 0.55); background: rgba(216, 178, 74, 0.14); color: var(--gold, #d8b24a); }
     .lucky-week-day.is-today .wd { color: var(--accent); }
     .lucky-week-day.is-today { border-color: rgba(56, 189, 248, 0.55); }
     .lucky-week-day[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
@@ -1412,6 +1420,7 @@
         <div class="lucky-week-head">
           <h3 id="luckyWeekTitle">🗓️ 이번 주 행운 달력</h3>
           <span class="pill pill-good" id="luckyWeekStreak">이번 주 1일 방문</span>
+          <span class="pill pill-practice" id="luckyPracticeStreak" hidden>✅ 1일 연속 실천</span>
         </div>
         <div class="lucky-week-switch" role="group" aria-label="행운 달력 주 선택">
           <button type="button" class="lucky-week-switch-btn active" id="luckyWeekThisBtn" data-week="0" aria-pressed="true">이번 주</button>
@@ -1419,6 +1428,7 @@
         </div>
         <p class="sub-note" id="luckyWeekBest" aria-live="polite">이번 주 날짜별 행운 지수를 모으는 중이에요.</p>
         <div class="lucky-week-grid" id="luckyWeekGrid" role="group" aria-label="이번 주 날짜별 행운 지수"></div>
+        <p class="sub-note lucky-week-legend"><span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>방문한 날</span><span class="legend-item"><span class="legend-check" aria-hidden="true">✓</span>실천 체크한 날</span></p>
         <div class="lucky-week-actions">
           <button type="button" class="btn btn-share" id="shareLuckyWeekBtn">💌 이번 주 최고 길일 친구에게 알려주기</button>
         </div>
@@ -2683,6 +2693,23 @@
       const next = done ? days.filter(d => d !== key) : days.concat(key).slice(-180);
       try { localStorage.setItem(LUCKY_DONE_KEY, JSON.stringify(next)); } catch (e) { /* 저장 불가 시 표시만 생략 */ }
       syncLuckyPractice(0);
+      if (document.getElementById('luckyWeekGrid')) renderLuckyWeek();
+    }
+
+    /* 오늘(없으면 어제)부터 거꾸로 이어진 실천 일수 */
+    function luckyPracticeStreak(days) {
+      const seen = new Set(days);
+      let start = 0;
+      if (!seen.has(luckyToday(0).key)) {
+        if (!seen.has(luckyToday(-1).key)) return 0;
+        start = 1;
+      }
+      let streak = 0;
+      for (let i = start; i < 60; i++) {
+        if (!seen.has(luckyToday(-i).key)) break;
+        streak += 1;
+      }
+      return streak;
     }
 
     /* ---------- 이번 주 행운 달력 (월~일 7일) ---------- */
@@ -2775,6 +2802,8 @@
       const isNext = luckyWeek === 1;
       const days = luckyVisitDays();
       const visited = new Set(days);
+      const practicedDays = luckyPracticeDays();
+      const practiced = new Set(practicedDays);
       const offsets = luckyWeekOffsets(luckyWeek);
       const cells = offsets.map(offset => ({ offset, R: buildLuckyReport(offset) }));
       const coming = cells.filter(c => c.offset >= 0);
@@ -2791,11 +2820,13 @@
         const dt = m ? `${m[1]}/${m[2]}` : '';
         const isToday = c.offset === 0;
         const seen = visited.has(luckyToday(c.offset).key);
-        return `<button type="button" class="lucky-week-day${isToday ? ' is-today' : ''}${c === best ? ' is-best' : ''}" data-offset="${c.offset}"`
-          + ` aria-pressed="${c.offset === Number(luckyOffset)}" aria-label="${c.R.dateLabel} 행운 지수 ${c.R.score}점${isToday ? ', 오늘' : ''}">`
+        const didPractice = practiced.has(luckyToday(c.offset).key);
+        return `<button type="button" class="lucky-week-day${isToday ? ' is-today' : ''}${didPractice ? ' is-practiced' : ''}${c === best ? ' is-best' : ''}" data-offset="${c.offset}"`
+          + ` aria-pressed="${c.offset === Number(luckyOffset)}" aria-label="${c.R.dateLabel} 행운 지수 ${c.R.score}점${isToday ? ', 오늘' : ''}${seen ? ', 방문' : ''}${didPractice ? ', 실천 체크 완료' : ''}">`
           + `<span class="wd">${wd}</span><span class="dt">${dt}</span><span class="sc">${c.R.score}</span>`
           + `<span class="mini"><span style="width:${c.R.score}%"></span></span>`
-          + `<span class="visit-dot"${seen ? '' : ' style="visibility:hidden"'}></span></button>`;
+          + `<span class="marks"><span class="visit-dot"${seen ? '' : ' style="visibility:hidden"'}></span>`
+          + `<span class="practice-check"${didPractice ? '' : ' style="visibility:hidden"'} aria-hidden="true">✓</span></span></button>`;
       }).join('');
       grid.querySelectorAll('button[data-offset]').forEach(btn => {
         btn.addEventListener('click', () => selectLuckyDay(Number(btn.dataset.offset)));
@@ -2817,6 +2848,16 @@
         streakEl.textContent = isNext
           ? '다음 주 미리보기'
           : (streak > 1 ? `🔥 ${streak}일 연속 · ` : '') + `이번 주 ${weekVisits}일 방문`;
+      }
+      const practiceEl = document.getElementById('luckyPracticeStreak');
+      if (practiceEl) {
+        const pStreak = isNext ? 0 : luckyPracticeStreak(practicedDays);
+        const weekPractice = offsets.filter(o => practiced.has(luckyToday(o).key)).length;
+        practiceEl.hidden = !isNext && pStreak < 1 && weekPractice < 1;
+        practiceEl.textContent = pStreak >= 1
+          ? `✅ ${pStreak}일 연속 실천`
+          : (weekPractice >= 1 ? `✅ 이번 주 ${weekPractice}일 실천` : '');
+        if (isNext) practiceEl.hidden = true;
       }
     }
 
