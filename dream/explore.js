@@ -102,7 +102,7 @@
       }
       const cross = document.createElement('div');
       cross.className = 'next-links';
-      [['/fortune/?tab=saju', '🔮 내 사주·오늘의 행운'], ['/quiz/', '🧠 상식 퀴즈 88문항'], ['/fortune/themes/', '🧭 상황별로 비교하기']].forEach(([href, text]) => {
+      [['/fortune/?tab=saju', '🔮 내 사주·오늘의 행운'], ['/quiz/', '🧠 상식 퀴즈 88문항'], ['/fortune/themes/', '🧭 상황별로 비교하기'], ['/fortune/dream/', '🌙 꿈풀이 78편 전체']].forEach(([href, text]) => {
         const a = document.createElement('a');
         a.href = href;
         a.textContent = text;
@@ -139,7 +139,7 @@
       lh.textContent = '꿈을 풀었다면, 오늘 하루는?';
       const lp = document.createElement('p');
       lp.className = 'note';
-      lp.textContent = '오늘의 행운 컬러·방위와 작은 실천 1줄, 그리고 이번 주 날짜별 행운 지수까지 한 화면에서 볼 수 있어요. 생년월일은 이 브라우저에서만 계산됩니다.';
+      lp.textContent = '오늘의 행운 컬러·방위, 작은 실천 1줄, 이번 주 실천 진행까지 한 화면에서 볼 수 있어요. 생년월일은 이 브라우저에서만 계산되고 저장되지 않습니다.';
       const cta = document.createElement('div');
       cta.className = 'dream-lucky-cta';
       [['/fortune/?tab=lucky#luckyCard', '🍀 오늘의 행운 포인트 보기'], ['/fortune/?tab=saju', '🔮 내 사주 오행 보기']].forEach(([href, text]) => {

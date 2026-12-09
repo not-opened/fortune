@@ -118,8 +118,15 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 .dream-jump-row a{display:inline-flex;align-items:center;min-height:40px;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:#101c31;text-decoration:none;font-size:.9rem;font-weight:700;transition:border-color .15s ease,background-color .15s ease}
 .dream-jump-row a:hover{border-color:var(--link);background:var(--card-2)}
 .dream-jump-row a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.dream-lucky{background:linear-gradient(150deg,#1a2942,#12202f);border-color:#3b5674}
-.dream-lucky-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.dream-lucky-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0f1b2c;text-decoration:none;font-weight:800;font-size:.92rem}
+.dream-lucky{background:linear-gradient(150deg,#1a2942,#12202f);border-color:rgba(125,166,214,.5)}
+/* 2026-12-10 새벽 5차: 하단 '오늘 하루' 카드 문구·대비 다듬기, 좁은 폭 배치 */
+.dream-lucky h2{color:#fff}
+.dream-lucky .note{color:#dbe6f5;line-height:1.62}
+.dream-lucky-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.dream-lucky-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.4rem .9rem;border-radius:10px;border:1px solid rgba(125,166,214,.45);background:#0f1b2c;color:#e8eefb;text-decoration:none;font-weight:800;font-size:.92rem}
+.dream-lucky-cta a:hover{border-color:var(--link);background:#18294a}
+.dream-lucky-cta a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .dream-lucky-cta a:first-child{background:var(--link);color:#142036;border-color:var(--link)}
 @media(max-width:420px){.dream-lucky-cta a{width:100%}}
+/* 인기 키워드 칩·다음 코너 칩이 좁은 폭에서도 한 줄에 과하게 붙지 않도록 */
+@media(max-width:380px){.dream-jump-row a{font-size:.86rem;padding:.3rem .6rem}}

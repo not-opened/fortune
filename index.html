@@ -868,6 +868,17 @@
     .lucky-week-legend .legend-item { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); }
     .lucky-week-legend .legend-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
     .lucky-week-legend .legend-check { font-weight: 900; color: var(--gold, #d8b24a); }
+    /* 2026-12-10 새벽 5차: 이번 주 실천 진행 요약 */
+    .lucky-practice-progress { margin: 0 0 10px; padding: 9px 11px 10px; border: 1px solid rgba(216, 178, 74, 0.32); border-radius: 12px; background: rgba(216, 178, 74, 0.08); }
+    .lpp-row { display: flex; align-items: baseline; gap: 6px 8px; flex-wrap: wrap; }
+    .lpp-label { font-size: 0.78rem; font-weight: 800; color: var(--gold, #d8b24a); }
+    .lpp-count { font-size: 0.78rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+    .lpp-count b { font-size: 1rem; }
+    .lpp-note { margin: 5px 0 0; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .lpp-note.is-done { color: var(--gold, #d8b24a); }
+    .lpp-bar { height: 6px; margin-top: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+    .lpp-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #d8b24a, #f2c14e); transition: width 0.25s ease; }
+    .lw-pills .pill[hidden], .lucky-practice-progress[hidden] { display: none; }
     .pill-practice { border-color: rgba(216, 178, 74, 0.55); background: rgba(216, 178, 74, 0.14); color: var(--gold, #d8b24a); }
     .lucky-week-day.is-today .wd { color: var(--accent); }
     .lucky-week-day.is-today { border-color: rgba(56, 189, 248, 0.55); }
@@ -1422,7 +1433,7 @@
           <h3 id="luckyWeekTitle">🗓️ 이번 주 행운 달력</h3>
           <span class="lw-pills">
             <span class="pill pill-good" id="luckyWeekStreak">이번 주 1일 방문</span>
-            <span class="pill pill-practice" id="luckyPracticeStreak" hidden>✅ 1일 연속 실천</span>
+            <span class="pill pill-practice" id="luckyPracticeStreak" hidden>✅ 이번 주 0/7일 실천</span>
           </span>
         </div>
         <div class="lucky-week-switch" role="group" aria-label="행운 달력 주 선택">
@@ -1432,6 +1443,15 @@
         <p class="sub-note" id="luckyWeekBest" aria-live="polite">이번 주 날짜별 행운 지수를 모으는 중이에요.</p>
         <div class="lucky-week-grid" id="luckyWeekGrid" role="group" aria-label="이번 주 날짜별 행운 지수"></div>
         <p class="sub-note lucky-week-legend"><span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>방문한 날</span><span class="legend-item"><span class="legend-check" aria-hidden="true">✓</span>실천 체크한 날</span></p>
+        <!-- 2026-12-10 새벽 5차: 이번 주 N/7일 실천 진행 요약 -->
+        <div class="lucky-practice-progress" id="luckyPracticeProgress">
+          <div class="lpp-row">
+            <span class="lpp-label">🌿 이번 주 실천</span>
+            <span class="lpp-count"><b id="luckyPracticeCount">0</b> / 7일</span>
+          </div>
+          <div class="lpp-bar" id="luckyPracticeBar" role="progressbar" aria-label="이번 주 실천 진행" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="luckyPracticeFill"></i></div>
+          <p class="lpp-note" id="luckyPracticeNote">오늘 실천에 체크하면 여기부터 채워져요.</p>
+        </div>
         <div class="lucky-week-actions">
           <button type="button" class="btn btn-share" id="shareLuckyWeekBtn">💌 이번 주 최고 길일 친구에게 알려주기</button>
         </div>
@@ -2853,14 +2873,36 @@
           : (streak > 1 ? `🔥 ${streak}일 연속 · ` : '') + `이번 주 ${weekVisits}일 방문`;
       }
       const practiceEl = document.getElementById('luckyPracticeStreak');
+      const weekPractice = offsets.filter(o => practiced.has(luckyToday(o).key)).length;
       if (practiceEl) {
         const pStreak = isNext ? 0 : luckyPracticeStreak(practicedDays);
-        const weekPractice = offsets.filter(o => practiced.has(luckyToday(o).key)).length;
         practiceEl.hidden = !isNext && pStreak < 1 && weekPractice < 1;
-        practiceEl.textContent = pStreak >= 1
-          ? `✅ ${pStreak}일 연속 실천`
-          : (weekPractice >= 1 ? `✅ 이번 주 ${weekPractice}일 실천` : '');
+        practiceEl.textContent = pStreak >= 2
+          ? `🔥 ${pStreak}일 연속 · 이번 주 ${weekPractice}/7일`
+          : `✅ 이번 주 ${weekPractice}/7일 실천`;
         if (isNext) practiceEl.hidden = true;
+      }
+      /* 이번 주 실천 진행 요약 — 달력의 체크 표시와 함께 보이게 */
+      const progEl = document.getElementById('luckyPracticeProgress');
+      if (progEl) {
+        const countEl = document.getElementById('luckyPracticeCount');
+        const noteEl = document.getElementById('luckyPracticeNote');
+        const fillEl = document.getElementById('luckyPracticeFill');
+        const barEl = document.getElementById('luckyPracticeBar');
+        const done = weekPractice >= 7;
+        if (countEl) countEl.textContent = String(weekPractice);
+        if (noteEl) {
+          noteEl.classList.toggle('is-done', done);
+          noteEl.textContent = isNext
+            ? '다음을 고르는 중이에요. 이번 주로 돌아오면 진행이 보여요.'
+            : (done ? '이번 주 7일 모두 실천했어요 🎉'
+              : (weekPractice === 0 ? '오늘 실천에 체크하면 여기부터 채워져요.' : `이번 주 ${7 - weekPractice}일 남았어요.`));
+        }
+        if (fillEl) fillEl.style.width = Math.round((weekPractice / 7) * 100) + '%';
+        if (barEl) {
+          barEl.setAttribute('aria-valuenow', String(weekPractice));
+          barEl.setAttribute('aria-valuetext', `이번 주 7일 중 ${weekPractice}일 실천`);
+        }
       }
     }
 
