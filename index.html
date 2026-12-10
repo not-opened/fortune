@@ -3451,6 +3451,15 @@
         .slice(0, 3);
 
       box.innerHTML = '';
+      /* 2026-12-11 새벽 6차: 인기 꿈 칩은 연관 꿈·지금 보는 꿈과 겹치면 숨긴다 */
+      const pop = document.getElementById('dreamPopularChips');
+      if (pop) {
+        const seen = new Set(scored.map(function (o) { return o.dream.id; }));
+        seen.add(d.id);
+        pop.querySelectorAll('[data-dream-hot]').forEach(function (chip) {
+          chip.hidden = seen.has(chip.getAttribute('data-dream-hot'));
+        });
+      }
       if (!scored.length) {
         box.hidden = true;
         return;
@@ -3468,15 +3477,6 @@
         });
         box.appendChild(btn);
       });
-      /* 2026-12-11 새벽 6차: 인기 꿈 칩은 연관 꿈·지금 보는 꿈과 겹치면 숨긴다 */
-      const pop = document.getElementById('dreamPopularChips');
-      if (pop) {
-        const seen = new Set(scored.map(function (o) { return o.dream.id; }));
-        seen.add(d.id);
-        pop.querySelectorAll('[data-dream-hot]').forEach(function (chip) {
-          chip.hidden = seen.has(chip.getAttribute('data-dream-hot'));
-        });
-      }
     }
 
     // --- 3. MBTI 16 TYPES DICTIONARY, 16-Q QUIZ, TOP 3 & COMPATIBILITY ---
