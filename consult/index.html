@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://notopened.com/fortune/consult/">
 <meta name="theme-color" content="#101928">
 <link rel="stylesheet" href="../monthly/monthly.css?v=1">
-<link rel="stylesheet" href="./consult.css?v=3">
-<script defer src="./consult.js?v=2"></script>
-<script defer src="./web-consult.js?v=3"></script>
+<link rel="stylesheet" href="./consult.css?v=4">
+<script defer src="./consult.js?v=3"></script>
+<script defer src="./web-consult.js?v=4"></script>
 <style>.web-application{padding:clamp(.65rem,2vw,1.15rem)}.web-application .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.75rem 0}.manual-application{margin:1.25rem 0 0;padding:.35rem .85rem;border:1px solid var(--stroke);border-radius:12px}.manual-application>summary{font-weight:700;cursor:pointer;padding:.6rem 0;min-height:44px;display:flex;align-items:center;color:var(--accent)}.consult-panel{margin:1rem 0}.consult-kind{border:0;padding:0;margin:.9rem 0 1rem}.consult-kind[hidden]{display:none}.consult-kind legend{font-weight:750;margin-bottom:.5rem}.consult-kind-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.consult-kind-row label{display:flex;align-items:center;gap:.45rem;min-height:48px;padding:.4rem .75rem;border:1px solid var(--stroke);border-radius:10px;cursor:pointer}.consult-kind-row label:has(:checked){border-color:var(--accent);background:rgba(56,189,248,.08)}.consult-kind-row input{width:auto;accent-color:var(--accent)}#fortune-topic-row[hidden],#fortune-birth-row[hidden],#web-dream-note[hidden],#web-fortune-note[hidden]{display:none!important}</style>
 <style id="notopened-responsive-ui">/* Keep the question and application choices ahead of secondary instructions. */
 header>a{display:inline-flex;align-items:center;min-height:44px}
@@ -47,6 +47,32 @@ main>.intro{max-width:58ch;line-height:1.55}
   <li>⏳ 답변은 이메일로, 시간이 걸릴 수 있어요</li>
 </ul>
 <p class="hint" style="margin-top:.5rem">사연에 어울리면 답장에 위로가 될 만한 노래 한 곡을 함께 건넬 수 있어요.</p>
+<section class="consult-samples" aria-labelledby="consult-samples-title">
+  <p class="eyebrow">답변 예시</p>
+  <h2 id="consult-samples-title">낫오픈드 AI는 이렇게 답해드려요</h2>
+  <p class="consult-samples-lede">아래 두 건은 익명으로 각색한 예시예요. 실제 답변은 보내 주신 질문·꿈에 맞춰 달라집니다.</p>
+  <div class="consult-sample-grid">
+    <article class="consult-sample">
+      <p class="consult-sample-q"><span class="consult-sample-k">질문</span>이직을 앞두고 있는데, 지금 회사에 남는 게 좋을까요?</p>
+      <ol class="consult-sample-a">
+        <li>지금 원국은 목(木) 기운이 강하고 토(土)가 적어, 한곳에 오래 머물기보다 새 판을 만들 때 힘이 나는 편으로 읽혀요.</li>
+        <li>다만 올해는 금(金)의 기운이 들어오는 해라, 옮기는 것보다 ‘무엇을 가지고 갈지’ 정하는 쪽이 결과를 좌우해요.</li>
+        <li>남을지 옮길지보다, 앞으로 석 달 안에 내가 얻고 싶은 한 가지를 먼저 정해 보세요.</li>
+      </ol>
+      <p class="consult-sample-tip">오늘의 조언: 이직 제안서에 적을 성과 3개만 먼저 적어 보세요.</p>
+    </article>
+    <article class="consult-sample">
+      <p class="consult-sample-q"><span class="consult-sample-k">꿈</span>비 오는 날, 오래된 집 앞에서 길을 잃었어요.</p>
+      <ol class="consult-sample-a">
+        <li>비는 감정이 흘러내리는 장면, 오래된 집은 아직 정리하지 못한 기억을 가리키는 꿈이에요.</li>
+        <li>길을 잃은 느낌은 결정을 미루고 있다는 신호로 읽히고, 나쁜 꿈보다는 마음이 쉬어 가는 중이라는 쪽에 가까워요.</li>
+        <li>잃어버린 것이 아니라, 아직 고르지 못한 것에 가까워요.</li>
+      </ol>
+      <p class="consult-sample-tip">오늘의 조언: 미뤄 둔 연락 한 통만 먼저 해 보세요.</p>
+    </article>
+  </div>
+  <p class="consult-sample-note">무료 · 개인정보는 답변 후 파기 — 답변 예시는 AI가 쓴 참고용 풀이예요.</p>
+</section>
 <fieldset id="consult-kind" class="consult-kind" hidden>
   <legend>어떤 상담인가요?</legend>
   <div class="consult-kind-row">
@@ -66,6 +92,7 @@ main>.intro{max-width:58ch;line-height:1.55}
       <textarea id="web-question" required maxlength="500" rows="4" aria-describedby="web-question-hint"></textarea>
     </label>
     <p class="hint" id="web-question-hint">실명, 전화번호, 주소나 다른 사람의 개인정보는 적지 마세요.</p>
+    <p class="hint consult-preset-note" id="web-preset-note" hidden></p>
     <details class="optional" id="web-birth-row">
       <summary>생년월일 추가하기 (선택)</summary>
       <label class="field" for="web-birth">생년월일<input id="web-birth" type="date" min="1876-01-01"></label>
@@ -80,6 +107,7 @@ main>.intro{max-width:58ch;line-height:1.55}
     <label class="agreement" for="web-agree"><input id="web-agree" type="checkbox" name="entry.488606339" value="신청 정보가 답변 작성과 이메일 회신에 사용되며, 답변은 AI가 작성하는 참고용 풀이임을 확인했어요." required><span>신청 정보가 답변 작성과 이메일 회신에 사용되며, 답변은 낫오픈드가 운영하는 AI가 작성하는 참고용 풀이라는 점을 확인했어요.</span></label>
     <p class="hint" id="web-form-status" role="alert" hidden></p>
     <button id="web-send" type="submit" class="primary">상담 신청 보내기</button>
+    <p class="consult-reassure" id="web-reassure">🔒 무료 · 개인정보는 답변 후 파기 — 이메일은 답변에만 쓰고 다른 곳에 쓰지 않아요.</p>
   </form>
   <p class="hint" id="web-reply-note">보낸 뒤 받은 메일에서 이메일 주소를 확인해 주세요. 메일이 보이지 않으면 스팸함도 확인해 주세요. 답변까지 시간이 걸릴 수 있어요.</p>
   <div class="actions"><a id="fallback-web-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfYGp4fer4MfNVwglR6U1l9LuCfDng6cvHTYV2OD0I5p558pw/viewform" target="_blank" rel="noopener">신청이 안 되면 구글폼에서 열기</a></div>

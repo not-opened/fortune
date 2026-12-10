@@ -18,10 +18,41 @@
   birth.max = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   // A CTA on a dream result may arrive as /fortune/consult/?kind=dream.
-  // Only the consultation kind is carried in the URL; no birth data ever is.
-  const preset = new URLSearchParams(location.search).get('kind');
-  if (preset === 'dream' || preset === 'fortune') {
-    const radio = kind.querySelector(`input[name="consult-kind"][value="${preset}"]`);
+  // A saju question chip may arrive as /fortune/consult/?topic=job|element|love|dream.
+  // Only a topic identifier travels in the URL; no birth date or time ever is.
+  const PRESETS = {
+    job: {
+      kind: 'fortune',
+      topic: '직장·진로',
+      draft: '올해 이직·직장운이 궁금해요. 지금 회사에 남을지, 옮기는 게 좋을지 알고 싶어요.',
+      note: '이직·직장운 질문을 골라 두었어요. 내 상황을 한 줄 더 붙여 주세요.'
+    },
+    element: {
+      kind: 'fortune',
+      topic: '기타',
+      draft: '내 사주에서 부족한 오행은 무엇이고, 일상에서 어떻게 채우면 좋을까요?',
+      note: '부족한 오행 질문을 골라 두었어요. 궁금한 점을 더 적어 주세요.'
+    },
+    love: {
+      kind: 'fortune',
+      topic: '연애·관계',
+      draft: '요즘 연애·인간관계 고민이 있어요. 어떤 점을 먼저 보면 좋을까요?',
+      note: '연애·관계 질문을 골라 두었어요. 상황을 조금만 더 적어 주세요.'
+    },
+    dream: {
+      kind: 'dream',
+      topic: '',
+      draft: '',
+      note: '꿈풀이로 골라 두었어요. 기억나는 꿈 장면을 적어 주세요.'
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const presetKind = params.get('kind');
+  const presetTopic = PRESETS[params.get('topic') || ''] ? params.get('topic') : '';
+  const preset = presetTopic ? PRESETS[presetTopic] : null;
+  const wantedKind = preset ? preset.kind : presetKind;
+  if (wantedKind === 'dream' || wantedKind === 'fortune') {
+    const radio = kind.querySelector(`input[name="consult-kind"][value="${wantedKind}"]`);
     if (radio) radio.checked = true;
   }
 
@@ -110,4 +141,22 @@
 
   kind.hidden = false;
   updateKind();
+
+  // Question chips on the saju result fill a starter question; the reader can
+  // rewrite it. Only the topic code came through the URL, never birth data.
+  if (preset) {
+    const note = by('web-preset-note');
+    if (preset.draft) {
+      question.value = preset.draft;
+      try { question.setSelectionRange(preset.draft.length, preset.draft.length); } catch (e) { /* ignore */ }
+    }
+    if (note) {
+      note.textContent = preset.note;
+      note.hidden = false;
+    }
+    const mail = document.getElementById('topic');
+    if (mail && preset.topic) mail.value = preset.topic;
+    const mailQ = document.getElementById('question');
+    if (mailQ && preset.draft && !mailQ.value) mailQ.value = preset.draft;
+  }
 })();

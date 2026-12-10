@@ -1207,6 +1207,31 @@
     .consult-cta-go { font-size: 0.8rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
     @media (max-width: 400px) { .consult-cta { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; } .consult-cta-go { grid-column: 2; justify-self: start; white-space: normal; } }
   </style>
+<style id="consult-chips-1211">/* 2026-12-11 1차: 사주 결과 맞춤 질문 칩 · 꿈 검색 0건/복합 꿈 상담 카드 (URL에는 주제 식별자만) */
+    .consult-chips { margin: 12px 0 4px; }
+    .consult-chips-label { display: block; margin: 0 0 7px; font-size: 0.82rem; font-weight: 800; color: var(--muted); word-break: keep-all; }
+    .consult-chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .consult-chip { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 13px; border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 999px; background: rgba(250, 204, 21, 0.09); color: var(--text); font-size: 0.85rem; font-weight: 750; line-height: 1.3; text-decoration: none; word-break: keep-all; }
+    .consult-chip:hover { background: rgba(250, 204, 21, 0.17); border-color: var(--gold); }
+    .consult-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .dream-consult { margin: 10px 0 6px; padding: 12px 13px; border: 1px solid rgba(250, 204, 21, 0.45); border-left: 3px solid var(--gold); border-radius: 12px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.07)); }
+    .dream-consult[hidden] { display: none !important; }
+    .dream-consult strong { display: block; font-size: 0.92rem; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; }
+    .dream-consult p { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+    .dream-consult a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; margin-top: 9px; padding: 9px 13px; border-radius: 10px; background: var(--gold); color: #141d2b; font-size: 0.84rem; font-weight: 800; line-height: 1.3; text-decoration: none; }
+    .dream-consult a:hover { background: #ffe3ad; }
+    .dream-consult a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .dream-consult.is-compact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; }
+    .dream-consult.is-compact strong { font-size: 0.87rem; }
+    .dream-consult.is-compact p { margin: 0; flex: 1 1 210px; font-size: 0.78rem; }
+    .dream-consult.is-compact a { margin-top: 0; min-height: 38px; padding: 7px 12px; }
+    @media (max-width: 400px) {
+      .consult-chip { flex: 1 1 calc(50% - 7px); justify-content: center; text-align: center; }
+      .dream-consult.is-compact { display: block; }
+      .dream-consult.is-compact p { margin-top: 3px; }
+      .dream-consult.is-compact a { margin-top: 8px; width: 100%; justify-content: center; }
+    }
+  </style>
 </head>
 <body>
   <main class="container">
@@ -1373,6 +1398,17 @@
           <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
         </a>
 
+        <!-- 2026-12-11 1차: 사주 결과 하단 맞춤 질문 칩 — 누르면 상담 질문 프리셋이 채워진 상담 페이지로 이동 (URL에 생년월일·출생시간 없음) -->
+        <div class="consult-chips">
+          <span class="consult-chips-label" id="consultChipsLabel">이 사주에서 더 궁금한 것 — 누르면 질문이 미리 채워져요</span>
+          <div class="consult-chip-row" role="group" aria-labelledby="consultChipsLabel">
+            <a class="consult-chip" href="/fortune/consult/?topic=job" data-consult-topic="job">💼 이직·직장운</a>
+            <a class="consult-chip" href="/fortune/consult/?topic=element" data-consult-topic="element">🌱 부족한 오행</a>
+            <a class="consult-chip" href="/fortune/consult/?topic=love" data-consult-topic="love">💞 연애·관계</a>
+            <a class="consult-chip" href="/fortune/consult/?topic=dream&amp;kind=dream" data-consult-topic="dream">🌙 꿈 해몽</a>
+          </div>
+        </div>
+
         <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 -->
         <div class="bridge-box">
           <div class="bridge-title">✨ 이어서 보면 딱 좋은 다음 콘텐츠</div>
@@ -1529,8 +1565,19 @@
             <button type="button" class="btn btn-secondary" id="dreamSentenceClear">지우기</button>
           </div>
           <div class="dream-extract" id="dreamExtractBox" aria-live="polite">
-            <div class="dream-extract-head">추출된 키워드</div>
+            <div class="dream-extract-head" id="dreamExtractHead">추출된 키워드</div>
             <div class="chip-bar dream-extract-chips" id="dreamExtractChips"></div>
+            <!-- 2026-12-11 1차: 사전에 없는 꿈(0건) · 여러 상징이 섞인 꿈에서 무료 상담으로 (상담 종류만 넘김) -->
+            <div class="dream-consult" id="dreamNoResultConsult" hidden>
+              <strong>찾는 꿈이 없나요?</strong>
+              <p>사전에 없는 꿈이라면, 기억나는 장면 3줄만 적어 보내 주세요. 낫오픈드가 운영하는 AI가 직접 읽고 참고용 풀이를 이메일로 보내 드려요.</p>
+              <a href="/fortune/consult/?kind=dream" data-consult-cta="dream-noresult">✉ 무료로 꿈 풀이 받기 →</a>
+            </div>
+            <div class="dream-consult is-compact" id="dreamMultiConsult" hidden>
+              <strong>🌙 여러 상징이 섞인 꿈이에요</strong>
+              <p>아래는 키워드별 풀이예요. 꿈 전체 장면을 3줄로 보내면 AI가 한 번에 이어서 풀어 드려요.</p>
+              <a href="/fortune/consult/?kind=dream" data-consult-cta="dream-multi">무료 상담 →</a>
+            </div>
             <div class="dream-list" id="dreamMatchList"></div>
             <div class="chip-bar dream-suggest-chips" id="dreamSuggestChips"></div>
             <p class="sub-note" id="dreamExtractHint" style="margin:0;"></p>
@@ -1564,6 +1611,11 @@
           <button type="button" class="chip" data-cat="음식/생활">음식/생활</button>
         </div>
           <div class="dream-list" id="dreamList"></div>
+          <div class="dream-consult" id="dreamKeywordConsult" hidden>
+            <strong>이 키워드는 아직 사전에 없어요</strong>
+            <p>다른 단어로 찾아보시고, 꿈에 나온 동물·사물·행동을 3줄로 적어 보내면 AI가 참고용 풀이를 이메일로 보내 드려요.</p>
+            <a href="/fortune/consult/?kind=dream" data-consult-cta="dream-keyword">✉ 무료로 꿈 풀이 받기 →</a>
+          </div>
           <button type="button" class="btn btn-secondary" id="dreamBrowseMore" hidden>키워드 더 보기</button>
           <p class="sub-note"><a href="/fortune/dream/" style="color:var(--accent);font-weight:700;">📚 상황별 꿈풀이 78편 전체 보기</a></p>
         </details>
@@ -3134,8 +3186,14 @@
       title.scrollIntoView({ block: 'start' });
     }
 
-    function renderDreamMatches(result) {
-      const chips = document.getElementById('dreamExtractChips');
+    /* 2026-12-11 1차: 꿈 검색 0건·복합 꿈 화면의 무료 상담 카드 표시 전환 */
+    function toggleDreamConsult(id, show) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.hidden = !show;
+      for (const link of box.querySelectorAll('a')) link.tabIndex = show ? 0 : -1;
+    }
+    function renderDreamMatches(result) {      const chips = document.getElementById('dreamExtractChips');
       const box = document.getElementById('dreamMatchList');
       const suggest = document.getElementById('dreamSuggestChips');
       const hint = document.getElementById('dreamExtractHint');
@@ -3146,6 +3204,8 @@
 
       if (!result.matches.length) {
         hint.textContent = '바로 맞는 키워드를 찾지 못했어요. 꿈에 나온 동물·사물·행동을 조금 더 넣어 보시고, 아래 인기 키워드도 눌러 보세요.';
+        toggleDreamConsult('dreamNoResultConsult', true);
+        toggleDreamConsult('dreamMultiConsult', false);
         ['d03', 'd25', 'd11', 'd07', 'd13', 'd26', 'd34', 'd38'].forEach(id => {
           const dream = DREAMS.find(d => d.id === id);
           if (!dream) return;
@@ -3161,10 +3221,16 @@
         const panelEl = document.getElementById('panelDream');
         if (panelEl) panelEl.classList.remove('has-detail');
         selectedDream = null;
+        const head = document.getElementById('dreamExtractHead');
+        if (head) head.hidden = true;
         return;
       }
 
       hint.textContent = `문장에서 꿈 키워드 ${result.matches.length}개를 찾았어요. 카드를 누르면 아래에 상세 해몽이 열립니다.`;
+      const extractHead = document.getElementById('dreamExtractHead');
+      if (extractHead) extractHead.hidden = false;
+      toggleDreamConsult('dreamNoResultConsult', false);
+      toggleDreamConsult('dreamMultiConsult', result.matches.length >= 2);
 
       result.matches.forEach(m => {
         const d = m.dream;
@@ -3231,8 +3297,7 @@
     function renderDreamList(autoOpenSingle = false) {
       const q = (document.getElementById('dreamSearch').value || '').trim().toLowerCase();
       const list = document.getElementById('dreamList');
-      list.innerHTML = '';
-      const matched = DREAMS.filter(d => {
+      list.innerHTML = '';      const matched = DREAMS.filter(d => {
         const catOk = activeDreamCat === 'all' || d.category === activeDreamCat;
         if (!catOk) return false;
         if (!q) return true;
@@ -3243,8 +3308,10 @@
       more.hidden = matched.length <= dreamListLimit;
       if (matched.length === 0) {
         list.innerHTML = '<p class="sub-note">검색된 키워드가 없습니다. 다른 단어를 입력해 보세요.</p>';
+        toggleDreamConsult('dreamKeywordConsult', Boolean(q));
         return;
       }
+      toggleDreamConsult('dreamKeywordConsult', false);
 
       const exact = d => (d.keyword.toLowerCase() === q ? 2 : ((d.aliases || []).includes(q) ? 1 : 0));
       matched.sort((a, b) => exact(b) - exact(a));
@@ -4056,6 +4123,10 @@
           document.getElementById('dreamMatchList').innerHTML = '';
           document.getElementById('dreamSuggestChips').innerHTML = '';
           document.getElementById('dreamExtractHint').textContent = '';
+          toggleDreamConsult('dreamNoResultConsult', false);
+          toggleDreamConsult('dreamMultiConsult', false);
+          const extractHead = document.getElementById('dreamExtractHead');
+          if (extractHead) extractHead.hidden = false;
           const detailCard = document.getElementById('dreamDetailCard');
           if (detailCard) detailCard.style.display = 'none';
           const panelEl2 = document.getElementById('panelDream');
