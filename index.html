@@ -842,6 +842,10 @@
     }
     .dream-related-chips .chip { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
     .dream-related-chips .chip:active { transform: scale(0.98); }
+    /* 2026-12-11 새벽 6차: 360/390px에서 연관 꿈·인기 꿈 칩을 누를 만한 크기로 (34px → 42px, 글자 12px → 13px) */
+    .dream-related-chips { gap: 7px; }
+    .dream-related-chips .chip { min-height: 42px; padding: 7px 12px; font-size: 0.82rem; }
+    .dream-popular-chips .chip { background: rgba(148, 163, 184, 0.12); color: var(--text); border-color: rgba(148, 163, 184, 0.4); }
 
     /* 이번 주 행운 달력 */
     .lucky-week-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -1617,6 +1621,7 @@
             <a href="/fortune/consult/?kind=dream" data-consult-cta="dream-keyword">✉ 무료로 꿈 풀이 받기 →</a>
           </div>
           <button type="button" class="btn btn-secondary" id="dreamBrowseMore" hidden>키워드 더 보기</button>
+          <p class="sub-note" id="dreamBrowseHubLink" hidden></p>
           <p class="sub-note"><a href="/fortune/dream/" style="color:var(--accent);font-weight:700;">📚 상황별 꿈풀이 78편 전체 보기</a></p>
         </details>
       </div>
@@ -1641,6 +1646,15 @@
         <p class="sub-note"><a id="dreamGuideLink" href="/fortune/dream/" style="color:var(--accent);font-weight:700;">상황별 꿈풀이 글 더 읽기 →</a></p>
         <div class="dream-detail-label">같은 테마의 연관 꿈</div>
         <div class="chip-bar dream-related-chips" id="dreamRelatedChips"></div>
+        <div class="dream-detail-label">인기 꿈으로 바로가기</div>
+        <div class="chip-bar dream-related-chips dream-popular-chips" id="dreamPopularChips" aria-label="인기 꿈 키워드">
+          <button type="button" class="chip" data-dream-hot="d03">🐍 뱀</button>
+          <button type="button" class="chip" data-dream-hot="d25">🦷 이빨</button>
+          <button type="button" class="chip" data-dream-hot="d11">💰 돈</button>
+          <button type="button" class="chip" data-dream-hot="d07">💧 물</button>
+          <button type="button" class="chip" data-dream-hot="d22">📝 시험</button>
+          <button type="button" class="chip" data-dream-hot="d61">🍑 태몽</button>
+        </div>
 
         <div class="dream-detail-label">오늘의 행동 팁</div>
         <p id="dreamDetailAction" style="font-size:0.8rem; color:var(--gold); font-weight:700; margin-bottom:6px; word-break:keep-all;"></p>
@@ -3308,6 +3322,21 @@
 
       const more = document.getElementById('dreamBrowseMore');
       more.hidden = matched.length <= dreamListLimit;
+      const hubLink = document.getElementById('dreamBrowseHubLink');
+      if (hubLink) {
+        if (q) {
+          hubLink.hidden = false;
+          hubLink.innerHTML = '';
+          const a = document.createElement('a');
+          a.href = '/fortune/dream/?q=' + encodeURIComponent(q);
+          a.textContent = '‘' + q.replace(/[<>&]/g, '') + '’ 꿈풀이 글에서 더 읽기 →';
+          a.style.cssText = 'color:var(--accent);font-weight:700;';
+          hubLink.append(a);
+        } else {
+          hubLink.hidden = true;
+          hubLink.textContent = '';
+        }
+      }
       if (matched.length === 0) {
         list.innerHTML = '<p class="sub-note">검색된 키워드가 없습니다. 다른 단어를 입력해 보세요.</p>';
         toggleDreamConsult('dreamKeywordConsult', Boolean(q));
@@ -3439,6 +3468,15 @@
         });
         box.appendChild(btn);
       });
+      /* 2026-12-11 새벽 6차: 인기 꿈 칩은 연관 꿈·지금 보는 꿈과 겹치면 숨긴다 */
+      const pop = document.getElementById('dreamPopularChips');
+      if (pop) {
+        const seen = new Set(scored.map(function (o) { return o.dream.id; }));
+        seen.add(d.id);
+        pop.querySelectorAll('[data-dream-hot]').forEach(function (chip) {
+          chip.hidden = seen.has(chip.getAttribute('data-dream-hot'));
+        });
+      }
     }
 
     // --- 3. MBTI 16 TYPES DICTIONARY, 16-Q QUIZ, TOP 3 & COMPATIBILITY ---
@@ -4145,6 +4183,17 @@
           const dream = DREAMS.find(d => d.id === chip.getAttribute('data-dream-hot'));
           if (!dream) return;
           document.getElementById('dreamBrowse').open = false;
+          pickDreamById(dream.id);
+        });
+      }
+      /* 2026-12-11 새벽 6차: 결과 카드 안 '인기 꿈으로 바로가기' 칩도 같은 동작으로 */
+      const popularChips = document.getElementById('dreamPopularChips');
+      if (popularChips) {
+        popularChips.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-dream-hot]');
+          if (!chip) return;
+          const dream = DREAMS.find(d => d.id === chip.getAttribute('data-dream-hot'));
+          if (!dream) return;
           pickDreamById(dream.id);
         });
       }
