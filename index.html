@@ -414,6 +414,24 @@
       min-height: 44px;
     }
 
+    /* 2026-12-12 7차: 다음 동선을 '무엇을 보는지' 한 줄 제목 + 한 줄 설명으로 나눠 읽기 쉽게.
+       제목만 읽어도 고를 수 있고, 버튼이 아닌 링크(오늘의 카드)도 같은 모양을 쓴다. */
+    .bridge-lede { margin: 0 0 8px; font-size: 0.72rem; line-height: 1.5; color: var(--muted); }
+    .bridge-box .bridge-btn.bridge-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 9px;
+      padding: 9px 11px;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+    .bridge-step .bridge-ico { margin-top: 1px; font-size: 1rem; line-height: 1; }
+    .bridge-step .bridge-body { display: block; min-width: 0; }
+    .bridge-step .bridge-body strong { display: block; font-size: 0.8rem; line-height: 1.3; }
+    .bridge-step .bridge-body small { display: block; margin-top: 2px; font-size: 0.72rem; font-weight: 500; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+    .bridge-step .bridge-go { margin-top: 2px; font-size: 0.78rem; font-weight: 800; color: var(--accent); }
+
     /* 이어서 즐길 놀이 — 결과 카드 하단 체류 동선 (2026-12-07 8차) */
     .play-next {
       margin-top: 14px;
@@ -1468,12 +1486,26 @@
           </div>
         </div>
 
-        <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 -->
-        <div class="bridge-box">
-          <div class="bridge-title">✨ 이어서 보면 딱 좋은 다음 콘텐츠</div>
+        <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 (2026-12-12 7차: 제목·설명 2줄로 정리, 오늘의 카드 추가) -->
+        <div class="bridge-box" aria-labelledby="sajuNextTitle">
+          <div class="bridge-title" id="sajuNextTitle">🧭 다음에 볼 것</div>
+          <p class="bridge-lede">결과를 봤으니 한 갈래만 골라 이어가세요. 각 칸에 무엇을 보게 되는지 적었어요.</p>
           <div class="bridge-grid">
-            <button type="button" class="bridge-btn" id="sajuToMbtiBridge" data-jump-tab="mbti">💞 부족한 기운을 채워줄 오늘의 MBTI 행동 팁·궁합 보기 →</button>
-            <button type="button" class="bridge-btn" id="sajuToDreamBridge" data-jump-tab="dream">🌙 어젯밤 꾼 꿈 키워드 바로 해몽하기 →</button>
+            <button type="button" class="bridge-btn bridge-step" id="sajuToMbtiBridge" data-jump-tab="mbti">
+              <span class="bridge-ico" aria-hidden="true">💞</span>
+              <span class="bridge-body"><strong>MBTI 궁합·행동 팁</strong><small id="sajuToMbtiNote">부족한 기운을 채우는 오늘의 행동 팁과 두 유형 궁합</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="bridge-btn bridge-step" id="sajuToDreamBridge" data-jump-tab="dream">
+              <span class="bridge-ico" aria-hidden="true">🌙</span>
+              <span class="bridge-body"><strong>꿈 해몽</strong><small>어젯밤 꿈을 한 줄 적으면 장면별로 풀어 드려요</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </button>
+            <a class="bridge-btn bridge-step" href="https://notopened.com/today/">
+              <span class="bridge-ico" aria-hidden="true">📰</span>
+              <span class="bridge-body"><strong>오늘의 카드</strong><small>오늘 열리는 무료 행사·전시 한 장, 가는 길과 출구까지</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
@@ -1537,6 +1569,29 @@
           <span class="consult-cta-text"><strong>오늘 행운, 내 고민에 맞춰 물어보기</strong><span>이직·연애·돈 같은 고민 한 가지를 적으면 AI가 참고용으로 풀어 드려요.</span></span>
           <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
         </a>
+
+        <!-- 2026-12-12 7차: 행운 리포트에서도 사주 결과와 같은 '다음에 볼 것' 3갈래 (같은 화면 탭은 ?tab= 상대 링크) -->
+        <div class="bridge-box" aria-labelledby="luckyNextTitle">
+          <div class="bridge-title" id="luckyNextTitle">🧭 다음에 볼 것</div>
+          <p class="bridge-lede">오늘 행운을 봤다면, 궁금한 쪽으로 한 걸음만.</p>
+          <div class="bridge-grid">
+            <a class="bridge-btn bridge-step" href="?tab=dream">
+              <span class="bridge-ico" aria-hidden="true">🌙</span>
+              <span class="bridge-body"><strong>꿈 해몽</strong><small>어젯밤 꿈을 한 줄 적으면 장면별로 풀어 드려요</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </a>
+            <a class="bridge-btn bridge-step" href="?tab=mbti">
+              <span class="bridge-ico" aria-hidden="true">💞</span>
+              <span class="bridge-body"><strong>MBTI 궁합</strong><small>내 유형과 상대 유형이 만나는 지점과 부딪히는 지점</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </a>
+            <a class="bridge-btn bridge-step" href="https://notopened.com/today/">
+              <span class="bridge-ico" aria-hidden="true">📰</span>
+              <span class="bridge-body"><strong>오늘의 카드</strong><small>오늘 열리는 무료 행사·전시 한 장, 가는 길과 출구까지</small></span>
+              <span class="bridge-go" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- 행운 리포트에서 유튜브 꿈풀이 영상으로 이어지는 동선 -->
@@ -2639,7 +2694,7 @@
       document.getElementById('sajuAdvice').textContent = data.advice;
       document.getElementById('sajuLucky').textContent = data.lucky;
       renderSajuPractice(data);
-      document.getElementById('sajuToMbtiBridge').textContent = `💞 부족한 ${data.weakEl} 기운을 채워줄 오늘의 MBTI 행동 팁·궁합 보기 →`;
+      document.getElementById('sajuToMbtiNote').textContent = `부족한 ${data.weakEl} 기운을 채우는 오늘의 행동 팁과 두 유형 궁합`;
       renderLuckyReport(luckyOffset);
       renderLuckyWeek();
     }
@@ -3187,12 +3242,23 @@
     const DREAM_STOPWORDS = ['새로', '새로운', '피로', '피로감', '불만', '문의', '차이', '차이점', '용이', '용이하', '개운', '물론', '정도', '마음', '기분', '생각', '사람', '동안', '비만', '산만', '불과'];
     /* 1글자 사전어와 발음이 같은 다른 낱말(동음이의)을 걸러 낸다.
        말(馬)·눈(雪)·배(果)·감(果)은 뒤에 오는 서술어로 뜻을 구분한다. */
+    /* 2026-12-12 7차: '말이 맞다·말이 안 되다·배가 고프다·감이 안 오다'처럼 뒤에 오는 서술어로
+       동음이의를 가른다. 두 어절이 함께 필요한 경우('안 되')는 띄어쓰기까지 붙여 비교한다. */
     const DREAM_HOMOGRAPH_NEXT = {
-      '말': ['하', '했', '해', '걸', '나누', '전하', '전했', '던지', '던졌', '꺼내', '꺼냈', '아끼', '아껴', '조심'],
+      '말': ['하', '했', '해', '걸', '나누', '전하', '전했', '던지', '던졌', '꺼내', '꺼냈', '아끼', '아껴', '조심', '맞', '많', '짧', '길', '이야', '안 되', '안 돼', '안 됐', '못 되', '못 돼', '못 됐', '나오', '오가', '주고', '받'],
       '눈': ['감', '뜨', '깜', '마주', '돌리', '비비', '피하', '피했'],
-      '배': ['아프', '아팠', '부르', '불렀', '고프', '고팠', '타', '탈', '탔', '채우', '채웠', '떠나', '저리'],
-      '감': ['잡', '오', '온', '왔', '와']
+      '배': ['아프', '아팠', '부르', '불렀', '고프', '고팠', '고파', '고픈', '타', '탈', '탔', '채우', '채웠', '떠나', '저리'],
+      '감': ['잡', '오', '온', '왔', '와', '안', '못', '없', '있']
     };
+
+    /* 1글자 사전어에 조사만 붙은 유의어(용이·피가·문을)는 아래 1글자 규칙이 이미 처리한다.
+       목록에 그대로 두면 '비용이'·'질문을'처럼 다른 낱말 속에서 걸려 오탐이 난다. 2026-12-12 7차. */
+    const DREAM_ONE_CHAR_TERMS = new Set();
+    DREAMS.forEach(d => {
+      (d.aliases || []).forEach(a => { const t = String(a).trim(); if (t.length === 1) DREAM_ONE_CHAR_TERMS.add(t); });
+    });
+    const dreamIsDerivedAlias = (t) => t.length >= 2 && DREAM_ONE_CHAR_TERMS.has(t[0]) &&
+      (DREAM_PARTICLES.includes(t.slice(1)) || DREAM_PARTICLE_EXTENDED.includes(t.slice(1)));
 
     const DREAM_TERMS = (() => {
       const list = [];
@@ -3202,6 +3268,7 @@
         String(d.keyword).split('/').forEach(part => { const t = part.trim(); if (t) terms.push(t); });
         (d.aliases || []).forEach(a => { const t = String(a).trim(); if (t) terms.push(t); });
         terms.forEach(t => {
+          if (dreamIsDerivedAlias(t)) return;
           const key = `${d.id}|${t}`;
           if (seen.has(key)) return;
           seen.add(key);
@@ -3223,12 +3290,23 @@
       return 0;
     }
 
-    function dreamNextTokenLooksLike(token, term, nextToken) {
+    /* 앞 어절로 동음이의를 가르는 경우. '신발을 산'(사다) vs '산을 올랐다'(山), '한 개·두 개'(세는 단위) vs '개가 짖었다'(犬).
+       2026-12-12 7차. */
+    const DREAM_COUNT_TOKENS = ['한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '몇', '한두', '서너', '두어'];
+    function dreamPrevTokenBlocks(token, term, prevToken) {
+      if (!prevToken) return false;
+      if (term === '산' && token === '산' && /(을|를)$/.test(prevToken)) return true;
+      if (term === '개' && /^\d+$/.test(prevToken)) return true;
+      if (term === '개' && DREAM_COUNT_TOKENS.includes(prevToken)) return true;
+      return false;
+    }
+
+    function dreamNextTokenLooksLike(token, term, nextText) {
       const block = DREAM_HOMOGRAPH_NEXT[term];
-      if (!block || !nextToken) return false;
+      if (!block || !nextText) return false;
       const bare = token.slice(0, -1);
       if (bare !== term && token.indexOf(term) !== 0) return false;
-      return block.some(prefix => nextToken.startsWith(prefix));
+      return block.some(prefix => nextText.startsWith(prefix));
     }
 
     // 한 토큰(어절) 안에서 사전 단어 하나가 걸리는지 검사. 1글자 단어는 조사가 붙은 형태만 인정한다.
@@ -3258,11 +3336,12 @@
       tokens.forEach((token, ti) => {
         if (DREAM_STOPWORDS.some(w => token === w || token.startsWith(w))) return;
         const spans = [];
-        const nextToken = tokens[ti + 1] || '';
+        const nextText = [tokens[ti + 1], tokens[ti + 2]].filter(Boolean).join(' ');
         for (const item of DREAM_TERMS) {
           const hit = dreamTermHit(token, item.term);
           if (!hit) continue;
-          if (dreamNextTokenLooksLike(token, item.term, nextToken)) continue;
+          if (dreamNextTokenLooksLike(token, item.term, nextText)) continue;
+          if (dreamPrevTokenBlocks(token, item.term, tokens[ti - 1] || '')) continue;
           if (spans.some(s => s.term !== item.term && hit.from < s.to && s.from < hit.to)) continue;
           spans.push(Object.assign({ term: item.term }, hit));
           const cur = scores.get(item.id) || { score: 0, terms: [] };
