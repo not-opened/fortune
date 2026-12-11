@@ -5,6 +5,7 @@
   const form = by('web-consult');
   const question = by('web-question');
   const birth = by('web-birth');
+  const human = by('web-human');
   const panel = by('web-panel');
   const done = by('web-done');
   const status = by('web-form-status');
@@ -81,6 +82,7 @@
 
   kind.addEventListener('change', updateKind);
   question.addEventListener('input', () => question.setCustomValidity(''));
+  human.addEventListener('input', () => { showError(''); });
 
   function showError(text) {
     status.textContent = text;
@@ -126,6 +128,16 @@
       by('web-agree').focus();
       return;
     }
+    // Human check: the Google Form asks the same question and only accepts 3,
+    // so a bot posting straight to the form endpoint never gets a response row
+    // (and therefore no confirmation email).
+    if (human.value.trim() !== '3') {
+      event.preventDefault();
+      showError('사람 확인: 1 + 2의 답을 숫자로 적어 주세요.');
+      human.focus();
+      return;
+    }
+    by('web-human-value').value = '3';
     by('web-question-value').value = (dream ? prefix : '') + text;
     const date = !dream && /^\d{4}-\d{2}-\d{2}$/.test(birth.value) ? birth.value.split('-') : [];
     for (const [i, part] of ['year', 'month', 'day'].entries()) {
