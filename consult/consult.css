@@ -45,4 +45,12 @@ input[type=date],input[type=time]{min-height:44px}
 .consult-reassure { margin: -.15rem 0 .25rem; font-size: .82rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .consult-preset-note { margin: -.3rem 0 .3rem; color: var(--accent); }
 @media (max-width: 640px) { .consult-sample-grid { grid-template-columns: 1fr; } }
+
+/* 2026-12-12 3차: 주제별 답변 예시 4종(직업·이직 / 재물·금전 / 연애·궁합 / 꿈풀이) + 예시로 질문 채우기 */
+.consult-sample-use { margin: .6rem 0 0; }
+.consult-sample-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid var(--stroke); border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: .8rem; font-weight: 750; line-height: 1.35; cursor: pointer; text-align: left; word-break: keep-all; }
+.consult-sample-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, .08); }
+.consult-sample-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consult-sample.is-active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.consult-sample.is-active .consult-sample-k { background: var(--accent); color: #141d2b; }
 @media (max-width: 420px) { .consult-sample-a li { font-size: .86rem; } .consult-sample-q { font-size: .86rem; } }

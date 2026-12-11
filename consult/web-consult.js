@@ -40,6 +40,12 @@
       draft: '요즘 연애·인간관계 고민이 있어요. 어떤 점을 먼저 보면 좋을까요?',
       note: '연애·관계 질문을 골라 두었어요. 상황을 조금만 더 적어 주세요.'
     },
+    money: {
+      kind: 'fortune',
+      topic: '재물·금전',
+      draft: '올해 재물운이 궁금해요. 지금은 돈을 모으는 쪽이 좋을지, 새로 시작하는 쪽이 좋을지 알고 싶어요.',
+      note: '재물·금전 질문을 골라 두었어요. 궁금한 점을 한 줄 더 붙여 주세요.'
+    },
     dream: {
       kind: 'dream',
       topic: '',
@@ -156,19 +162,56 @@
 
   // Question chips on the saju result fill a starter question; the reader can
   // rewrite it. Only the topic code came through the URL, never birth data.
-  if (preset) {
+  /* 2026-12-12 3차: 답변 예시 카드(직업·이직 / 재물·금전 / 연애·궁합 / 꿈풀이)의
+     '이 주제로 질문 채우기' 버튼과 ?topic= 진입을 같은 함수로 처리한다.
+     이미 손으로 적은 질문은 덮어쓰지 않는다. */
+  function markSample(key) {
+    document.querySelectorAll('.consult-sample[data-sample]').forEach(card => {
+      card.classList.toggle('is-active', card.dataset.sample === key);
+    });
+    document.querySelectorAll('[data-sample-use]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.sampleUse === key ? 'true' : 'false');
+    });
+  }
+
+  function applyPreset(key, opts) {
+    const chosen = PRESETS[key];
+    if (!chosen) return;
+    const radio = kind.querySelector(`input[name="consult-kind"][value="${chosen.kind}"]`);
+    if (radio && !radio.checked) { radio.checked = true; updateKind(); }
     const note = by('web-preset-note');
-    if (preset.draft) {
-      question.value = preset.draft;
-      try { question.setSelectionRange(preset.draft.length, preset.draft.length); } catch (e) { /* ignore */ }
+    const current = question.value.trim();
+    const presetDrafts = Object.values(PRESETS).map(p => p.draft).filter(Boolean);
+    let filled = false;
+    if (chosen.draft && (!current || presetDrafts.includes(current))) {
+      question.value = chosen.draft;
+      try { question.setSelectionRange(chosen.draft.length, chosen.draft.length); } catch (e) { /* ignore */ }
+      filled = true;
     }
     if (note) {
-      note.textContent = preset.note;
+      note.textContent = chosen.draft && !filled
+        ? '질문란에 적어 둔 내용은 그대로 두었어요. 이 예시로 바꾸려면 질문란을 지우고 다시 눌러 주세요.'
+        : chosen.note;
       note.hidden = false;
     }
     const mail = document.getElementById('topic');
-    if (mail && preset.topic) mail.value = preset.topic;
+    if (mail && chosen.topic) mail.value = chosen.topic;
     const mailQ = document.getElementById('question');
-    if (mailQ && preset.draft && !mailQ.value) mailQ.value = preset.draft;
+    if (mailQ && chosen.draft && !mailQ.value) mailQ.value = chosen.draft;
+    markSample(key);
+    if (opts && opts.scroll && panel) {
+      panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      question.focus({ preventScroll: true });
+    }
+  }
+
+  document.querySelectorAll('[data-sample-use]').forEach(btn => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.sampleUse, { scroll: true }));
+  });
+
+  if (preset) {
+    applyPreset(presetTopic, { scroll: false });
+  } else if (presetKind === 'dream') {
+    markSample('dream');
   }
 })();

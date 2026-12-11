@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://notopened.com/fortune/consult/">
 <meta name="theme-color" content="#101928">
 <link rel="stylesheet" href="../monthly/monthly.css?v=1">
-<link rel="stylesheet" href="./consult.css?v=5">
+<link rel="stylesheet" href="./consult.css?v=6">
 <script defer src="./consult.js?v=3"></script>
-<script defer src="./web-consult.js?v=5"></script>
+<script defer src="./web-consult.js?v=6"></script>
 <style>.web-application{padding:clamp(.65rem,2vw,1.15rem)}.web-application .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.75rem 0}.manual-application{margin:1.25rem 0 0;padding:.35rem .85rem;border:1px solid var(--stroke);border-radius:12px}.manual-application>summary{font-weight:700;cursor:pointer;padding:.6rem 0;min-height:44px;display:flex;align-items:center;color:var(--accent)}.consult-panel{margin:1rem 0}.consult-kind{border:0;padding:0;margin:.9rem 0 1rem}.consult-kind[hidden]{display:none}.consult-kind legend{font-weight:750;margin-bottom:.5rem}.consult-kind-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.consult-kind-row label{display:flex;align-items:center;gap:.45rem;min-height:48px;padding:.4rem .75rem;border:1px solid var(--stroke);border-radius:10px;cursor:pointer}.consult-kind-row label:has(:checked){border-color:var(--accent);background:rgba(56,189,248,.08)}.consult-kind-row input{width:auto;accent-color:var(--accent)}#fortune-topic-row[hidden],#fortune-birth-row[hidden],#web-dream-note[hidden],#web-fortune-note[hidden]{display:none!important}</style>
 <style id="notopened-responsive-ui">/* Keep the question and application choices ahead of secondary instructions. */
 header>a{display:inline-flex;align-items:center;min-height:44px}
@@ -50,25 +50,47 @@ main>.intro{max-width:58ch;line-height:1.55}
 <section class="consult-samples" aria-labelledby="consult-samples-title">
   <p class="eyebrow">답변 예시</p>
   <h2 id="consult-samples-title">낫오픈드 AI는 이렇게 답해드려요</h2>
-  <p class="consult-samples-lede">아래 두 건은 익명으로 각색한 예시예요. 실제 답변은 보내 주신 질문·꿈에 맞춰 달라집니다.</p>
+  <p class="consult-samples-lede">아래 네 건은 익명으로 각색한 예시예요. 실제 답변은 보내 주신 질문·꿈에 맞춰 달라지고, 내 주제의 버튼을 누르면 질문란에 초안이 채워져요.</p>
   <div class="consult-sample-grid">
-    <article class="consult-sample">
-      <p class="consult-sample-q"><span class="consult-sample-k">질문</span>이직을 앞두고 있는데, 지금 회사에 남는 게 좋을까요?</p>
+    <article class="consult-sample" data-sample="job">
+      <p class="consult-sample-q"><span class="consult-sample-k">직업·이직</span>이직을 앞두고 있는데, 지금 회사에 남는 게 좋을까요?</p>
       <ol class="consult-sample-a">
         <li>지금 원국은 목(木) 기운이 강하고 토(土)가 적어, 한곳에 오래 머물기보다 새 판을 만들 때 힘이 나는 편으로 읽혀요.</li>
         <li>다만 올해는 금(金)의 기운이 들어오는 해라, 옮기는 것보다 ‘무엇을 가지고 갈지’ 정하는 쪽이 결과를 좌우해요.</li>
         <li>남을지 옮길지보다, 앞으로 석 달 안에 내가 얻고 싶은 한 가지를 먼저 정해 보세요.</li>
       </ol>
       <p class="consult-sample-tip">오늘의 조언: 이직 제안서에 적을 성과 3개만 먼저 적어 보세요.</p>
+      <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="job">이 주제로 질문 채우기 →</button></p>
     </article>
-    <article class="consult-sample">
-      <p class="consult-sample-q"><span class="consult-sample-k">꿈</span>비 오는 날, 오래된 집 앞에서 길을 잃었어요.</p>
+    <article class="consult-sample" data-sample="money">
+      <p class="consult-sample-q"><span class="consult-sample-k">재물·금전</span>올해는 돈을 모으는 쪽이 좋을까요, 새로 시작하는 쪽이 좋을까요?</p>
+      <ol class="consult-sample-a">
+        <li>사주에서는 재물을 ‘버는 힘’과 ‘남기는 그릇’으로 나눠 봐요. 지금 원국은 새 일에 힘이 실리는 쪽이지만, 남기는 구조를 먼저 만들 때 그 힘이 오래가요.</li>
+        <li>올해는 나가는 돈이 늘기 쉬운 흐름이라, 새로 시작하더라도 석 달은 여유 자금 안에서 움직이는 편이 마음이 편해요.</li>
+        <li>큰 결정을 미루기보다, 들어오는 돈과 나가는 돈을 한 장에 적어 보는 것부터 시작해 보세요.</li>
+      </ol>
+      <p class="consult-sample-tip">오늘의 조언: 고정 지출 세 줄만 먼저 적어 보세요.</p>
+      <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="money">이 주제로 질문 채우기 →</button></p>
+    </article>
+    <article class="consult-sample" data-sample="love">
+      <p class="consult-sample-q"><span class="consult-sample-k">연애·궁합</span>지금 만나는 사람과 궁합이 궁금해요. 오래 갈 수 있을까요?</p>
+      <ol class="consult-sample-a">
+        <li>궁합은 두 사람의 기운을 견주는 참고용이에요. 상대의 생년월일 없이 내 사주만 보면, 이번 해에는 관계에서 확인하고 싶은 마음이 커지는 흐름으로 읽혀요.</li>
+        <li>서로 다른 점은 갈등보다 역할이 나뉘는 쪽으로 보세요. 말이 적은 쪽이 속으로 더 많이 재는 경우가 많아요.</li>
+        <li>확신이 서지 않을 때는 ‘요즘 제일 신경 쓰는 게 뭐야?’ 한 문장만 물어보세요.</li>
+      </ol>
+      <p class="consult-sample-tip">오늘의 조언: 궁금한 것을 미루지 말고 오늘 한 번만 물어보세요.</p>
+      <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="love">이 주제로 질문 채우기 →</button></p>
+    </article>
+    <article class="consult-sample" data-sample="dream">
+      <p class="consult-sample-q"><span class="consult-sample-k">꿈풀이</span>비 오는 날, 오래된 집 앞에서 길을 잃었어요.</p>
       <ol class="consult-sample-a">
         <li>비는 감정이 흘러내리는 장면, 오래된 집은 아직 정리하지 못한 기억을 가리키는 꿈이에요.</li>
         <li>길을 잃은 느낌은 결정을 미루고 있다는 신호로 읽히고, 나쁜 꿈보다는 마음이 쉬어 가는 중이라는 쪽에 가까워요.</li>
         <li>잃어버린 것이 아니라, 아직 고르지 못한 것에 가까워요.</li>
       </ol>
       <p class="consult-sample-tip">오늘의 조언: 미뤄 둔 연락 한 통만 먼저 해 보세요.</p>
+      <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="dream">이 주제로 꿈 적기 →</button></p>
     </article>
   </div>
   <p class="consult-sample-note">무료 · 개인정보는 답변 후 파기 — 답변 예시는 AI가 쓴 참고용 풀이예요.</p>
@@ -136,7 +158,7 @@ main>.intro{max-width:58ch;line-height:1.55}
 <form id="consult" class="reading" hidden>
   <label class="field" id="fortune-topic-row" for="topic"><strong>어떤 주제인가요?</strong>
   <select id="topic" required>
-    <option value="">주제 선택</option><option value="직장·진로">직장·진로</option><option value="연애·관계">연애·관계</option><option value="가족·일상">가족·일상</option><option value="새해·계획">새해·계획</option><option value="기타">기타</option>
+    <option value="">주제 선택</option><option value="직장·진로">직장·진로</option><option value="연애·관계">연애·관계</option><option value="재물·금전">재물·금전</option><option value="가족·일상">가족·일상</option><option value="새해·계획">새해·계획</option><option value="기타">기타</option>
   </select></label>
   <label class="field" for="question"><strong id="question-label">질문 한 가지</strong>
   <textarea id="question" required maxlength="500" rows="4" aria-describedby="question-note" placeholder="예: 이직을 고민하고 있어요. 결정을 앞두고 무엇부터 점검하면 좋을까요?"></textarea></label>
