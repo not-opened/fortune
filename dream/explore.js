@@ -102,7 +102,7 @@
       }
       const cross = document.createElement('div');
       cross.className = 'next-links';
-      [['/fortune/?tab=saju', '🔮 내 사주·오늘의 행운'], ['/quiz/', '🧠 상식 퀴즈 88문항'], ['/fortune/themes/', '🧭 상황별로 비교하기'], ['/fortune/dream/', '🌙 꿈풀이 78편 전체']].forEach(([href, text]) => {
+      [['/fortune/?tab=saju', '🔮 내 사주·오늘의 행운'], ['/quiz/', '🧠 상식 퀴즈 98문항'], ['/fortune/themes/', '🧭 상황별로 비교하기'], ['/fortune/dream/', '🌙 꿈풀이 78편 전체']].forEach(([href, text]) => {
         const a = document.createElement('a');
         a.href = href;
         a.textContent = text;
