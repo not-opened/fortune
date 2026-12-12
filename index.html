@@ -400,6 +400,24 @@
     }
     .bridge-title { font-size: 0.78rem; font-weight: 800; color: var(--violet); margin-bottom: 8px; }
     .bridge-grid { display: flex; flex-direction: column; gap: 7px; }
+    /* 2026-12-13 3차: 사주 결과 '다음에 볼 것'을 영문 /en/saju/처럼 3장 카드로 —
+       무료 상담 · 꿈풀이 · MBTI 순서, 좁은 폭 1열 / 넓은 폭 3열 */
+    .bridge-grid.bridge-cards { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .bridge-box { container-type: inline-size; }
+    @container (min-width: 470px) { .bridge-grid.bridge-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .bridge-cards .bc-card:last-child { grid-column: 1 / -1; } }
+    @container (min-width: 680px) { .bridge-grid.bridge-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bridge-cards .bc-card:last-child { grid-column: auto; } }
+    .bridge-cards .bridge-btn.bridge-step.bc-card {
+      display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 12px 13px; border-radius: 13px; text-align: left;
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.13), rgba(167, 139, 250, 0.05));
+    }
+    .bc-card .bc-kicker { font-size: 0.68rem; letter-spacing: 0.06em; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .bc-card .bc-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+    .bc-card .bc-head .bridge-ico { font-size: 1.05rem; line-height: 1.1; }
+    .bc-card .bc-head strong { font-size: 0.92rem; line-height: 1.3; font-weight: 800; color: var(--text); word-break: keep-all; }
+    .bc-card .bc-desc { display: block; font-size: 0.8rem; font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+    .bc-card .bridge-go { margin-top: auto; padding-top: 6px; font-size: 0.8rem; font-weight: 800; color: var(--accent); }
+    .bc-card:hover, .bc-card:focus-visible { border-color: var(--accent); background: linear-gradient(180deg, rgba(167, 139, 250, 0.2), rgba(167, 139, 250, 0.08)); }
     .bridge-btn {
       background: rgba(167, 139, 250, 0.1);
       border: 1px solid rgba(167, 139, 250, 0.4);
@@ -1486,26 +1504,29 @@
           </div>
         </div>
 
-        <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 (2026-12-12 7차: 제목·설명 2줄로 정리, 오늘의 카드 추가) -->
+        <!-- §92 결과 맥락 연동 다음 콘텐츠 브릿지 (2026-12-13 3차: 영문 /en/saju/처럼 무료 상담·꿈풀이·MBTI 3장 카드로 정렬) -->
         <div class="bridge-box" aria-labelledby="sajuNextTitle">
           <div class="bridge-title" id="sajuNextTitle">🧭 다음에 볼 것</div>
           <p class="bridge-lede">결과를 봤으니 한 갈래만 골라 이어가세요. 각 칸에 무엇을 보게 되는지 적었어요.</p>
-          <div class="bridge-grid">
-            <button type="button" class="bridge-btn bridge-step" id="sajuToMbtiBridge" data-jump-tab="mbti">
-              <span class="bridge-ico" aria-hidden="true">💞</span>
-              <span class="bridge-body"><strong>MBTI 궁합·행동 팁</strong><small id="sajuToMbtiNote">부족한 기운을 채우는 오늘의 행동 팁과 두 유형 궁합</small></span>
-              <span class="bridge-go" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="bridge-btn bridge-step" id="sajuToDreamBridge" data-jump-tab="dream">
-              <span class="bridge-ico" aria-hidden="true">🌙</span>
-              <span class="bridge-body"><strong>꿈 해몽</strong><small>어젯밤 꿈을 한 줄 적으면 장면별로 풀어 드려요</small></span>
-              <span class="bridge-go" aria-hidden="true">→</span>
-            </button>
-            <a class="bridge-btn bridge-step" href="https://notopened.com/today/">
-              <span class="bridge-ico" aria-hidden="true">📰</span>
-              <span class="bridge-body"><strong>오늘의 카드</strong><small>오늘 열리는 무료 행사·전시 한 장, 가는 길과 출구까지</small></span>
-              <span class="bridge-go" aria-hidden="true">→</span>
+          <div class="bridge-grid bridge-cards">
+            <a class="bridge-btn bridge-step bc-card" href="/fortune/consult/" data-consult-cta="saju-next">
+              <span class="bc-kicker">무료 상담</span>
+              <span class="bc-head"><span class="bridge-ico" aria-hidden="true">✉</span><strong>이 사주, 이메일로 더 풀이</strong></span>
+              <span class="bc-desc">질문 한 가지만 적으면 AI가 참고용 풀이를 보내 드려요. 로그인 없이 무료.</span>
+              <span class="bridge-go" aria-hidden="true">상담 질문 고르기 →</span>
             </a>
+            <button type="button" class="bridge-btn bridge-step bc-card" id="sajuToDreamBridge" data-jump-tab="dream">
+              <span class="bc-kicker">꿈풀이</span>
+              <span class="bc-head"><span class="bridge-ico" aria-hidden="true">🌙</span><strong>어젯밤 꿈 해몽</strong></span>
+              <span class="bc-desc">꿈을 한 줄 적으면 장면별로 풀어 드려요. 78편의 꿈풀이 사전.</span>
+              <span class="bridge-go" aria-hidden="true">꿈풀이 열기 →</span>
+            </button>
+            <button type="button" class="bridge-btn bridge-step bc-card" id="sajuToMbtiBridge" data-jump-tab="mbti">
+              <span class="bc-kicker">MBTI</span>
+              <span class="bc-head"><span class="bridge-ico" aria-hidden="true">💞</span><strong>MBTI 궁합·행동 팁</strong></span>
+              <span class="bc-desc" id="sajuToMbtiNote">부족한 기운을 채우는 오늘의 행동 팁과 두 유형 궁합</span>
+              <span class="bridge-go" aria-hidden="true">궁합 보기 →</span>
+            </button>
           </div>
         </div>
 
