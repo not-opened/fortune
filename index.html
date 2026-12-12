@@ -2303,6 +2303,29 @@
       updateFortuneShortcuts();
     }
 
+    /* 2026-12-13 새벽 1차: 탭을 바꾸면 주소도 같이 바뀌게 해, 새로고침·공유해도 같은 탭이 열린다.
+       다른 탭을 강제로 여는 딥링크 파라미터(dream·d·q·from)는 지우고 탭 이름만 남긴다. */
+    function syncTabUrl(key) {
+      if (!window.history || !history.replaceState) return;
+      try {
+        const url = new URL(location.href);
+        if (key === 'saju') url.searchParams.delete('tab');
+        else url.searchParams.set('tab', key);
+        if (key !== 'dream') { url.searchParams.delete('dream'); url.searchParams.delete('d'); url.searchParams.delete('q'); }
+        if (key !== 'mbti') url.searchParams.delete('from');
+        history.replaceState(null, '', url.pathname + (url.search ? url.search : '') + url.hash);
+      } catch (e) { /* ignore */ }
+    }
+    /* 탭 막대가 화면 밖으로 밀려 있을 때만 탭 막대를 위로 당겨, 새 탭 내용이 중간부터 보이는 일을 막는다. */
+    function keepTabsInView() {
+      const bar = document.querySelector('.nav-tabs');
+      if (!bar || !bar.getBoundingClientRect) return;
+      const top = bar.getBoundingClientRect().top;
+      if (top >= 0 && top <= 96) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
     function updateFortuneShortcuts() {
       const shortcuts = document.getElementById('fortuneWebShortcuts');
       if (!shortcuts) return;
@@ -4315,11 +4338,18 @@
       initCompactViews('mbti');
       initCompactViews('today');
       document.querySelectorAll('.nav-tab[data-tab]').forEach(tab => {
-        tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-tab');
+          switchTab(key);
+          syncTabUrl(key);
+          keepTabsInView();
+        });
       });
       document.querySelectorAll('[data-jump-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
-          switchTab(btn.getAttribute('data-jump-tab'));
+          const key = btn.getAttribute('data-jump-tab');
+          switchTab(key);
+          syncTabUrl(key);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
