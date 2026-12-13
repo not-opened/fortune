@@ -131,25 +131,7 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 /* 인기 키워드 칩·다음 코너 칩이 좁은 폭에서도 한 줄에 과하게 붙지 않도록 */
 @media(max-width:380px){.dream-jump-row a{font-size:.86rem;padding:.3rem .6rem}}
 /* 2026-12-10: 꿈 해석 하단 무료 상담 카드 */
-.dream-ask{border-color:rgba(253,230,138,.45);background:linear-gradient(150deg,#1d2740,#131f33)}
-.dream-ask h2{color:#fff}
-.dream-ask .note{color:#dbe6f5;line-height:1.62}
-.dream-ask-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
-.dream-ask-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.45rem 1rem;border-radius:10px;border:1px solid var(--link);background:var(--link);color:#142036;font-weight:800;text-decoration:none}
-.dream-ask-cta a:hover{filter:brightness(1.06)}
-.dream-ask-cta a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-@media(max-width:420px){.dream-ask-cta a{width:100%}}
-
-/* 2026-12-11 1차: 꿈 검색 0건 화면의 무료 상담 카드 */
-.dream-consult { margin: 12px 0 4px; padding: 13px 14px; border: 1px solid rgba(250, 204, 21, .45); border-left: 3px solid var(--gold, #e6b95c); border-radius: 12px; background: rgba(250, 204, 21, .08); }
-.dream-consult[hidden] { display: none !important; }
-.dream-consult strong { display: block; font-size: .95rem; font-weight: 800; line-height: 1.4; }
-.dream-consult p { margin: 4px 0 0; font-size: .85rem; line-height: 1.55; color: inherit; opacity: .82; word-break: keep-all; }
-.dream-consult a { display: inline-flex; align-items: center; min-height: 42px; margin-top: 9px; padding: 9px 13px; border-radius: 10px; background: var(--gold, #e6b95c); color: #141d2b; font-size: .86rem; font-weight: 800; text-decoration: none; }
-.dream-consult a:hover { filter: brightness(1.08); }
-.dream-consult a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
-@media (max-width: 400px) { .dream-consult a { width: 100%; justify-content: center; } }
-
+/* 2026-12-14 3차: JS가 넣던 .dream-ask 패널은 정적 next-corners 무료 상담 카드로 통합(중복 제거). */
 /* 2026-12-14: 꿈 상세 하단 '이 꿈을 읽고 나서' 전환 블록 (허브 next-corners와 동일 결) */
 .next-corners{margin:1.1rem 0 .2rem;padding:.95rem 1rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#122036,#0d1728)}
 .next-corners h2{margin:0 0 .3rem;font-size:1.05rem}
