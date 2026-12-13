@@ -88,7 +88,16 @@
 
   kind.addEventListener('change', updateKind);
   question.addEventListener('input', () => question.setCustomValidity(''));
-  human.addEventListener('input', () => { showError(''); });
+  /* 2026-12-14 새벽 6차: 사람 확인이 틀렸을 때 고칠 칸 바로 밑에 안내를 띄운다(입력하면 사라짐). */
+  const humanError = by('web-human-error');
+  function showHumanError(text) {
+    if (!humanError) return;
+    humanError.textContent = text || '';
+    humanError.hidden = !text;
+    if (text) human.setAttribute('aria-invalid', 'true');
+    else human.removeAttribute('aria-invalid');
+  }
+  human.addEventListener('input', () => { showError(''); showHumanError(''); });
 
   function showError(text) {
     status.textContent = text;
@@ -139,8 +148,10 @@
     // (and therefore no confirmation email).
     if (human.value.trim() !== '3') {
       event.preventDefault();
-      showError('사람 확인: 1 + 2의 답을 숫자로 적어 주세요.');
+      showError('');
+      showHumanError('1 + 2의 답을 숫자로 적어 주세요. 숫자만 들어가야 해요.');
       human.focus();
+      human.select();
       return;
     }
     by('web-human-value').value = '3';

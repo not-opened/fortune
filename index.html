@@ -2390,6 +2390,17 @@
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       bar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
+    /* 2026-12-14 새벽 6차: 5차에서 탭 막대를 위에 붙인 뒤로는 멀리 내려온 상태에서도 탭을 누를 수 있습니다.
+       그런데 바꾼 탭의 내용이 화면 위(막대 뒤)에서 시작해 중간부터 보이던 문제가 있어,
+       새 탭의 맨 위(막대 바로 아래, scroll-margin-top 124px)로 맞춰 줍니다. */
+    function bringPanelBelowBar(panel) {
+      if (!panel || !panel.getBoundingClientRect) return;
+      const bar = document.querySelector('.nav-tabs');
+      const barBottom = bar && bar.getBoundingClientRect ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+      if (panel.getBoundingClientRect().top >= barBottom - 1) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
 
     function updateFortuneShortcuts() {
       const shortcuts = document.getElementById('fortuneWebShortcuts');
@@ -4463,6 +4474,7 @@
           switchTab(key);
           syncTabUrl(key);
           keepTabsInView();
+          bringPanelBelowBar(document.getElementById('panel' + key.charAt(0).toUpperCase() + key.slice(1)));
         });
       });
       document.querySelectorAll('[data-jump-tab]').forEach(btn => {

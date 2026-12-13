@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://notopened.com/fortune/consult/">
 <meta name="theme-color" content="#101928">
 <link rel="stylesheet" href="../monthly/monthly.css?v=1">
-<link rel="stylesheet" href="./consult.css?v=6">
+<link rel="stylesheet" href="./consult.css?v=7">
 <script defer src="./consult.js?v=3"></script>
-<script defer src="./web-consult.js?v=6"></script>
+<script defer src="./web-consult.js?v=7"></script>
 <style>.web-application{padding:clamp(.65rem,2vw,1.15rem)}.web-application .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.75rem 0}.manual-application{margin:1.25rem 0 0;padding:.35rem .85rem;border:1px solid var(--stroke);border-radius:12px}.manual-application>summary{font-weight:700;cursor:pointer;padding:.6rem 0;min-height:44px;display:flex;align-items:center;color:var(--accent)}.consult-panel{margin:1rem 0}.consult-kind{border:0;padding:0;margin:.9rem 0 1rem}.consult-kind[hidden]{display:none}.consult-kind legend{font-weight:750;margin-bottom:.5rem}.consult-kind-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.consult-kind-row label{display:flex;align-items:center;gap:.45rem;min-height:48px;padding:.4rem .75rem;border:1px solid var(--stroke);border-radius:10px;cursor:pointer}.consult-kind-row label:has(:checked){border-color:var(--accent);background:rgba(56,189,248,.08)}.consult-kind-row input{width:auto;accent-color:var(--accent)}#fortune-topic-row[hidden],#fortune-birth-row[hidden],#web-dream-note[hidden],#web-fortune-note[hidden]{display:none!important}</style>
 <style id="notopened-responsive-ui">/* Keep the question and application choices ahead of secondary instructions. */
 header>a{display:inline-flex;align-items:center;min-height:44px}
@@ -24,6 +24,10 @@ main>.intro{max-width:58ch;line-height:1.55}
 .consult-done{border-color:var(--accent);background:rgba(56,189,248,.08)}
 .consult-done .actions a:not(.primary){color:var(--accent);text-decoration:underline}
 #web-form-status{color:#fca5a5}
+/* 2026-12-14 새벽 6차: 사람 확인(1+2)이 틀렸을 때 안내가 확인란·보내기 버튼 아래(#web-form-status)에만 떠서
+   정작 고칠 칸이 화면 밖이었습니다. 틀린 칸 바로 밑에 한 줄을 띄우고 입력칸 테두리를 붉게 바꿉니다. */
+.field-error{color:#fca5a5;margin:.1rem 0 0;font-weight:650}
+#web-human[aria-invalid="true"]{border-color:#f87171;background:rgba(248,113,113,.10);box-shadow:0 0 0 1px rgba(248,113,113,.45)}
 @media(max-width:420px){
   header,main,footer{padding-inline:14px}
   header,main{padding-block:8px}
@@ -125,9 +129,10 @@ main>.intro{max-width:58ch;line-height:1.55}
     <input id="web-birth-month" type="hidden" name="entry.1610165294_month" disabled>
     <input id="web-birth-day" type="hidden" name="entry.1610165294_day" disabled>
     <label class="field" for="web-human"><strong>사람 확인: 1 + 2 = ?</strong>
-      <input id="web-human" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="숫자만" required aria-describedby="web-human-hint">
+      <input id="web-human" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="2" placeholder="숫자만" required aria-describedby="web-human-hint web-human-error">
     </label>
     <p class="hint" id="web-human-hint">스팸 신청을 막기 위한 확인이에요. 1 + 2의 답을 숫자로 적어 주세요.</p>
+    <p class="hint field-error" id="web-human-error" role="alert" hidden>1 + 2의 답을 숫자로 적어 주세요. 숫자만 들어가야 해요.</p>
     <input id="web-human-value" type="hidden" name="entry.348579292">
     <input type="hidden" name="fvv" value="1">
     <input type="hidden" name="pageHistory" value="0">
