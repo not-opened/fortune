@@ -149,3 +149,18 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 .dream-consult a:hover { filter: brightness(1.08); }
 .dream-consult a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
 @media (max-width: 400px) { .dream-consult a { width: 100%; justify-content: center; } }
+
+/* 2026-12-14: 꿈 상세 하단 '이 꿈을 읽고 나서' 전환 블록 (허브 next-corners와 동일 결) */
+.next-corners{margin:1.1rem 0 .2rem;padding:.95rem 1rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#122036,#0d1728)}
+.next-corners h2{margin:0 0 .3rem;font-size:1.05rem}
+.next-corners>p{margin:0 0 .7rem;font-size:.88rem;color:var(--sub);line-height:1.55}
+.next-corners ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.next-corners a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;min-height:52px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:11px;background:var(--card);text-decoration:none;color:var(--text);transition:border-color .15s ease,background-color .15s ease}
+.next-corners a:hover,.next-corners a:focus-visible{border-color:var(--link);background:var(--card-2)}
+.next-corners .nc-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;font-size:.95rem;background:rgba(253,230,138,.14)}
+.next-corners .nc-ico.yt{background:#ef4444;color:#fff;font-size:.66rem;padding-left:1px}
+.next-corners .nc-body{min-width:0;display:flex;flex-direction:column}
+.next-corners strong{font-size:.93rem;line-height:1.3;font-weight:750}
+.next-corners small{font-size:.8rem;color:var(--sub);line-height:1.4}
+.next-corners .nc-go{color:var(--link);font-weight:800}
+@media(min-width:600px){.next-corners ul{grid-template-columns:1fr 1fr}.next-corners li:first-child{grid-column:1/-1}}
