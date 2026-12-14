@@ -146,3 +146,7 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 .next-corners small{font-size:.8rem;color:var(--sub);line-height:1.4}
 .next-corners .nc-go{color:var(--link);font-weight:800}
 @media(min-width:600px){.next-corners ul{grid-template-columns:1fr 1fr}.next-corners li:first-child{grid-column:1/-1}}
+
+/* 2026-12-15 새벽 6차: 검색 0건 상담 칸 — 먼저 인기 낱말로 다시 찾는 칩 줄과 상담 버튼을 한 덩어리로 정돈 */
+.dream-consult .consult-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;padding:.55rem 0 0;border-top:1px solid var(--line);width:100%;font-weight:800}
+@media(max-width:420px){.dream-consult .consult-cta{font-size:.95rem}}
