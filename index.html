@@ -2096,6 +2096,23 @@
           <button type="button" class="btn btn-share btn-share-link" id="shareTodayLinkBtn">링크 공유</button>
           <button type="button" class="btn btn-save-img" id="saveTodayImgBtn">🖼️ 결과 이미지 저장</button>
         </div>
+
+        <!-- 2026-12-15 새벽 4차: 오늘·배우자 탭에도 전환 동선 — 오늘 운세를 읽은 뒤 바로 이어지는 사주·상담 칩.
+             링크에는 주제 식별자만 담고 생년월일·출생시간은 담지 않는다. -->
+        <a class="consult-cta" href="/fortune/consult/" data-consult-cta="today">
+          <span class="consult-cta-ico" aria-hidden="true">✉</span>
+          <span class="consult-cta-text"><strong>오늘 이 기운, 내 고민에 맞춰 물어보기</strong><span>오늘 운세를 읽고 걸리는 일 한 가지만 적으면 AI가 참고용으로 풀어 드려요. 무료, 로그인 없이.</span></span>
+          <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+        </a>
+        <div class="consult-chips">
+          <span class="consult-chips-label" id="todayConsultChipsLabel">오늘 더 궁금한 것 — 누르면 질문이 미리 채워져요</span>
+          <div class="consult-chip-row" role="group" aria-labelledby="todayConsultChipsLabel">
+            <a class="consult-chip" href="/fortune/consult/?topic=money" data-consult-topic="money">💰 오늘 재물운</a>
+            <a class="consult-chip" href="/fortune/consult/?topic=job" data-consult-topic="job">💼 직장·일</a>
+            <a class="consult-chip" href="/fortune/consult/?topic=love" data-consult-topic="love">💞 관계 고민</a>
+          </div>
+        </div>
+        <p class="sub-note today-next-line">오늘 운세는 하루치 가벼운 읽을거리예요. 생년월일로 크게 보려면 <a href="?tab=saju#birthDate">내 사주 오행</a>, 돈·일·관계를 오늘 날짜와 함께 보려면 <a href="?tab=lucky#luckyCard">오늘의 행운 리포트</a>로 이어서 볼 수 있어요.</p>
       </div>
       </div>
       <div class="saju-view" id="todayViewSpouse" role="tabpanel" aria-labelledby="todayViewSpouseTab">
@@ -2114,6 +2131,12 @@
           <button type="button" class="btn btn-share btn-share-link" id="shareSpouseLinkBtn">링크 공유</button>
           <button type="button" class="btn btn-save-img" id="saveSpouseImgBtn">🖼️ 결과 이미지 저장</button>
         </div>
+        <!-- 2026-12-15 새벽 4차: 배우자 카드도 관계 고민 상담으로 이어지는 한 칸 -->
+        <a class="consult-cta" href="/fortune/consult/?topic=love" data-consult-cta="spouse">
+          <span class="consult-cta-ico" aria-hidden="true">✉</span>
+          <span class="consult-cta-text"><strong>관계가 걸리는 부분은 질문으로 더 보기</strong><span>카드에 나온 결을 내 상황과 붙여 보고 싶다면, 고민 한 가지만 적어 보세요. 참고용 풀이를 메일로 보내 드려요.</span></span>
+          <span class="consult-cta-go" aria-hidden="true">무료 상담 →</span>
+        </a>
       </div>
       </div>
     </section>
