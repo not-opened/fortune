@@ -1534,7 +1534,8 @@
           <span class="consult-chips-label" id="consultChipsLabel">이 사주에서 더 궁금한 것 — 누르면 질문이 미리 채워져요</span>
           <div class="consult-chip-row" role="group" aria-labelledby="consultChipsLabel">
             <a class="consult-chip" href="/fortune/consult/?topic=job" data-consult-topic="job">💼 이직·직장운</a>
-            <a class="consult-chip" href="/fortune/consult/?topic=element" data-consult-topic="element">🌱 부족한 오행</a>
+            <a class="consult-chip is-element" href="/fortune/consult/?topic=element" data-consult-topic="element" data-consult-el="weak" id="sajuChipWeak">🌱 부족한 오행</a>
+            <a class="consult-chip is-element" href="/fortune/consult/?topic=element&amp;el=strong" data-consult-topic="element" data-consult-el="strong" id="sajuChipStrong">🔥 강한 오행</a>
             <a class="consult-chip" href="/fortune/consult/?topic=money" data-consult-topic="money">💰 재물·금전</a>
             <a class="consult-chip" href="/fortune/consult/?topic=love" data-consult-topic="love">💞 연애·관계</a>
             <a class="consult-chip" href="/fortune/consult/?topic=dream&amp;kind=dream" data-consult-topic="dream">🌙 꿈 해몽</a>
@@ -2791,6 +2792,37 @@
       habit.textContent = SAJU_HABITS[weak] || SAJU_HABITS['土'];
     }
 
+    /* 2026-12-15 새벽 5차: 사주 결과 아래 맞춤 질문 칩을 실제 결과 값으로 맞춘다 —
+       부족한 오행·강한 오행의 이름을 칩에 넣고, 상담 페이지가 같은 오행으로 질문을 채우게 한다.
+       오행 글자는 주소에 담지 않고 이 브라우저의 sessionStorage로만 건너간다(대표 예시는 기본 문구 유지). */
+    const EL_KO = { '木': '목(木)', '火': '화(火)', '土': '토(土)', '金': '금(金)', '水': '수(水)' };
+    function chartStrongElement(data) {
+      const counts = (data && data.counts) || {};
+      return EL_ORDER.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || EL_ORDER.indexOf(a) - EL_ORDER.indexOf(b))[0] || '土';
+    }
+    function renderConsultChips(data) {
+      const weakChip = document.getElementById('sajuChipWeak');
+      const strongChip = document.getElementById('sajuChipStrong');
+      const isExample = !!(data && data.isExample);
+      const weak = (data && data.weakEl) || '土';
+      const strong = chartStrongElement(data);
+      const label = ch => EL_KO[ch] || ch;
+      if (weakChip) {
+        weakChip.textContent = isExample ? '🌱 부족한 오행' : `🌱 부족한 ${label(weak)} 기운`;
+        weakChip.setAttribute('aria-label', isExample
+          ? '부족한 오행을 채우는 법을 무료 상담으로 묻기'
+          : `부족한 ${label(weak)} 기운을 채우는 법을 무료 상담으로 묻기 — 생년월일은 링크에 담기지 않습니다`);
+      }
+      if (strongChip) {
+        strongChip.hidden = isExample || weak === strong;
+        strongChip.textContent = `🔥 강한 ${label(strong)} 기운`;
+        strongChip.setAttribute('aria-label', `강한 ${label(strong)} 기운을 다루는 법을 무료 상담으로 묻기 — 생년월일은 링크에 담기지 않습니다`);
+      }
+      try {
+        sessionStorage.setItem('notopened.consult.el', JSON.stringify({ weak, strong, example: isExample }));
+      } catch (e) { /* 저장이 막히면 상담 페이지는 기본 질문을 쓴다 */ }
+    }
+
     function renderSaju(data) {
       if (!data) return;
       currentSajuData = data;
@@ -2817,6 +2849,7 @@
       document.getElementById('sajuLucky').textContent = data.lucky;
       renderSajuPractice(data);
       document.getElementById('sajuToMbtiNote').textContent = `부족한 ${data.weakEl} 기운을 채우는 오늘의 행동 팁과 두 유형 궁합`;
+      renderConsultChips(data);
       renderLuckyReport(luckyOffset);
       renderLuckyWeek();
     }

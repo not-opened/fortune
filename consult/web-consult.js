@@ -53,6 +53,24 @@
       note: '꿈풀이로 골라 두었어요. 기억나는 꿈 장면을 적어 주세요.'
     }
   };
+  /* 2026-12-15 새벽 5차: 사주 결과의 맞춤 질문 칩이 '부족한 오행'·'강한 오행'을 실제 값으로 넘긴다.
+     오행 글자는 주소가 아니라 이 브라우저의 sessionStorage에서만 읽는다(?el=weak|strong 은 역할 이름뿐).
+     대표 예시 사주로 들어온 경우에는 개인 결과처럼 단정하지 않도록 기본 질문을 그대로 둔다. */
+  const EL_KO = { '木': '목(木)', '火': '화(火)', '土': '토(土)', '金': '금(金)', '水': '수(水)' };
+  let sajuEl = null;
+  try { sajuEl = JSON.parse(sessionStorage.getItem('notopened.consult.el') || 'null'); } catch (e) { sajuEl = null; }
+  const elRole = new URLSearchParams(location.search).get('el') === 'strong' ? 'strong' : 'weak';
+  if (sajuEl && !sajuEl.example) {
+    const target = elRole === 'strong' ? sajuEl.strong : sajuEl.weak;
+    const name = EL_KO[target] || target;
+    if (name) {
+      PRESETS.element.draft = elRole === 'strong'
+        ? `제 사주에서 가장 강한 ${name} 기운은 일상에서 어떻게 드러나고, 어떻게 다루면 좋을까요? 기운을 줄이거나 쓰임 좋게 하는 방법이 궁금해요.`
+        : `제 사주에서 부족한 ${name} 기운은 무엇이고, 일상에서 어떻게 채우면 좋을까요? 색·숫자·습관처럼 바로 해 볼 수 있는 것도 알려 주세요.`;
+      PRESETS.element.note = `사주 결과에서 ${elRole === 'strong' ? '강한' : '부족한'} ${name} 기운을 넘겨받아 질문을 채웠어요. 오행 글자는 주소에 담기지 않고 이 브라우저 안에서만 쓰였습니다.`;
+    }
+  }
+
   const params = new URLSearchParams(location.search);
   const presetKind = params.get('kind');
   const presetTopic = PRESETS[params.get('topic') || ''] ? params.get('topic') : '';
