@@ -1336,6 +1336,8 @@
     .consult-chip { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 13px; border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 999px; background: rgba(250, 204, 21, 0.09); color: var(--text); font-size: 0.85rem; font-weight: 750; line-height: 1.3; text-decoration: none; word-break: keep-all; }
     .consult-chip:hover { background: rgba(250, 204, 21, 0.17); border-color: var(--gold); }
     .consult-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* 2026-12-15 새벽 5차: 대표 예시 사주에서 숨기는 '강한 오행' 칩 — inline-flex가 hidden 속성을 덮지 않게 */
+    .consult-chip[hidden] { display: none; }
     .dream-consult { margin: 10px 0 6px; padding: 12px 13px; border: 1px solid rgba(250, 204, 21, 0.45); border-left: 3px solid var(--gold); border-radius: 12px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.07)); }
     .dream-consult[hidden] { display: none !important; }
     .dream-consult strong { display: block; font-size: 0.92rem; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; }
