@@ -26,3 +26,22 @@ button:hover{border-color:var(--accent)}
 .small,footer{font-size:.88rem}
 footer{border-top:1px solid var(--stroke)}
 #remember:disabled{opacity:.82;cursor:default}
+/* 2026-12-15 CBDO: 월간 운세 읽기 가이드(도구 아래 정적 해설) */
+.guide{margin:1.9rem 0 1.2rem;padding-top:1.3rem;border-top:1px solid var(--stroke)}
+.guide>h2{font-size:clamp(1.25rem,5vw,1.7rem);letter-spacing:-.02em}
+.guide>h2:not(:first-child){margin-top:1.8rem}
+.guide p{color:var(--muted)}
+.guide .steps{margin:.5rem 0 0;padding-left:1.35rem;color:var(--muted)}
+.guide .steps li{margin:.55rem 0}
+.guide .steps strong,.guide dt{color:var(--ink);font-weight:750}
+.guide .facts{list-style:none;margin:.5rem 0 0;padding:0;color:var(--muted)}
+.guide .facts li{position:relative;margin:.55rem 0;padding-left:1.05rem}
+.guide .facts li::before{content:"·";position:absolute;left:.28rem;top:0;color:var(--accent);font-weight:750}
+.guide .facts strong{color:var(--ink);font-weight:750}
+.guide dl{margin:.5rem 0 0}
+.guide dt{margin:.85rem 0 .1rem}
+.guide dd{margin:0;color:var(--muted)}
+.guide .links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}
+.guide .links a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem;border:1px solid var(--stroke);border-radius:12px;background:var(--card);color:var(--accent);font-weight:700;text-decoration:none}
+.guide .links a:hover{border-color:var(--accent)}
+@media(max-width:400px){.guide .steps{padding-left:1.15rem}}
