@@ -75,7 +75,9 @@
   const presetKind = params.get('kind');
   const presetTopic = PRESETS[params.get('topic') || ''] ? params.get('topic') : '';
   const preset = presetTopic ? PRESETS[presetTopic] : null;
-  const wantedKind = preset ? preset.kind : presetKind;
+  let wantedKind = preset ? preset.kind : presetKind;
+  /* 2026-12-18 손없는 날 달력·만 나이 계산기에서 ?kind=saju 로 들어온다. 사주 질문도 운세·고민 상담으로 연다. */
+  if (wantedKind === 'saju') wantedKind = 'fortune';
   if (wantedKind === 'dream' || wantedKind === 'fortune') {
     const radio = kind.querySelector(`input[name="consult-kind"][value="${wantedKind}"]`);
     if (radio) radio.checked = true;
