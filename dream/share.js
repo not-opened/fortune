@@ -146,6 +146,28 @@
       canvas.width = CARD_W;
       canvas.height = CARD_H;
       const ctx = canvas.getContext('2d');
+      const pad = 56;
+      const x = pad + 44;
+      const maxW = CARD_W - pad * 2 - 88;
+      const body = clip(data.moodLine || data.lede, 260);
+      const ask = clip(data.ask || '', 180);
+
+      /* 먼저 글자 수를 재서 카드 상자 높이를 내용에 맞춘다(아래가 비어 보이지 않게). */
+      ctx.font = `800 58px ${SANS}`;
+      const titleLines = wrap(ctx, data.title, maxW, 3);
+      ctx.font = `400 33px ${SANS}`;
+      const bodyLines = wrap(ctx, body, maxW, 9);
+      ctx.font = `600 30px ${SANS}`;
+      const askLines = ask ? wrap(ctx, ask, maxW - 36, 3) : [];
+
+      const titleH = titleLines.length * 74;
+      const bodyH = bodyLines.length * 50;
+      const askH = askLines.length ? 20 + askLines.length * 46 + 38 : 0;
+      const footerH = 128;
+      const contentH = 74 + titleH + 18 + 34 + bodyH + askH + footerH + 40;
+      const boxTop = 96;
+      const boxH = Math.min(Math.max(contentH, 760), CARD_H - boxTop - 84);
+      canvas.height = boxTop + boxH + 84; /* 내용에 맞춰 아래 여백을 잘라 낸다 */
 
       ctx.fillStyle = BG;
       ctx.fillRect(0, 0, CARD_W, CARD_H);
@@ -159,9 +181,6 @@
       ctx.fillStyle = CARD;
       ctx.strokeStyle = 'rgba(157,176,205,.28)';
       ctx.lineWidth = 2;
-      const pad = 56;
-      const boxTop = 96;
-      const boxH = CARD_H - boxTop - 190;
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(pad, boxTop, CARD_W - pad * 2, boxH, 34);
       else ctx.rect(pad, boxTop, CARD_W - pad * 2, boxH);
@@ -169,9 +188,6 @@
       ctx.stroke();
 
       let y = boxTop + 74;
-      const x = pad + 44;
-      const maxW = CARD_W - pad * 2 - 88;
-
       ctx.textBaseline = 'top';
       ctx.fillStyle = GOLD;
       ctx.font = `700 26px ${SANS}`;
@@ -180,7 +196,6 @@
 
       ctx.fillStyle = TEXT;
       ctx.font = `800 58px ${SANS}`;
-      const titleLines = wrap(ctx, data.title, maxW, 3);
       for (const line of titleLines) {
         ctx.fillText(line, x, y);
         y += 74;
@@ -197,20 +212,17 @@
 
       ctx.fillStyle = SUB;
       ctx.font = `400 33px ${SANS}`;
-      const body = clip(data.moodLine || data.lede, 260);
-      for (const line of wrap(ctx, body, maxW, 8)) {
+      for (const line of bodyLines) {
         ctx.fillText(line, x, y);
         y += 50;
       }
 
-      if (data.ask) {
-        y += 22;
+      if (askLines.length) {
+        y += 20;
         ctx.fillStyle = 'rgba(56,189,248,.16)';
-        const askLines = wrap(ctx, data.ask, maxW - 36, 3);
-        const askH = askLines.length * 46 + 38;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x - 18, y - 16, maxW + 36, askH, 18);
-        else ctx.rect(x - 18, y - 16, maxW + 36, askH);
+        if (ctx.roundRect) ctx.roundRect(x - 18, y - 16, maxW + 36, askLines.length * 46 + 38, 18);
+        else ctx.rect(x - 18, y - 16, maxW + 36, askLines.length * 46 + 38);
         ctx.fill();
         ctx.fillStyle = '#cfe6ff';
         ctx.font = `600 30px ${SANS}`;
@@ -220,12 +232,19 @@
         }
       }
 
+      const footTop = boxTop + boxH - 112;
+      ctx.strokeStyle = 'rgba(157,176,205,.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, footTop - 22);
+      ctx.lineTo(CARD_W - x, footTop - 22);
+      ctx.stroke();
       ctx.fillStyle = TEXT;
       ctx.font = `800 30px ${SANS}`;
-      ctx.fillText('notopened.com/fortune/dream', pad + 44, CARD_H - 158);
+      ctx.fillText('notopened.com/fortune/dream', x, footTop);
       ctx.fillStyle = SUB;
-      ctx.font = `400 24px ${SANS}`;
-      ctx.fillText(clip('전통 꿈 해몽을 옮긴 참고용 콘텐츠 · 미래·건강을 예측하지 않습니다', 70), pad + 44, CARD_H - 112);
+      ctx.font = `400 23px ${SANS}`;
+      ctx.fillText(clip('전통 꿈 해몽을 옮긴 참고용 콘텐츠 · 미래·건강을 예측하지 않습니다', 70), x, footTop + 44);
       return canvas;
     }
 
