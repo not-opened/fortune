@@ -1524,9 +1524,9 @@
         <div class="share-actions" role="group" aria-label="사주 결과 공유">
           <button type="button" class="btn btn-share" id="shareSajuBtn">📤 결과 공유하기</button>
           <button type="button" class="btn btn-share btn-share-link" id="shareSajuLinkBtn">📋 링크 복사</button>
-          <button type="button" class="btn btn-save-img" id="saveSajuImgBtn">🖼️ 이미지 저장</button>
+          <button type="button" class="btn btn-save-img" id="saveSajuImgBtn">🖼️ 결과 카드 이미지 저장(PNG)</button>
         </div>
-        <p class="share-privacy-note">공유 문구와 링크에는 생년월일·출생시간이 담기지 않습니다. 원국까지 보내려면 ‘결과 공유하기’나 ‘이미지 저장’을 쓰세요.</p>
+        <p class="share-privacy-note">공유 문구와 링크에는 생년월일·출생시간이 담기지 않습니다. 카드 이미지에는 일간·오행 균형·한 줄 조언과 주소만 그려지고, 원국(네 기둥)은 담기지 않습니다.</p>
 
         <!-- 2026-12-10: 사주 결과 바로 아래 무료 상담 CTA (생년월일·출생시간은 링크에 담지 않음) -->
         <a class="consult-cta" href="/fortune/consult/" data-consult-cta="saju">
@@ -5794,23 +5794,29 @@
         const data = currentSajuData;
         if (!data) return null;
         const weak = data.weakEl || '土';
-        const pillars = (data.pillars || []).map(p => `${p.lbl} ${p.val}`).filter(Boolean).join(' · ');
-        const counts = data.counts ? Object.entries(data.counts).map(([k, v]) => `${k} ${v}`).join(' · ') : '';
-        /* 2026-12-09 6차: 결과 이미지에 오늘의 실천 팁(행운의 색·숫자·작은 습관)을 함께 그린다. 생년월일은 담지 않는다. */
+        const counts = data.counts || {};
+        const stem = Number(data.dayStem);
+        const ilgan = ILGAN_INFO[stem] || null;
+        const ilganLine = ilgan ? `${ilgan.hanja} · ${ilgan.name} 타입` : '';
+        const countsLine = EL_ORDER.map(k => `${k} ${counts[k] || 0}`).join(' · ');
+        const strongEl = EL_ORDER.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0))[0] || weak;
+        const balanceLine = `가장 강한 ${strongEl} ${counts[strongEl] || 0} · 가장 부족한 ${weak} ${counts[weak] || 0}`;
+        /* 2026-12-18 새벽 4차: 카드에는 일간·오행 균형·한 줄 조언·주소만 담는다.
+           생년월일·출생시간을 되살릴 수 있는 원국(네 기둥)과 성별·이름은 이미지에 그리지 않는다. */
         const L = buildLuckyReport(0);
         const practiceColor = (L && L.color && L.color.name) || '-';
         const practiceNum = (L && L.number) || '-';
-        const practiceHabit = SAJU_HABITS[weak] || SAJU_HABITS['土'];
         return {
           filename: 'notopened-saju.png',
           kicker: '사주 · 오행',
           title: `부족한 기운 ${weak}`,
           score: privateCardText(data.lucky || ''),
           lines: [
-            { label: data.isExample ? '원국 · 대표 예시' : '원국', text: privateCardText(pillars) },
-            { label: '오행', text: counts },
-            { label: '오늘의 실천 팁', text: cardClip(`오늘의 행운 색 ${practiceColor} · 숫자 ${practiceNum}. ${practiceHabit}`, 120) },
-            { label: '흐름', text: privateCardText(data.advice || '') }
+            { label: '일간', text: ilganLine },
+            { label: '오행 균형', text: balanceLine },
+            { label: '오행 개수', text: countsLine },
+            { label: '한 줄 조언', text: cardClip(privateCardText(data.advice || ''), 130) },
+            { label: '오늘의 실천 팁', text: cardClip(`행운 색 ${practiceColor} · 숫자 ${practiceNum}`, 60) }
           ].filter(item => item.text)
         };
       }

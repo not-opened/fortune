@@ -45,3 +45,11 @@ footer{border-top:1px solid var(--stroke)}
 .guide .links a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem;border:1px solid var(--stroke);border-radius:12px;background:var(--card);color:var(--accent);font-weight:700;text-decoration:none}
 .guide .links a:hover{border-color:var(--accent)}
 @media(max-width:400px){.guide .steps{padding-left:1.15rem}}
+/* 2026-12-18 새벽 4차: 2026년 12월~2027년 절기·계절 흐름 목록 */
+.guide .jeolgi{display:grid;gap:.5rem;margin:.8rem 0 0}
+.guide .jg{display:grid;gap:2px;padding:.6rem .75rem;border:1px solid var(--stroke);border-radius:12px;background:rgba(28,41,64,.55)}
+.guide .jg p{margin:0}
+.guide .jg-m{color:var(--accent);font-weight:800;font-size:.92rem;letter-spacing:.01em}
+.guide .jg-t{font-weight:700;font-size:.9rem;line-height:1.45}
+.guide .jg-n{color:var(--muted);font-size:.87rem;line-height:1.55}
+@media(min-width:560px){.guide .jeolgi{grid-template-columns:1fr 1fr}}
