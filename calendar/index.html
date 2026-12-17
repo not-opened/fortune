@@ -184,7 +184,33 @@
 .tips-list li:last-child { border-bottom: 0; }
 .tips-list b { color: var(--warm); }
 .tbl-wrap { overflow-x: auto; }
+.l2s-form { display: grid; gap: 10px; }
+.l2s-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.l2s-fields label { display: grid; gap: 5px; font-size: .8rem; font-weight: 800; color: var(--muted); }
+.l2s-fields select {
+  width: 100%; min-height: 46px; padding: 6px 8px; border-radius: 12px;
+  border: 1px solid var(--line); background: #182239; color: var(--text); font-size: .95rem; font-weight: 700;
+}
+.l2s-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.l2s-chips button {
+  min-height: 36px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: #182239; color: #c6d2e2; font-size: .8rem; font-weight: 700; cursor: pointer;
+}
+.l2s-chips button:hover, .l2s-chips button:focus-visible { border-color: var(--warm); color: var(--warm); }
+.l2s-out { margin-top: 12px; }
+.l2s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.l2s-cell { border: 1px solid var(--line); border-radius: 12px; background: #131c2c; padding: 11px 12px; }
+.l2s-cell span.y { display: block; font-size: .74rem; font-weight: 800; color: var(--muted); }
+.l2s-cell strong { display: block; font-size: 1.12rem; color: #fff; margin-top: 3px; word-break: keep-all; }
+.l2s-cell em { display: block; font-style: normal; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+.l2s-cell .l2s-badges { margin-top: 7px; }
+.l2s-cell button { margin-top: 8px; width: 100%; min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #182239; color: #c6d2e2; font-size: .8rem; font-weight: 800; cursor: pointer; }
+.l2s-cell button:hover, .l2s-cell button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.l2s-note { margin: 10px 0 0; font-size: .84rem; color: var(--muted); }
 @media (max-width: 380px) {
+  .l2s-grid { grid-template-columns: 1fr; }
+  .l2s-fields { grid-template-columns: 1fr 1fr; }
+  .l2s-fields label:last-child { grid-column: 1 / -1; }
   .cal-cell { min-height: 52px; padding: 4px 0 3px; }
   .cal-cell .d { font-size: .88rem; }
   .cal-cell .l { font-size: .56rem; }
@@ -201,12 +227,12 @@
 </header>
 <p class="crumbs"><a href="/fortune/">무료 운세</a> · 손없는 날 달력</p>
 
-<h1>손없는 날 달력 2026년 12월 ~ 2027년<br>만 나이·띠·별자리 계산기</h1>
+<h1>손없는 날 달력 2026년 12월 ~ 2027년<br>만 나이·띠·별자리·음력→양력 변환</h1>
 <p class="eyebrow">날짜를 누르면 음력·일진·참고가 바로</p>
-<p class="lede">이사·개업 날짜를 고를 때 가장 먼저 찾는 것이 손없는 날입니다. 아래 달력은 2026년 12월부터 2027년 12월까지 14개월을 음력 9·10·19·20·29·30일 표시와 함께 보여 주고, 날짜를 누르면 그날의 양력·음력·일진과 이사·개업에 쓸 때 참고할 점을 한 화면에 정리합니다. 아래쪽에서는 생년월일만 넣으면 만 나이·연 나이·띠·별자리·생년 천간지지까지 바로 계산합니다. 모든 계산은 이 브라우저 안에서만 이뤄지고 입력값은 어디로도 보내지 않습니다.</p>
+<p class="lede">이사·개업 날짜를 고를 때 가장 먼저 찾는 것이 손없는 날입니다. 아래 달력은 2026년 12월부터 2027년 12월까지 14개월을 음력 9·10·19·20·29·30일 표시와 함께 보여 주고, 날짜를 누르면 그날의 양력·음력·일진과 이사·개업에 쓸 때 참고할 점을 한 화면에 정리합니다. 아래쪽에서는 생년월일만 넣으면 만 나이·연 나이·띠·별자리·생년 천간지지까지 바로 계산하고, 음력 생신·기일을 넣으면 2026·2027년 양력 날짜로 바꿔 줍니다. 모든 계산은 이 브라우저 안에서만 이뤄지고 입력값은 어디로도 보내지 않습니다.</p>
 
 <nav class="crumbs" aria-label="이 페이지에서">
-  <a href="#cal">달력</a> · <a href="#age">만 나이 계산기</a> · <a href="#tips">목적별 참고</a> · <a href="#about">손없는 날이란</a> · <a href="#holidays">2027년 공휴일</a> · <a href="#faq">자주 묻는 질문</a>
+  <a href="#cal">달력</a> · <a href="#age">만 나이 계산기</a> · <a href="#lunar2solar">음력→양력</a> · <a href="#tips">목적별 참고</a> · <a href="#about">손없는 날이란</a> · <a href="#holidays">2027년 공휴일</a> · <a href="#faq">자주 묻는 질문</a>
 </nav>
 
 <section class="card" id="cal" aria-labelledby="cal-h">
@@ -261,8 +287,31 @@
 <p class="cal-summary">입력한 생년월일은 주소(URL)에 담기지 않고, 서버로 전송되지도 않습니다. 탭을 닫으면 남지 않습니다.</p>
 </section>
 
+<section class="card" id="lunar2solar" aria-labelledby="l2s-h">
+<h2 id="l2s-h">3. 음력 날짜 → 양력 변환기 (2026~2027년)</h2>
+<p>부모님 생신·제사·집안 기념일을 음력으로 챙긴다면 올해와 내년의 양력 날짜를 미리 알아 두면 편합니다. 음력 월·일을 고르는 즉시 2026년과 2027년의 양력 날짜·요일·일진과 손없는 날 여부가 나옵니다. 음력 날짜가 생일·기일이라면 두 해 날짜를 나란히 보고 달력에 미리 표시해 두세요.</p>
+<form class="l2s-form" id="l2sForm" autocomplete="off">
+  <div class="l2s-fields">
+    <label for="l2sMonth">음력 월<select id="l2sMonth"></select></label>
+    <label for="l2sDay">음력 일<select id="l2sDay"></select></label>
+    <label for="l2sLeap">평달 · 윤달<select id="l2sLeap"><option value="0">평달</option><option value="1">윤달</option></select></label>
+  </div>
+  <div class="l2s-chips" aria-label="자주 찾는 음력 날짜">
+    <button type="button" data-l2s="1-1">설날 (1·1)</button>
+    <button type="button" data-l2s="1-15">정월대보름 (1·15)</button>
+    <button type="button" data-l2s="4-8">부처님오신날 (4·8)</button>
+    <button type="button" data-l2s="5-5">단오 (5·5)</button>
+    <button type="button" data-l2s="7-7">칠석 (7·7)</button>
+    <button type="button" data-l2s="8-15">추석 (8·15)</button>
+    <button type="button" data-l2s="12-30">섣달그믐 (12·30)</button>
+  </div>
+</form>
+<div class="l2s-out" id="l2sOut" aria-live="polite"></div>
+<p class="l2s-note">계산은 이 브라우저 안에서만 하고, 고른 값은 서버로 보내지 않습니다. 표에 담긴 기간은 음력 2026년 정월 초하루(양력 2026년 2월 17일)부터 음력 2027년 섣달까지입니다.</p>
+</section>
+
 <section class="card" id="tips" aria-labelledby="tips-h">
-<h2 id="tips-h">3. 목적별로 손없는 날을 쓰는 법</h2>
+<h2 id="tips-h">4. 목적별로 손없는 날을 쓰는 법</h2>
 <ul class="tips-list">
 <li><b>이사.</b> 손없는 날은 집안에 손(귀신)이 없다고 보는 날이라, 짐을 들이고 가구를 놓는 일에 탈이 없다고 전해집니다. 다만 실제 이사는 업체 예약과 엘리베이터 사용 시간이 먼저입니다. 손없는 날이 주말·공휴일이면 업체 요금이 오르고 관공서 전입 신고도 밀리므로, 전날 저녁에 짐을 싣고 당일 아침에 입주하는 식으로 나누는 편이 낫습니다.</li>
 <li><b>개업·사무실 이전.</b> 문을 여는 첫날을 손없는 날로 잡고, 간판 설치·인터넷 개통은 하루 전에 끝내 두면 당일 손님이 와도 자리가 비지 않습니다. 오전에 첫 손님을 맞는 시간을 정해 두면 하루의 리듬이 잡힙니다.</li>
@@ -274,7 +323,7 @@
 </section>
 
 <section class="card" id="about" aria-labelledby="about-h">
-<h2 id="about-h">4. 손없는 날은 무엇이고 왜 음력으로 정하나</h2>
+<h2 id="about-h">5. 손없는 날은 무엇이고 왜 음력으로 정하나</h2>
 <h3>음력 날짜의 끝수로 정해집니다</h3>
 <p>손없는 날은 양력 날짜가 아니라 음력 날짜로 정합니다. 음력 9일·10일·19일·20일·29일·30일, 곧 끝자리가 9와 0인 날이 손없는 날입니다. 한 달에 여섯 번(음력 30일이 없는 작은달에는 다섯 번) 돌아오고, 다음 달로 넘어가면 다시 1일부터 세기 시작합니다. 그래서 양력으로는 매달 날짜가 조금씩 앞당겨지거나 밀립니다.</p>
 <h3>‘손’은 사람의 손이 아니라 귀신을 가리킵니다</h3>
@@ -286,7 +335,7 @@
 </section>
 
 <section class="card" id="holidays" aria-labelledby="holidays-h">
-<h2 id="holidays-h">5. 2026년 12월 ~ 2027년 공휴일·연휴 한눈에</h2>
+<h2 id="holidays-h">6. 2026년 12월 ~ 2027년 공휴일·연휴 한눈에</h2>
 <p>손없는 날이 공휴일과 겹치는 달은 이사·개업 일정을 잡을 때 특히 조심해야 합니다. 아래 표는 한국천문연구원 2026년·2027년 달력자료의 공휴일 표기를 그대로 옮긴 것입니다.</p>
 <div class="tbl-wrap">
 <table>
@@ -318,7 +367,7 @@
 </section>
 
 <section class="card faq" id="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">6. 자주 묻는 질문</h2>
+<h2 id="faq-h">7. 자주 묻는 질문</h2>
 <details><summary>손없는 날은 어떻게 정해지나요?</summary><p>양력이 아니라 음력 날짜의 끝수로 정합니다. 음력 9·10·19·20·29·30일이 손없는 날이고, 음력 30일이 없는 작은달에는 29일까지만 있습니다. 그래서 양력 날짜는 해마다 조금씩 달라집니다.</p></details>
 <details><summary>손없는 날에 이사를 꼭 해야 하나요?</summary><p>아닙니다. 업체 예약과 엘리베이터 시간, 입주 청소 일정이 먼저이고, 날짜를 고를 수 있을 때 후보를 좁히는 기준으로 쓰면 됩니다. 손없는 날이 주말·공휴일이면 오히려 진행이 불편할 수 있습니다.</p></details>
 <details><summary>만 나이와 연 나이는 무엇이 다른가요?</summary><p>만 나이는 태어난 날을 0살로 두고 생일마다 한 살을 더합니다. 연 나이는 해가 바뀌면 모두 한 살을 먹는 계산으로, 올해 연도에서 태어난 해를 뺀 값입니다. 2023년 6월부터 법령·행정에서는 만 나이를 씁니다.</p></details>
@@ -329,7 +378,7 @@
 </section>
 
 <section class="card" id="next" aria-labelledby="next-h">
-<h2 id="next-h">7. 이어서 보면 좋은 곳</h2>
+<h2 id="next-h">8. 이어서 보면 좋은 곳</h2>
 <p>날짜를 정했다면 그날의 기운을 조금 더 읽어 볼 수 있습니다. 손없는 날과 충일 같은 택일 기준이 어떻게 만들어지는지는 <a href="/fortune/guides/daily-fortune/">오늘의 운세와 일진 읽는 법</a>에, 내 띠와 천간·지지가 무엇을 뜻하는지는 <a href="/fortune/guides/zodiac-constellation/">띠와 별자리 보는 법</a>에 표로 정리해 두었습니다.</p>
 <div class="cta-row">
 <a class="cta primary" href="/fortune/?tab=today">오늘의 띠·별자리 운세 →</a>
@@ -366,6 +415,14 @@
   var DAY = 86400000;
   /* 음력 월초 표 — 한국천문연구원 2026·2027년 달력자료 (2026-11 ~ 2027-12 구간을 덮는다) */
   var LUNAR = [
+    [2026, 1, 0, '2026-02-17', 30],
+    [2026, 2, 0, '2026-03-19', 29],
+    [2026, 3, 0, '2026-04-17', 30],
+    [2026, 4, 0, '2026-05-17', 29],
+    [2026, 5, 0, '2026-06-15', 29],
+    [2026, 6, 0, '2026-07-14', 30],
+    [2026, 7, 0, '2026-08-13', 29],
+    [2026, 8, 0, '2026-09-11', 30],
     [2026, 9, 0, '2026-10-11', 29],
     [2026, 10, 0, '2026-11-09', 30],
     [2026, 11, 0, '2026-12-09', 30],
@@ -744,9 +801,124 @@
     }
   });
 
+
+  /* ── 음력 날짜 → 양력 변환기 ── */
+  var l2sMonth = document.getElementById('l2sMonth');
+  var l2sDay = document.getElementById('l2sDay');
+  var l2sLeap = document.getElementById('l2sLeap');
+  var l2sOut = document.getElementById('l2sOut');
+  var l2sYears = [2026, 2027];
+
+  for (var mi = 1; mi <= 12; mi++) {
+    var mo = document.createElement('option');
+    mo.value = String(mi);
+    mo.textContent = mi + '월';
+    l2sMonth.appendChild(mo);
+  }
+  for (var di = 1; di <= 30; di++) {
+    var dob = document.createElement('option');
+    dob.value = String(di);
+    dob.textContent = di + '일';
+    l2sDay.appendChild(dob);
+  }
+  l2sMonth.value = '1';
+  l2sDay.value = '15';
+
+  function lunarRow(y, m, leap) {
+    for (var i = 0; i < LUNAR.length; i++) {
+      if (LUNAR[i][0] === y && LUNAR[i][1] === m && !!LUNAR[i][2] === !!leap) return LUNAR[i];
+    }
+    return null;
+  }
+  function solarOfLunar(y, m, d, leap) {
+    var row = lunarRow(y, m, leap);
+    if (!row) return null;
+    if (d > row[4]) return { short: row[4] };
+    var t = toUTC(row[3]) + (d - 1) * DAY;
+    var dt = new Date(t);
+    return { s: dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate()) };
+  }
+  function renderL2S() {
+    var m = +l2sMonth.value;
+    var d = +l2sDay.value;
+    var leap = l2sLeap.value === '1';
+    var html = '';
+    var lines = [];
+    var missing = [];
+    var leapRequested = leap;
+    l2sYears.forEach(function (y) {
+      var r = solarOfLunar(y, m, d, leap);
+      if (!r) { if (!leapRequested) missing.push(y); return; }
+      if (r.short) {
+        html += '<div class="l2s-cell"><span class="y">음력 ' + y + '년 ' + (leap ? '윤' : '') + m + '월</span><strong>이 달은 ' + r.short + '일까지</strong>' +
+          '<em>음력 ' + y + '년 ' + (leap ? '윤' : '') + m + '월은 ' + r.short + '일까지만 있습니다. 그 앞 날짜로 골라 주세요.</em></div>';
+        return;
+      }
+      var s = r.s;
+      var dow = dowOf(s);
+      var l = lunarOf(s);
+      var son = isSonDay(l);
+      var hol = HOLIDAY[s];
+      var term = SOLAR_TERM[s];
+      var fest = FESTIVAL[s];
+      var gj = ganjiOf(s);
+      var badges = [];
+      if (son) badges.push('<span class="badge son">손없는 날</span>');
+      if (fest) badges.push('<span class="badge">' + fest + '</span>');
+      if (hol) badges.push('<span class="badge hol">' + hol + '</span>');
+      if (term) badges.push('<span class="badge">절기 ' + term + '</span>');
+      if (!badges.length) badges.push('<span class="badge">' + (dow === 0 ? '일요일' : dow === 6 ? '토요일' : '평일') + '</span>');
+      html += '<div class="l2s-cell"><span class="y">음력 ' + y + '년 ' + (leap ? '윤' : '') + m + '월 ' + d + '일</span>' +
+        '<strong>' + s.slice(0, 4) + '년 ' + (+s.slice(5, 7)) + '월 ' + (+s.slice(8)) + '일 (' + DOW[dow] + ')</strong>' +
+        '<em>일진 ' + gj + '일 · ' + (son ? '손없는 날입니다' : '손없는 날은 아닙니다') + '</em>' +
+        '<div class="day-badges l2s-badges">' + badges.join('') + '</div>' +
+        '<button type="button" data-l2s-goto="' + s + '">이 달 달력에서 보기 →</button></div>';
+      lines.push(y + '년 음력 ' + m + '월 ' + d + '일은 ' + (+s.slice(5, 7)) + '월 ' + (+s.slice(8)) + '일(' + DOW[dow] + ')');
+    });
+    if (missing.length) {
+      html += '<div class="l2s-cell"><span class="y">' + missing.join('·') + '년</span><strong>계산 범위 밖</strong><em>음력 2026년 정월부터 2027년 섣달까지만 계산합니다.</em></div>';
+    }
+    if (leapRequested && !html) {
+      html += '<div class="l2s-cell"><span class="y">2026년 · 2027년</span><strong>이 두 해에는 윤달이 없습니다</strong>' +
+        '<em>음력 2026년과 2027년은 열두 달이 모두 평달입니다. 윤달을 고르면 날짜를 계산할 수 없으니, 위에서 평달을 골라 주세요. 다음 윤달은 2028년 윤5월입니다.</em></div>';
+    }
+    l2sOut.innerHTML = '<div class="l2s-grid">' + html + '</div>';
+    var notes = [];
+    if (leap) notes.push('2026년과 2027년 음력에는 윤달이 없습니다. 다음 윤달은 2028년 윤5월(양력 2028년 6월 23일 시작)이라, 두 해에는 평달로만 날짜를 잡으시면 됩니다.');
+    if (lines.length === 2) notes.push(lines[0] + ', ' + lines[1] + '입니다.');
+    if (!notes.length) notes.push('음력 월·일을 고르면 2026·2027년 양력 날짜가 바로 나옵니다.');
+    var note = document.createElement('p');
+    note.className = 'l2s-note';
+    note.textContent = notes.join(' ');
+    l2sOut.appendChild(note);
+    Array.prototype.forEach.call(l2sOut.querySelectorAll('[data-l2s-goto]'), function (b) {
+      b.addEventListener('click', function () {
+        var sv = b.getAttribute('data-l2s-goto');
+        cur = sv.slice(0, 7);
+        selected = sv;
+        renderMonth();
+        renderDay(sv);
+        document.getElementById('cal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+  l2sMonth.addEventListener('change', renderL2S);
+  l2sDay.addEventListener('change', renderL2S);
+  l2sLeap.addEventListener('change', renderL2S);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-l2s]'), function (b) {
+    b.addEventListener('click', function () {
+      var pv = b.getAttribute('data-l2s').split('-');
+      l2sMonth.value = pv[0];
+      l2sDay.value = pv[1];
+      l2sLeap.value = '0';
+      renderL2S();
+    });
+  });
+
   renderMonth();
   renderDay(selected);
   renderNextSon();
+  renderL2S();
 })();
 </script>
 </body>
