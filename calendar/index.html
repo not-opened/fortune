@@ -593,7 +593,13 @@
         btn.setAttribute('data-date', s);
         btn.setAttribute('aria-label', fmtKo(s) + ' ' + DOW[dow] + '요일, 음력 ' + lunarText(l) + (son ? ', 손없는 날' : '') + (hol ? ', ' + hol : ''));
         btn.innerHTML = '<span class="d">' + d + '</span><span class="l">' + lunarLabel(l) + '</span>' + (son ? '<span class="dot" aria-hidden="true"></span>' : '');
-        btn.addEventListener('click', function () { selected = s; renderMonth(); renderDay(s); });
+        btn.addEventListener('click', function () {
+          selected = s;
+          renderMonth();
+          renderDay(s);
+          var again = grid.querySelector('button.cal-cell[data-date="' + s + '"]');
+          if (again) again.focus({ preventScroll: true });
+        });
         grid.appendChild(btn);
         if (son) sonDates.push(s);
       })(d);
