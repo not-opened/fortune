@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://notopened.com/fortune/consult/">
 <meta name="theme-color" content="#101928">
 <link rel="stylesheet" href="../monthly/monthly.css?v=1">
-<link rel="stylesheet" href="./consult.css?v=7">
+<link rel="stylesheet" href="./consult.css?v=8">
 <script defer src="./consult.js?v=3"></script>
-<script defer src="./web-consult.js?v=9"></script>
+<script defer src="./web-consult.js?v=10"></script>
 <style>.web-application{padding:clamp(.65rem,2vw,1.15rem)}.web-application .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.75rem 0}.manual-application{margin:1.25rem 0 0;padding:.35rem .85rem;border:1px solid var(--stroke);border-radius:12px}.manual-application>summary{font-weight:700;cursor:pointer;padding:.6rem 0;min-height:44px;display:flex;align-items:center;color:var(--accent)}.consult-panel{margin:1rem 0}.consult-kind{border:0;padding:0;margin:.9rem 0 1rem}.consult-kind[hidden]{display:none}.consult-kind legend{font-weight:750;margin-bottom:.5rem}.consult-kind-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.consult-kind-row label{display:flex;align-items:center;gap:.45rem;min-height:48px;padding:.4rem .75rem;border:1px solid var(--stroke);border-radius:10px;cursor:pointer}.consult-kind-row label:has(:checked){border-color:var(--accent);background:rgba(56,189,248,.08)}.consult-kind-row input{width:auto;accent-color:var(--accent)}#fortune-topic-row[hidden],#fortune-birth-row[hidden],#web-dream-note[hidden],#web-fortune-note[hidden]{display:none!important}</style>
 <style id="notopened-responsive-ui">/* Keep the question and application choices ahead of secondary instructions. */
 header>a{display:inline-flex;align-items:center;min-height:44px}
@@ -55,7 +55,7 @@ main>.intro{max-width:58ch;line-height:1.55}
 <section class="consult-samples" aria-labelledby="consult-samples-title">
   <p class="eyebrow">답변 예시</p>
   <h2 id="consult-samples-title">낫오픈드 AI는 이렇게 답해드려요</h2>
-  <p class="consult-samples-lede">아래 네 건은 익명으로 각색한 예시예요. 실제 답변은 보내 주신 질문·꿈에 맞춰 달라지고, 내 주제의 버튼을 누르면 질문란에 초안이 채워져요.</p>
+  <p class="consult-samples-lede">아래 다섯 건은 익명으로 각색한 예시예요. 실제 답변은 보내 주신 질문·꿈에 맞춰 달라지고, 내 주제의 버튼을 누르면 질문란에 초안이 채워져요.</p>
   <div class="consult-sample-grid">
     <article class="consult-sample" data-sample="job">
       <p class="consult-sample-q"><span class="consult-sample-k">직업·이직</span>이직을 앞두고 있는데, 지금 회사에 남는 게 좋을까요?</p>
@@ -97,8 +97,28 @@ main>.intro{max-width:58ch;line-height:1.55}
       <p class="consult-sample-tip">오늘의 조언: 미뤄 둔 연락 한 통만 먼저 해 보세요.</p>
       <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="dream">이 주제로 꿈 적기 →</button></p>
     </article>
+    <article class="consult-sample" data-sample="timing">
+      <p class="consult-sample-q"><span class="consult-sample-k">날짜·이사</span>이사 날짜를 손없는 날로 잡는 게 좋을까요?</p>
+      <ol class="consult-sample-a">
+        <li>손없는 날은 음력으로 끝자리가 9·0인 날을 가리키는 민간 풍습이에요. 달력에서 그 날을 고르면 ‘왜 그날인지’ 설명을 함께 드려요.</li>
+        <li>집주인·이삿짐 업체·학교 일정이 맞는지가 먼저이고, 손없는 날은 그 안에서 고르는 참고 기준으로 보면 돼요.</li>
+        <li>오전에 시작해 해 지기 전에 마무리하는 편이 무리 없고, 비 예보와 엘리베이터 예약 시간도 함께 확인해 보세요.</li>
+      </ol>
+      <p class="consult-sample-tip">오늘의 조언: 손없는 날 달력에서 후보 3일을 먼저 골라 두세요.</p>
+      <p class="consult-sample-use"><button type="button" class="consult-sample-btn" data-sample-use="timing">이 주제로 질문 채우기 →</button></p>
+    </article>
   </div>
   <p class="consult-sample-note">무료 · 개인정보는 답변 후 파기 — 답변 예시는 AI가 쓴 참고용 풀이예요.</p>
+</section>
+<section class="consult-more" aria-labelledby="consult-more-title">
+<p class="eyebrow">질문 전에 먼저 보기</p>
+<h2 id="consult-more-title">답이 이미 달력·가이드에 있을 수 있어요</h2>
+<ul>
+<li><a href="/fortune/calendar/">손없는 날 달력 (2026–2027)</a> — 이사·개업·계약·집들이 목적별 날짜 고르기</li>
+<li><a href="/fortune/guides/">사주·꿈풀이 해설 가이드 7편</a> — 사주 기초, 궁합, 태몽, 별자리, 일진 읽는 법</li>
+<li><a href="/fortune/dream/">꿈풀이 78편</a> — 꿈 기호 사전식 검색</li>
+<li><a href="/fortune/monthly/">이번 달 운세</a> · <a href="/fortune/?tab=saju">사주 계산기</a></li>
+</ul>
 </section>
 <fieldset id="consult-kind" class="consult-kind" hidden>
   <legend>어떤 상담인가요?</legend>
@@ -164,7 +184,7 @@ main>.intro{max-width:58ch;line-height:1.55}
 <form id="consult" class="reading" hidden>
   <label class="field" id="fortune-topic-row" for="topic"><strong>어떤 주제인가요?</strong>
   <select id="topic" required>
-    <option value="">주제 선택</option><option value="직장·진로">직장·진로</option><option value="연애·관계">연애·관계</option><option value="재물·금전">재물·금전</option><option value="가족·일상">가족·일상</option><option value="새해·계획">새해·계획</option><option value="기타">기타</option>
+    <option value="">주제 선택</option><option value="직장·진로">직장·진로</option><option value="연애·관계">연애·관계</option><option value="재물·금전">재물·금전</option><option value="가족·일상">가족·일상</option><option value="새해·계획">새해·계획</option><option value="날짜·이사">날짜·이사(손없는 날)</option><option value="기타">기타</option>
   </select></label>
   <label class="field" for="question"><strong id="question-label">질문 한 가지</strong>
   <textarea id="question" required maxlength="500" rows="4" aria-describedby="question-note" placeholder="예: 이직을 고민하고 있어요. 결정을 앞두고 무엇부터 점검하면 좋을까요?"></textarea></label>

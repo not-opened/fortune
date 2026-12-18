@@ -54,3 +54,10 @@ input[type=date],input[type=time]{min-height:44px}
 .consult-sample.is-active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .consult-sample.is-active .consult-sample-k { background: var(--accent); color: #141d2b; }
 @media (max-width: 420px) { .consult-sample-a li { font-size: .86rem; } .consult-sample-q { font-size: .86rem; } }
+
+/* 2026-12-19 새벽 4차: 최신 코너(달력·가이드·꿈풀이·이번 달 운세) 안내 */
+.consult-more { margin: 1rem 0 1.1rem; padding: .9rem 1rem; border: 1px solid var(--stroke); border-radius: 12px; background: rgba(56, 189, 248, .06); }
+.consult-more h2 { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
+.consult-more ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.consult-more li { font-size: .86rem; line-height: 1.5; word-break: keep-all; }
+.consult-more a { color: var(--accent); font-weight: 750; }
