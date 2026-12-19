@@ -150,3 +150,32 @@ body:has(main.article) header,body:has(main.article) footer{max-width:1080px}
 /* 2026-12-15 새벽 6차: 검색 0건 상담 칸 — 먼저 인기 낱말로 다시 찾는 칩 줄과 상담 버튼을 한 덩어리로 정돈 */
 .dream-consult .consult-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;padding:.55rem 0 0;border-top:1px solid var(--line);width:100%;font-weight:800}
 @media(max-width:420px){.dream-consult .consult-cta{font-size:.95rem}}
+
+/* 2026-12-20 새벽 1차: 꿈의 결(톤) 필터 칩 · 최근 검색어 · 저장한 꿈 · 상세 저장 버튼 */
+.tone-nav{margin:.2rem 0 1rem}
+.tone-chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
+.tone-chips li{display:flex;margin:0}
+.tone-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:#101c31;color:var(--text);font:inherit;font-size:.92rem;font-weight:750;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.tone-chip:hover{border-color:var(--link);background:var(--card-2)}
+.tone-chip:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tone-chip[aria-pressed="true"]{border-color:var(--link);background:#2d2a17;color:var(--link)}
+.tone-chip .cnt{font-size:.74rem;font-weight:800;line-height:1.5;padding:0 .35rem;border-radius:999px;background:var(--link);color:#142036}
+.tone-note{margin:.45rem 0 0;font-size:.82rem;line-height:1.55;color:var(--sub)}
+@media(max-width:420px){.tone-chip{min-height:46px;font-size:.95rem}}
+.search-history{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .55rem;margin:.45rem 0 .2rem}
+.search-history[hidden]{display:none}
+.sh-label{font-size:.82rem;font-weight:800;color:var(--sub)}
+.sh-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.sh-chip{min-height:36px;padding:.1rem .65rem;border-radius:999px;border:1px solid var(--line);background:#101c31;color:var(--link);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.sh-chip:hover{border-color:var(--link);background:var(--card-2)}
+.sh-chip:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.sh-clear{min-height:34px;padding:.1rem .6rem;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);font:inherit;font-size:.8rem;cursor:pointer}
+.sh-clear:hover{border-color:var(--link);color:var(--text)}
+@media(max-width:420px){.sh-chip{min-height:40px;font-size:.9rem}}
+.saved-host .recent-strip a{max-width:100%;overflow-wrap:anywhere}
+.dream-save-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin:.2rem 0 .9rem}
+.dream-save-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.35rem .95rem;border:1px solid var(--link);border-radius:999px;background:#101c31;color:var(--link);font:inherit;font-size:.92rem;font-weight:800;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.dream-save-btn:hover{background:#2d2a17}
+.dream-save-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.dream-save-btn[aria-pressed="true"]{background:var(--link);color:#142036}
+.dream-save-status{font-size:.82rem;color:var(--sub);line-height:1.45}

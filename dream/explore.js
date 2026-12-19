@@ -8,6 +8,7 @@
   const POPULAR = ['teeth', 'snake', 'water', 'flying', 'chase', 'money', 'pig', 'taemong'];
   const POPULAR_LABEL = { teeth: '이빨', snake: '뱀', water: '물', flying: '하늘을 나는', chase: '쫓기는', money: '돈 줍는', pig: '돼지', taemong: '태몽' };
   const KEY = 'notopened.dream.recent.v1';
+  const SAVED_KEY = 'notopened.dream.saved.v1';
   const bySlug = new Map(DREAMS.map(d => [d.slug, d]));
   const parts = location.pathname.split('/').filter(Boolean);
   const isDream = parts[0] === 'fortune' && parts[1] === 'dream';
@@ -25,6 +26,48 @@
   }
   function write(list) {
     try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 8))); } catch (e) { /* private mode */ }
+  }
+  function readSaved() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      return raw.filter(s => typeof s === 'string' && bySlug.has(s) && !seen.has(s) && seen.add(s)).slice(0, 30);
+    } catch (e) { return []; }
+  }
+  function writeSaved(list) {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) { /* private mode */ }
+  }
+  /* 2026-12-20 새벽 1차: 꿈 상세의 '이 꿈 저장하기' 버튼 — 이 기기의 localStorage에만 저장 */
+  function addSaveControl(article, slug) {
+    if (!article || article.querySelector('[data-dream-save]')) return;
+    const row = document.createElement('div');
+    row.className = 'dream-save-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dream-save-btn';
+    btn.setAttribute('data-dream-save', slug);
+    const st = document.createElement('span');
+    st.className = 'dream-save-status';
+    st.setAttribute('role', 'status');
+    st.setAttribute('aria-live', 'polite');
+    const sync = (announce) => {
+      const on = readSaved().includes(slug);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '★ 저장한 꿈' : '☆ 이 꿈 저장하기';
+      if (announce) st.textContent = on ? '이 기기에 저장했어요. 꿈풀이 목록의 ‘저장한 꿈’에서 다시 볼 수 있어요.' : '저장을 해제했어요.';
+    };
+    btn.addEventListener('click', () => {
+      const now = readSaved().includes(slug);
+      const list = readSaved().filter(s => s !== slug);
+      if (!now) list.unshift(slug);
+      writeSaved(list);
+      sync(true);
+    });
+    sync(false);
+    row.append(btn, st);
+    const lead = article.querySelector('p.lead');
+    if (lead) lead.insertAdjacentElement('afterend', row); else article.insertBefore(row, article.firstChild);
   }
   function link(d, cls) {
     const a = document.createElement('a');
@@ -72,6 +115,7 @@
 
     const article = document.querySelector('main.article article');
     if (article) {
+      addSaveControl(article, current.slug);
       /* 같은 테마의 다른 꿈 + 사주·퀴즈·상황별 동선 (정적 '이어서 읽을 꿈풀이'와 겹치지 않게) */
       const shown = new Set([...document.querySelectorAll('main.article a[href^="/fortune/dream/"]')]
         .map(a => (a.getAttribute('href').match(/^\/fortune\/dream\/([^/]+)\/$/) || [])[1])
@@ -212,6 +256,27 @@
           if (status) status.textContent = '최근 본 꿈 기록을 지웠습니다.';
         });
       }
+    }
+
+    const savedHost = document.getElementById('dreamSaved');
+    if (savedHost) {
+      const renderSaved = () => {
+        const list = readSaved();
+        const strip = savedHost.querySelector('.saved-strip');
+        if (strip) {
+          strip.textContent = '';
+          list.slice(0, 6).forEach(s => strip.append(link(bySlug.get(s))));
+        }
+        savedHost.hidden = !list.length;
+      };
+      const clearSaved = savedHost.querySelector('[data-saved-clear]');
+      if (clearSaved) clearSaved.addEventListener('click', () => {
+        writeSaved([]);
+        renderSaved();
+        const status = document.getElementById('dreamSavedStatus');
+        if (status) status.textContent = '저장한 꿈을 모두 비웠습니다.';
+      });
+      renderSaved();
     }
   }
 
