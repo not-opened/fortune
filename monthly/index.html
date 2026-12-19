@@ -7,9 +7,9 @@
 <meta name="description" content="2027년 매달 연애·재물·건강·학업·가족·직장운을 읽고, 관심 주제를 같은 브라우저에 기억해 보세요. 월운이 절기에서 바뀌는 이유, 천간·지지의 합과 충, 2026년 12월부터 2027년 열두 달 절기·계절 흐름 표를 함께 정리했습니다. 로그인 없이 이용할 수 있어요.">
 <meta name="theme-color" content="#101928">
 <link rel="canonical" href="https://notopened.com/fortune/monthly/">
-<link rel="stylesheet" href="./monthly.css?v=2">
+<link rel="stylesheet" href="./monthly.css?v=3">
 <script defer src="./content.js?v=1"></script>
-<script defer src="./monthly.js?v=1"></script>
+<script defer src="./monthly.js?v=2"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/fortune/trust-footer.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
@@ -19,26 +19,86 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "생년월일을 넣어야 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 월간 운세는 생년월일을 받지 않으며, 어느 달·어느 주제든 같은 방식으로 문장이 나옵니다. 내 사주를 보려면 사주 탭에서 직접 입력합니다." } },
-    { "@type": "Question", "name": "매달 같은 문장이 나오나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "달마다, 주제마다 다른 문장을 두어 열두 달 곱하기 여섯 주제, 모두 72가지입니다." } },
-    { "@type": "Question", "name": "맞지 않으면 어떻게 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "맞고 틀림으로 채점하지 않습니다. 오락과 자기 성찰을 위한 글이며, 건강·재정 같은 판단을 대신하지 않습니다." } },
-    { "@type": "Question", "name": "기억한 주제는 어디에 남나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "로그인 없이 이 브라우저에만 저장되고, '기억한 주제 지우기'로 언제든 지울 수 있습니다." } },
-    { "@type": "Question", "name": "사주 풀이와는 무엇이 다른가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "사주는 태어난 해·달·일·시로 여덟 글자를 세워 그 사람의 구성을 보는 방식이고, 월간 운세는 누구에게나 같은 달별 문장으로 한 달을 돌아보게 하는 방식입니다." } },
-    { "@type": "Question", "name": "월운은 양력 1일부터 시작하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사주에서 달은 24절기 가운데 12개의 절(節)이 드는 시각에 바뀝니다. 예를 들어 2027년 2월은 입춘인 2월 4일 10시 46분부터 임인월입니다." } },
-    { "@type": "Question", "name": "생일이 절입일과 같은 날이면 어느 달로 보나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "절입 시각을 기준으로 나눕니다. 절입 시각 전에 태어났으면 앞 달, 지난 뒤에 태어났으면 새 달입니다. 시각을 모르면 그날은 앞 달로 두고 읽는 편이 무난합니다." } },
-    { "@type": "Question", "name": "1월생인데 왜 지난해 간지라고 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "해가 입춘에 바뀌기 때문입니다. 2027년 1월 20일생은 입춘(2월 4일) 전이라 2026년 병오년 소속이고, 2월 4일 이후에 태어났다면 2027년 정미년이 됩니다." } },
-    { "@type": "Question", "name": "합과 충이 실제로 무엇을 바꾸나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "합은 사람과 일이 붙는 쪽으로, 충은 자리를 옮기고 일정이 바뀌는 쪽으로 읽습니다. 이 페이지의 문장은 누구에게나 같은 글이므로, 합·충은 내 사주 결과의 오행·일간과 함께 볼 때 의미가 생깁니다." } },
-    { "@type": "Question", "name": "절기 날짜는 해마다 같은가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 태양의 움직임을 기준으로 정하기 때문에 해마다 하루 이틀씩 움직입니다. 이 페이지의 날짜는 한국천문연구원 월력요항(한국 시각) 기준입니다." } }
+    {
+      "@type": "Question",
+      "name": "생년월일을 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 월간 운세는 생년월일을 받지 않으며, 어느 달·어느 주제든 같은 방식으로 문장이 나옵니다. 내 사주를 보려면 사주 탭에서 직접 입력합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매달 같은 문장이 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "달마다, 주제마다 다른 문장을 두어 열두 달 곱하기 여섯 주제, 모두 72가지입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "맞지 않으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "맞고 틀림으로 채점하지 않습니다. 오락과 자기 성찰을 위한 글이며, 건강·재정 같은 판단을 대신하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기억한 주제는 어디에 남나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "로그인 없이 이 브라우저에만 저장되고, '기억한 주제 지우기'로 언제든 지울 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사주 풀이와는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사주는 태어난 해·달·일·시로 여덟 글자를 세워 그 사람의 구성을 보는 방식이고, 월간 운세는 누구에게나 같은 달별 문장으로 한 달을 돌아보게 하는 방식입니다. 그래서 이 페이지에서는 천간·지지·오행을 설명으로만 다룹니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월운은 양력 1일부터 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 사주에서 달은 24절기 가운데 12개의 절(節)이 드는 시각에 바뀝니다. 예를 들어 2027년 2월은 1일에 시작하지 않고 입춘인 2월 4일 10시 46분부터 임인월입니다. 그래서 월운을 볼 때는 달력의 1일보다 절입일을 기준으로 삼습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생일이 절입일과 같은 날이면 어느 달로 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "절입 시각을 기준으로 나눕니다. 절입 시각 전에 태어났으면 앞 달, 지난 뒤에 태어났으면 새 달입니다. 시각을 모르면 그날 하루는 앞 달로 두고 읽는 편이 무난합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1월생인데 왜 지난해 간지라고 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해가 입춘에 바뀌기 때문입니다. 2027년 1월 20일생은 입춘(2월 4일) 전이라 2026년 병오년 소속이고, 2월 4일 이후에 태어났다면 2027년 정미년이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합과 충이 실제로 무엇을 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "합은 사람과 일이 붙는 쪽으로, 충은 자리를 옮기고 일정이 바뀌는 쪽으로 읽습니다. 다만 이 페이지의 문장은 누구에게나 같은 글이므로, 합·충은 내 사주 결과의 오행·일간과 함께 볼 때 의미가 생깁니다. 판단을 대신하지 않는 참고용 설명입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "절기 날짜는 해마다 같은가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 태양의 움직임을 기준으로 정하기 때문에 해마다 하루 이틀씩 움직입니다. 이 페이지의 날짜는 한국천문연구원 월력요항(한국 시각) 기준이며, 다음 해 달력에서는 다시 확인하는 편이 좋습니다."
+      }
+    }
   ]
 }
 </script>
@@ -50,6 +110,7 @@
 <h1>2027 월간 운세</h1>
 <p class="intro">올해 가장 궁금했던 주제 하나를 골라 매달 다른 관점으로 돌아보세요.</p>
 <p class="edition" id="edition">2027년 1월 미리보기</p>
+<p class="jeolgi-line" id="jeolgiLine" aria-live="polite"></p>
 <div class="controls" id="controls" hidden>
 <label for="month">읽을 달
 <select id="month">
@@ -62,14 +123,20 @@
 </div>
 <article class="reading" aria-labelledby="reading-title" aria-live="polite">
 <p class="eyebrow" id="reading-label">1월 · 사업·직장운</p>
-<h2 id="reading-title">보여줄 초안 하나</h2>
+<h2 id="reading-title" tabindex="-1">보여줄 초안 하나</h2>
 <p id="reading-body">올해 목표를 길게 적기보다 한 주 안에 동료에게 보여줄 초안 하나를 정해 보세요. 처음부터 완성도를 높일 필요는 없어요.</p>
 </article>
 <section id="extras" class="extras" aria-label="다음에 이어 읽기" hidden>
-<div class="actions"><button type="button" id="remember">이 주제 기억하기</button><button type="button" id="forget" hidden>기억한 주제 지우기</button></div>
+<div class="actions"><button type="button" id="remember">이 주제 기억하기</button><button type="button" id="forget" hidden>기억한 주제 지우기</button><button type="button" id="copy-month-link">🔗 이 달 링크 복사</button></div>
 <p id="save-status" role="status"></p>
-<p class="small"><a href="./">월간 운세 기본 주소</a>를 북마크해 두면, 다음 달에는 저장한 주제의 새 글이 열려요. 저장은 이 브라우저에만 남아요.</p>
-<button type="button" id="next-month">같은 주제로 다음 달 보기 →</button>
+<p id="copy-status" class="copy-status" role="status"></p>
+<p class="small"><a href="./">월간 운세 기본 주소</a>를 북마크해 두면, 다음 달에는 저장한 주제의 새 글이 열려요. 저장은 이 브라우저에만 남아요. '이 달 링크 복사'에는 달과 주제만 담기고, 생년월일 같은 개인정보는 담기지 않아요.</p>
+<div class="month-nav"><button type="button" id="prev-month" hidden>← 이전 달</button><button type="button" id="next-month">같은 주제로 다음 달 보기 →</button></div>
+</section>
+<section class="month-index" id="monthIndex" aria-labelledby="monthIndexTitle" hidden>
+<h2 id="monthIndexTitle">2027년 열두 달, 제목만 훑어보기</h2>
+<p class="small" id="monthIndexNote">지금 고른 주제의 달별 제목만 모았습니다. 마음에 걸리는 달을 누르면 그 달 글이 열립니다. 한 번에 한 달씩만 읽어 보세요.</p>
+<ol class="month-list" id="monthList"></ol>
 </section>
 <noscript><p>다른 달을 고르거나 관심 주제를 기억하려면 자바스크립트를 켜 주세요.</p></noscript>
 <p class="small">월간 풀이를 읽다가 궁금한 점이 생겼나요? 무료운세 상담에서 이번 달에 무엇부터 볼지 함께 짚어 볼 수 있어요. <a href="../consult/?kind=saju"><strong>무료운세 상담 신청 →</strong></a> <span class="small">(생년월일 없이 고민만 적어도 됩니다)</span></p>
