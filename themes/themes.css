@@ -48,3 +48,11 @@ footer{font-size:.88rem;padding:0 0 2rem}
 .theme-index-chips span{font-size:.76rem;font-weight:800;color:#162337;background:var(--accent);border-radius:999px;padding:0 .4rem}
 @media(max-width:660px){.theme-index-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.theme-index-chips{grid-template-columns:1fr}}
+
+/* 2026-12-20 새벽 5차: 최근 본 꿈 칩의 주제·꿈의 결(톤) 배지 */
+.recent-strip a{flex-wrap:wrap;row-gap:.1rem;max-width:100%}
+.recent-tag,.recent-tone{flex:0 0 auto;padding:0 6px;border-radius:6px;border:1px solid transparent;font-size:.72rem;font-weight:800;line-height:1.65;white-space:nowrap}
+.recent-tag{border-color:rgba(253,230,138,.38);background:rgba(253,230,138,.12);color:var(--accent)}
+.recent-tone[data-tone="lucky"]{border-color:rgba(134,239,172,.45);background:rgba(134,239,172,.14);color:#a7f3d0}
+.recent-tone[data-tone="caution"]{border-color:rgba(252,165,165,.45);background:rgba(252,165,165,.14);color:#fecaca}
+.recent-tone[data-tone="symbolic"]{border-color:rgba(147,197,253,.45);background:rgba(147,197,253,.14);color:#bfdbfe}

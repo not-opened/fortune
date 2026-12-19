@@ -96,3 +96,15 @@ footer.foot { font-size: .78rem; color: var(--muted); text-align: center; paddin
   p, li { font-size: .92rem; }
   .cta { width: 100%; }
 }
+
+/* 2026-12-20 새벽 5차: 2027 새해 준비 허브 블록 */
+.newyear-hub .ny-hub-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.newyear-hub .ny-hub-list li { margin: 0; }
+.newyear-hub .ny-hub-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 25, 40, .55); text-decoration: none; color: var(--text); }
+.newyear-hub .ny-hub-list a:hover, .newyear-hub .ny-hub-list a:focus-visible { border-color: var(--warm); background: #182239; }
+.newyear-hub .ny-ico { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(253, 230, 138, .14); font-size: 1.05rem; line-height: 1; }
+.newyear-hub .ny-body { display: block; min-width: 0; }
+.newyear-hub .ny-body strong { display: block; font-size: .96rem; line-height: 1.38; color: var(--text); }
+.newyear-hub .ny-body small { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.newyear-hub .ny-go { font-size: .9rem; font-weight: 800; color: var(--warm); white-space: nowrap; }
+.newyear-hub .ny-hub-note { margin: 0; font-size: .8rem; color: var(--muted); word-break: keep-all; }
