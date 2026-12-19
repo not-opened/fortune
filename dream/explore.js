@@ -265,7 +265,31 @@
         const strip = savedHost.querySelector('.saved-strip');
         if (strip) {
           strip.textContent = '';
-          list.slice(0, 6).forEach(s => strip.append(link(bySlug.get(s))));
+          list.slice(0, 6).forEach(s => {
+            const d = bySlug.get(s);
+            if (!d) return;
+            /* 2026-12-20 새벽 2차: 저장한 꿈 칩마다 개별 삭제(×) 버튼 */
+            const wrap = document.createElement('span');
+            wrap.className = 'recent-chip-wrap';
+            wrap.append(link(d));
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.className = 'saved-chip-x';
+            x.setAttribute('data-saved-remove', s);
+            x.setAttribute('aria-label', d.label + ' 저장 목록에서 삭제');
+            const mark = document.createElement('span');
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = '×';
+            x.append(mark);
+            x.addEventListener('click', () => {
+              writeSaved(readSaved().filter(slug => slug !== s));
+              renderSaved();
+              const status = document.getElementById('dreamSavedStatus');
+              if (status) status.textContent = '‘' + d.label + '’을 저장 목록에서 뺐어요.';
+            });
+            wrap.append(x);
+            strip.append(wrap);
+          });
         }
         savedHost.hidden = !list.length;
       };

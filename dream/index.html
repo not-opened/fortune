@@ -3,7 +3,7 @@
 <title>꿈해몽 78편 · 상황별 꿈풀이 | notopened</title><meta name="description" content="이빨·뱀·시험·태몽부터 복권·신발·홍수·고래, 그리고 태몽 세부 10편까지 78편. 기억에 남은 꿈을 골라 상황별 풀이와 돌아볼 질문을 읽어 보세요.">
 <link rel="canonical" href="https://notopened.com/fortune/dream/">
 <meta property="og:type" content="website"><meta property="og:title" content="꿈해몽 78편 · 상황별 꿈풀이"><meta property="og:description" content="이빨·뱀·시험·태몽부터 복권·신발·홍수·고래, 그리고 태몽 세부 10편까지 78편. 기억에 남은 꿈을 골라 상황별 풀이와 돌아볼 질문을 읽어 보세요."><meta property="og:url" content="https://notopened.com/fortune/dream/"><meta property="og:site_name" content="notopened"><meta property="og:image" content="https://notopened.com/fortune/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="notopened 무료 꿈풀이 78편"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notopened.com/fortune/og.png"><meta name="twitter:title" content="꿈해몽 78편 · 상황별 꿈풀이"><meta name="twitter:description" content="이빨·뱀·시험·태몽부터 복권·신발·홍수·고래, 그리고 태몽 세부 10편까지 78편. 기억에 남은 꿈을 골라 상황별 풀이와 돌아볼 질문을 읽어 보세요."><meta name="twitter:image:alt" content="notopened 무료 꿈풀이 78편">
-<link rel="stylesheet" href="/fortune/dream/guide.css?v=13">
+<link rel="stylesheet" href="/fortune/dream/guide.css?v=14">
 <style id="dream-hub-1213">
 /* 2026-12-13 새벽 1차: 웹→유튜브 연결 배너 + 분류 타일(탭 영역 46px 이상) */
 .yt-banner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:.55rem .85rem;margin:0 0 1.1rem;border:1px solid rgba(239,68,68,.45);border-radius:12px;background:linear-gradient(135deg,rgba(239,68,68,.16),rgba(20,32,54,.95));color:var(--text);font-size:.92rem;font-weight:750;line-height:1.4;text-align:center;text-decoration:none;transition:border-color .15s ease,filter .15s ease}
@@ -42,7 +42,7 @@
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/fortune/trust-footer.css">
-<script defer src="/fortune/dream/share.js"></script><script defer src="/fortune/dream/explore.js?v=13"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script defer src="/fortune/dream/share.js"></script><script defer src="/fortune/dream/explore.js?v=14"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body><header><nav aria-label="상단 이동"><a href="/">notopened</a><a href="/fortune/dream/">꿈풀이 78편</a><a href="/fortune/?tab=dream#dreamSentence">꿈 문장 입력</a><a href="/fortune/guides/">운세 가이드</a><a href="/fortune/calendar/">손없는 날 달력</a></nav></header>
@@ -66,7 +66,7 @@
 <button class="dice" id="dreamDice" type="button">🎲 랜덤 꿈 뽑기</button>
 </div>
 <p class="try-row" id="dreamTry"><span>인기 검색:</span><button class="try-chip" type="button" data-try="뱀">뱀</button><button class="try-chip" type="button" data-try="이빨">이빨</button><button class="try-chip" type="button" data-try="태몽">태몽</button><button class="try-chip" type="button" data-try="물">물</button><button class="try-chip" type="button" data-try="시험">시험</button><button class="try-chip" type="button" data-try="돈">돈</button></p>
-<div class="search-history" id="dreamSearchHistory" hidden><span class="sh-label">최근 검색어</span><span class="sh-chips" id="dreamSearchHistoryChips"></span><button type="button" class="sh-clear" id="dreamSearchHistoryClear">지우기</button></div>
+<div class="search-history" id="dreamSearchHistory" hidden><span class="sh-label">최근 검색어</span><span class="sh-chips" id="dreamSearchHistoryChips"></span><span class="sh-status" id="dreamSearchHistoryStatus" role="status" aria-live="polite"></span><button type="button" class="sh-clear" id="dreamSearchHistoryClear">지우기</button></div>
 <p class="finder-status" id="finderStatus" role="status" aria-live="polite">78편 전체를 보고 있어요.</p>
 <div class="dream-consult" id="dreamFinderConsult" hidden>
 <strong>찾는 꿈이 없나요?</strong>
@@ -155,16 +155,31 @@
     var list=readSearches();
     histChips.textContent='';
     list.forEach(function(term){
+      /* 2026-12-20 새벽 2차: 검색어 칩마다 개별 삭제(×) 버튼 */
+      var wrap=document.createElement('span');wrap.className='sh-chip-wrap';
       var b=document.createElement('button');
       b.type='button';b.className='sh-chip';b.textContent=term;
       b.setAttribute('data-recent-q',term);
       b.setAttribute('aria-label','최근 검색어 '+term+' 다시 검색');
-      histChips.appendChild(b);
+      var x=document.createElement('button');
+      x.type='button';x.className='sh-chip-x';x.setAttribute('data-recent-remove',term);
+      x.setAttribute('aria-label','최근 검색어 '+term+' 삭제');
+      var xe=document.createElement('span');xe.setAttribute('aria-hidden','true');xe.textContent='×';x.appendChild(xe);
+      wrap.appendChild(b);wrap.appendChild(x);
+      histChips.appendChild(wrap);
     });
     hist.hidden=list.length===0;
   }
-  if(histClear)histClear.addEventListener('click',function(){writeSearches([]);if(status)status.textContent='최근 검색어를 지웠습니다.';});
+  if(histClear)histClear.addEventListener('click',function(){writeSearches([]);if(status)status.textContent='최근 검색어를 지웠습니다.';var hs=document.getElementById('dreamSearchHistoryStatus');if(hs)hs.textContent='';});
   if(histChips)histChips.addEventListener('click',function(e){
+    var rx=e.target.closest('button[data-recent-remove]');
+    if(rx){
+      var gone=rx.getAttribute('data-recent-remove')||'';
+      writeSearches(readSearches().filter(function(t){return t!==gone;}));
+      var hs=document.getElementById('dreamSearchHistoryStatus');
+      if(hs)hs.textContent='최근 검색어 ‘'+gone+'’을 지웠습니다.';
+      return;
+    }
     var b=e.target.closest('button[data-recent-q]');if(!b)return;
     input.value=b.getAttribute('data-recent-q')||'';apply();input.focus();
   });
