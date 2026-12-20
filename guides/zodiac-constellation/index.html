@@ -122,6 +122,11 @@
 .samjae-check .samjae-result .samjae-err{color:#fca5a5;font-weight:700}
 .samjae-check .samjae-result small{display:block;color:var(--muted);font-size:.82rem;line-height:1.55;margin-top:8px;word-break:keep-all}
 @media(max-width:380px){.samjae-check .samjae-row .cta{width:100%}}
+.samjae-check .samjae-copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.samjae-check .samjae-copy{cursor:pointer;font-family:inherit}
+.samjae-check .samjae-copy.is-copied{border-color:var(--accent);color:var(--accent)}
+.samjae-check .samjae-copy-status{font-size:.84rem;font-weight:700;color:var(--accent);word-break:keep-all}
+.samjae-check .samjae-copy-status[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -330,6 +335,9 @@
   var START = [2, 11, 8, 5, 2, 11, 8, 5, 2, 11, 8, 5];
   var STAGES = ['들삼재', '눌삼재', '날삼재'];
   var REF = 2027;
+  var SAME_URL = 'https://notopened.com/fortune/guides/zodiac-constellation/#samjae2027';
+  var lastCopy = '';
+  var copyTimer = 0;
   function branchOf(y) { return ((y - 4) % 12 + 12) % 12; }
   function stemOf(y) { return ((y - 4) % 10 + 10) % 10; }
   function triName(b) {
@@ -351,10 +359,13 @@
     var refB = branchOf(REF);
     var d = ((refB - s) % 12 + 12) % 12;
     var html = '<p class="samjae-year"><strong>' + y + '년생</strong> · <strong>' + ZODIAC[b] + '띠</strong> (' + gz + '년 · 지지 ' + BRANCHES[b] + ', 삼합 ' + triName(b) + ' 묶음)</p>';
+    var plain = y + '년생 · ' + ZODIAC[b] + '띠 (' + gz + '년 · 지지 ' + BRANCHES[b] + ', 삼합 ' + triName(b) + ' 묶음)';
     if (d <= 2) {
       var st = REF - d;
       html += '<p class="samjae-verdict in">2027 정미년(양띠)은 내 띠의 <strong>' + STAGES[d] + '</strong> 해입니다.</p>';
       html += '<p>내 띠의 삼재 3년: ' + st + '년 ' + STAGES[0] + ' · ' + (st + 1) + '년 ' + STAGES[1] + ' · ' + (st + 2) + '년 ' + STAGES[2] + ' (다음 삼재: ' + (st + 12) + '~' + (st + 14) + '년)</p>';
+      plain += '\n2027 정미년(양띠)은 내 띠의 ' + STAGES[d] + ' 해입니다.';
+      plain += '\n내 띠의 삼재 3년: ' + st + '년 ' + STAGES[0] + ' · ' + (st + 1) + '년 ' + STAGES[1] + ' · ' + (st + 2) + '년 ' + STAGES[2] + ' (다음 삼재: ' + (st + 12) + '~' + (st + 14) + '년)';
     } else {
       var nd = ((s - refB) % 12 + 12) % 12;
       if (nd === 0) nd = 12;
@@ -362,19 +373,65 @@
       var prev = next - 12;
       html += '<p class="samjae-verdict out">2027 정미년(양띠)은 내 띠의 삼재 해가 아닙니다.</p>';
       html += '<p>지난 삼재는 ' + prev + '~' + (prev + 2) + '년, 다음 삼재는 ' + next + '년 ' + STAGES[0] + ' · ' + (next + 1) + '년 ' + STAGES[1] + ' · ' + (next + 2) + '년 ' + STAGES[2] + '입니다.</p>';
+      plain += '\n2027 정미년(양띠)은 내 띠의 삼재 해가 아닙니다.';
+      plain += '\n지난 삼재는 ' + prev + '~' + (prev + 2) + '년, 다음 삼재는 ' + next + '년 ' + STAGES[0] + ' · ' + (next + 1) + '년 ' + STAGES[1] + ' · ' + (next + 2) + '년 ' + STAGES[2] + '입니다.';
     }
     html += '<small>삼재는 태어난 해의 띠 한 글자로 정하는 전통 민속 풀이입니다. 실제 운이나 사고를 예고하지 않으며, 같은 띠라도 사주 여덟 글자에 따라 풀이가 달라집니다. 입력한 출생연도는 이 화면 안에서만 계산되고 어디에도 저장되거나 전송되지 않습니다.</small>';
+    html += '<div class="samjae-copy-row"><button type="button" class="cta samjae-copy" id="samjaeCopy">📋 결과 문구 복사</button><span class="samjae-copy-status" id="samjaeCopyStatus" role="status" aria-live="polite" hidden></span></div>';
     out.innerHTML = html;
     out.hidden = false;
+    lastCopy = plain + '\n' + SAME_URL;
   }
   function showError(msg) {
+    lastCopy = '';
     out.innerHTML = '<p class="samjae-err" role="alert">' + esc(msg) + '</p>';
     out.hidden = false;
   }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function markCopied(ok) {
+    var btn = document.getElementById('samjaeCopy');
+    var st = document.getElementById('samjaeCopyStatus');
+    if (!btn || !st) return;
+    if (copyTimer) window.clearTimeout(copyTimer);
+    if (ok) {
+      btn.textContent = '✓ 복사됐어요';
+      btn.classList.add('is-copied');
+      st.textContent = '결과 문구와 페이지 주소를 클립보드에 복사했어요.';
+    } else {
+      btn.textContent = '복사하지 못했어요';
+      st.textContent = '결과 문구를 길게 눌러 직접 복사해 주세요.';
+    }
+    st.hidden = false;
+    copyTimer = window.setTimeout(function () {
+      if (btn.classList) btn.classList.remove('is-copied');
+      btn.textContent = '📋 결과 문구 복사';
+      st.hidden = true;
+    }, 2400);
+  }
+  out.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.id || t.id !== 'samjaeCopy') return;
+    if (!lastCopy) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopy).then(function () { markCopied(true); }, function () { markCopied(legacyCopy(lastCopy)); });
+    } else {
+      markCopied(legacyCopy(lastCopy));
+    }
+  });
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   input.addEventListener('input', function () { input.value = input.value.replace(/[^0-9]/g, '').slice(0, 4); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
-  if (reset) reset.addEventListener('click', function () { input.value = ''; out.hidden = true; out.innerHTML = ''; input.focus(); });
+  if (reset) reset.addEventListener('click', function () { input.value = ''; lastCopy = ''; out.hidden = true; out.innerHTML = ''; input.focus(); });
 })();
 </script>
 </body>
