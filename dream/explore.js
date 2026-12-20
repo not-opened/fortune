@@ -107,7 +107,13 @@
     const sec = document.createElement('section');
     sec.className = 'card recent-card';
     const h = document.createElement('h2');
-    h.textContent = heading;
+    h.textContent = heading + ' ';
+    /* 2026-12-21 새벽 3차: 최근 본 꿈 개수 배지 */
+    const shownCount = list.slice(0, limit).length;
+    const hc = document.createElement('span');
+    hc.className = 'recent-count';
+    hc.textContent = String(shownCount);
+    h.append(hc);
     const p = document.createElement('p');
     p.className = 'note';
     p.textContent = '이 기기에서 최근에 읽은 꿈입니다. 눌러서 다시 읽어 보세요.';
@@ -258,7 +264,11 @@
         const strip = host.querySelector('.recent-strip');
         const clear = host.querySelector('[data-recent-clear]');
         strip.textContent = '';
-        list.slice(0, 6).forEach(item => strip.append(link(bySlug.get(item.slug))));
+        const recentShown = list.slice(0, 6);
+        recentShown.forEach(item => strip.append(link(bySlug.get(item.slug))));
+        /* 2026-12-21 새벽 3차: 허브 제목 옆 개수 배지 */
+        const recentCount = document.getElementById('dreamRecentCount');
+        if (recentCount) recentCount.textContent = String(recentShown.length);
         host.hidden = false;
         if (clear) clear.addEventListener('click', () => {
           write([]);
@@ -276,7 +286,11 @@
         const strip = savedHost.querySelector('.saved-strip');
         if (strip) {
           strip.textContent = '';
-          list.slice(0, 6).forEach(s => {
+          /* 2026-12-21 새벽 3차: 저장한 꿈 제목 옆 개수 배지(삭제·비우기 때도 갱신) */
+          const savedShown = list.slice(0, 6);
+          const savedCount = document.getElementById('dreamSavedCount');
+          if (savedCount) savedCount.textContent = String(savedShown.length);
+          savedShown.forEach(s => {
             const d = bySlug.get(s);
             if (!d) return;
             /* 2026-12-20 새벽 2차: 저장한 꿈 칩마다 개별 삭제(×) 버튼 */

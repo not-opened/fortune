@@ -47,8 +47,12 @@
 .tone-legend-item{display:inline-flex;align-items:center;gap:.3rem;min-width:0}
 .tone-legend .recent-tone{line-height:1.5}
 </style>
+<style id="recent-count-1221">/* 2026-12-21 새벽 3차: 최근 본 꿈·저장한 꿈 제목 옆 개수 배지(이 기기에 저장된 개수) */
+.recent-count{display:inline-block;margin-left:.4rem;padding:0 .5rem;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--link);font-size:.78rem;font-weight:800;line-height:1.6;vertical-align:middle}
+.recent-count:empty{display:none}
+</style>
 <link rel="stylesheet" href="/fortune/trust-footer.css">
-<script defer src="/fortune/dream/share.js"></script><script defer src="/fortune/dream/explore.js?v=15"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<script defer src="/fortune/dream/share.js"></script><script defer src="/fortune/dream/explore.js?v=16"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body><header><nav aria-label="상단 이동"><a href="/">notopened</a><a href="/fortune/dream/">꿈풀이 78편</a><a href="/fortune/?tab=dream#dreamSentence">꿈 문장 입력</a><a href="/fortune/guides/">운세 가이드</a><a href="/fortune/calendar/">손없는 날 달력</a></nav></header>
@@ -57,8 +61,8 @@
 <p>꿈을 어떻게 읽어야 할지 막막하다면 🌙 <a href="/fortune/guides/dream-interpretation/">꿈 해몽 읽는 법</a>에서 길몽·예지몽·심리몽의 구분, 반대 읽기·받음과 뺏김 같은 기본 규칙, 같은 꿈이 사람마다 다르게 풀리는 이유를 먼저 볼 수 있어요. 일곱 편 전체는 <a href="/fortune/guides/">운세 읽는 법 가이드</a>에서, 날짜 고르기와 만 나이·띠·별자리 계산은 <a href="/fortune/calendar/">손없는 날 달력</a>에서 이어 볼 수 있습니다.</p></section>
 <section class="highlight" aria-label="오늘의 길몽과 최근 본 꿈">
 <a class="daily-pick" id="dreamDailyPick" href="/fortune/dream/pig/"><span class="pick-emoji" aria-hidden="true">🐷</span><span class="pick-body"><span class="pick-kicker">오늘의 길몽</span><strong class="pick-name">돼지 꿈</strong><small class="pick-desc">돼지 꿈은 전통 해몽에서 재물과 풍요의 길몽으로 읽힙니다.</small></span><span class="pick-go">읽기 →</span></a>
-<div class="recent-host" id="dreamRecent" hidden><h2>최근 본 꿈</h2><div class="recent-strip"></div><div class="recent-foot"><span class="note">이 기기에만 저장됩니다.</span><button type="button" class="recent-clear" data-recent-clear>기록 지우기</button></div><p class="note" id="dreamRecentStatus" role="status" aria-live="polite"></p></div>
-<div class="recent-host saved-host" id="dreamSaved" hidden><h2>저장한 꿈</h2><div class="recent-strip saved-strip"></div><div class="recent-foot"><span class="note">이 기기에만 저장됩니다.</span><button type="button" class="recent-clear" data-saved-clear>저장 목록 지우기</button></div><p class="note" id="dreamSavedStatus" role="status" aria-live="polite"></p></div>
+<div class="recent-host" id="dreamRecent" hidden><h2>최근 본 꿈 <span class="recent-count" id="dreamRecentCount"></span></h2><div class="recent-strip"></div><div class="recent-foot"><span class="note">이 기기에만 저장됩니다.</span><button type="button" class="recent-clear" data-recent-clear>기록 지우기</button></div><p class="note" id="dreamRecentStatus" role="status" aria-live="polite"></p></div>
+<div class="recent-host saved-host" id="dreamSaved" hidden><h2>저장한 꿈 <span class="recent-count" id="dreamSavedCount"></span></h2><div class="recent-strip saved-strip"></div><div class="recent-foot"><span class="note">이 기기에만 저장됩니다.</span><button type="button" class="recent-clear" data-saved-clear>저장 목록 지우기</button></div><p class="note" id="dreamSavedStatus" role="status" aria-live="polite"></p></div>
 </section>
 <section class="card" aria-labelledby="finderTitle">
 <h2 id="finderTitle">찾는 꿈이 있나요?</h2>
