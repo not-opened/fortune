@@ -46,9 +46,10 @@
         "날짜별 양력·음력·일진·절기·공휴일·대체공휴일 안내",
         "2026년 12월~2027년 공휴일·연휴·대체공휴일 한눈에 보기",
         "만 나이·연 나이·띠·별자리·천간지지 오행 계산기 (브라우저 안 계산)",
-        "음력 날짜 → 2026·2027년 양력 변환기 (브라우저 안 계산)"
+        "음력 날짜 → 2026·2027년 양력 변환기 (브라우저 안 계산)",
+        "2027 월별 황금연휴·주말·손없는 날 빠른 보기와 여행·이사 메모 복사 (브라우저 안 계산)"
       ],
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
     },
     {
@@ -266,6 +267,29 @@
   .day-facts b { flex: 0 0 62px; }
   .age-grid { grid-template-columns: 1fr; }
 }
+
+/* 2026-12-22 새벽 3차: 2027 월별 황금연휴·주말 빠른 보기 + 메모 복사 */
+.mq-box { border: 1px solid var(--line); border-radius: 14px; background: rgba(16, 25, 40, .72); padding: 14px 14px 12px; margin: 14px 0 12px; }
+.mq-label { margin: 0 0 8px; font-size: .88rem; font-weight: 800; color: var(--text); }
+.mq-label small { display: block; margin-top: 2px; font-size: .77rem; font-weight: 600; color: var(--muted); }
+.mq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mq-chip { min-height: 44px; padding: 4px 13px; border-radius: 999px; border: 1px solid var(--line); background: #182239; color: #c6d2e2; font-size: .85rem; font-weight: 800; cursor: pointer; }
+.mq-chip.has-long { border-color: rgba(253, 230, 138, .55); }
+.mq-chip:hover, .mq-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+.mq-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #08111f; }
+.mq-out { margin-top: 10px; }
+.mq-out h4 { margin: 0 0 6px; font-size: 1.02rem; color: var(--warm); }
+.mq-out p { margin: 0 0 6px; font-size: .88rem; color: #c6d2e2; word-break: keep-all; line-height: 1.6; }
+.mq-out p b { color: var(--text); }
+.mq-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.mq-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: #182239; font-size: .78rem; font-weight: 800; color: #c6d2e2; }
+.mq-tag.hol { border-color: #fb7185; color: #fda4af; }
+.mq-tag.son { border-color: var(--warm); color: var(--warm); }
+.mq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.mq-copy { min-height: 44px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font: inherit; font-size: .86rem; font-weight: 800; cursor: pointer; }
+.mq-copy:hover, .mq-copy:focus-visible { background: var(--accent); color: #08111f; }
+.mq-status { font-size: .8rem; color: var(--muted); }
+@media (max-width: 420px) { .mq-chip { flex: 1 1 calc(25% - 6px); padding: 4px 4px; } .mq-box { padding: 12px 11px 10px; } }
 </style>
 </head>
 <body>
@@ -281,7 +305,7 @@
 <p class="lede">이사·개업 날짜를 고를 때 가장 먼저 찾는 것이 손없는 날입니다. 아래 달력은 2026년 12월부터 2027년 12월까지 14개월을 음력 9·10·19·20·29·30일 표시와 함께 보여 주고, 날짜를 누르면 그날의 양력·음력·일진과 이사·개업에 쓸 때 참고할 점을 한 화면에 정리합니다. 아래쪽에서는 생년월일만 넣으면 만 나이·연 나이·띠·별자리·생년 천간지지까지 바로 계산하고, 음력 생신·기일을 넣으면 2026·2027년 양력 날짜로 바꿔 줍니다. 모든 계산은 이 브라우저 안에서만 이뤄지고 입력값은 어디로도 보내지 않습니다.</p>
 
 <nav class="crumbs" aria-label="이 페이지에서">
-  <a href="#cal">달력</a> · <a href="#age">만 나이 계산기</a> · <a href="#lunar2solar">음력→양력</a> · <a href="#tips">목적별 참고</a> · <a href="#about">손없는 날이란</a> · <a href="#holidays">2027년 공휴일</a> · <a href="#faq">자주 묻는 질문</a>
+  <a href="#cal">달력</a> · <a href="#age">만 나이 계산기</a> · <a href="#lunar2solar">음력→양력</a> · <a href="#tips">목적별 참고</a> · <a href="#about">손없는 날이란</a> · <a href="#holidays">2027년 공휴일</a> · <a href="#monthQuick">월별 빠른 보기</a> · <a href="#faq">자주 묻는 질문</a>
 </nav>
 
 <section class="card" id="cal" aria-labelledby="cal-h">
@@ -417,6 +441,25 @@
 <li><b>한글날</b><span>10월 9일(토)~11일(월), 대체공휴일 10월 11일 포함</span><em>3일</em></li>
 <li><b>성탄절</b><span>12월 25일(토)~27일(월), 대체공휴일 12월 27일 포함</span><em>3일</em></li>
 </ul>
+<div class="mq-box" id="monthQuick" role="group" aria-labelledby="mqLabel">
+<p class="mq-label" id="mqLabel">2027 월별 황금연휴·주말 빠른 보기 <small>월을 고르면 그 달의 연휴·공휴일과 손없는 날(평일·주말)을 모아 보여 주고, 여행·이사 메모로 복사할 수 있습니다. 고른 달은 주소(URL)에 담기지 않습니다.</small></p>
+<div class="mq-chips" id="mqChips">
+<button type="button" class="mq-chip has-long" data-mq="1" aria-pressed="false">1월</button>
+<button type="button" class="mq-chip has-long" data-mq="2" aria-pressed="false">2월</button>
+<button type="button" class="mq-chip has-long" data-mq="3" aria-pressed="false">3월</button>
+<button type="button" class="mq-chip" data-mq="4" aria-pressed="false">4월</button>
+<button type="button" class="mq-chip has-long" data-mq="5" aria-pressed="false">5월</button>
+<button type="button" class="mq-chip" data-mq="6" aria-pressed="false">6월</button>
+<button type="button" class="mq-chip has-long" data-mq="7" aria-pressed="false">7월</button>
+<button type="button" class="mq-chip has-long" data-mq="8" aria-pressed="false">8월</button>
+<button type="button" class="mq-chip has-long" data-mq="9" aria-pressed="false">9월</button>
+<button type="button" class="mq-chip has-long" data-mq="10" aria-pressed="false">10월</button>
+<button type="button" class="mq-chip" data-mq="11" aria-pressed="false">11월</button>
+<button type="button" class="mq-chip has-long" data-mq="12" aria-pressed="false">12월</button>
+</div>
+<div class="mq-out" id="mqOut" aria-live="polite"></div>
+<div class="mq-actions"><button type="button" class="mq-copy" id="mqCopy">이 달 메모 복사</button><span class="mq-status" id="mqStatus" role="status" aria-live="polite"></span></div>
+</div>
 <div class="tbl-wrap">
 <table>
 <caption>2026년 12월 ~ 2027년 12월 공휴일 (관공서의 공휴일에 관한 규정·2027년 월력요항 기준)</caption>
@@ -1128,6 +1171,86 @@
   renderNextSon();
   renderPurpose();
   renderL2S();
+})();
+</script>
+<script>
+/* 2026-12-22 새벽 3차: 2027 월별 황금연휴·주말·손없는 날 빠른 보기 + 메모 복사 (브라우저 안 계산·저장 0) */
+(function () {
+  'use strict';
+  var DATA = {"1":{"wk":10,"hol":[["2027-01-01","신정"]],"long":[{"s":"2027-01-01","e":"2027-01-03","d":3,"l":"신정"}],"sw":["2027-01-06","2027-01-07","2027-01-26","2027-01-27"],"se":["2027-01-16","2027-01-17"]},"2":{"wk":8,"hol":[["2027-02-06","설날 연휴"],["2027-02-07","설날"],["2027-02-08","설날 연휴"],["2027-02-09","대체공휴일(설날)"]],"long":[{"s":"2027-02-06","e":"2027-02-09","d":4,"l":"설날 연휴"},{"s":"2027-02-27","e":"2027-03-01","d":3,"l":"삼일절"}],"sw":["2027-02-05","2027-02-15","2027-02-16","2027-02-25","2027-02-26"],"se":["2027-02-06"]},"3":{"wk":8,"hol":[["2027-03-01","삼일절"]],"long":[{"s":"2027-02-27","e":"2027-03-01","d":3,"l":"삼일절"}],"sw":["2027-03-16","2027-03-17","2027-03-26"],"se":["2027-03-07","2027-03-27"]},"4":{"wk":8,"hol":[],"long":[],"sw":["2027-04-05","2027-04-06","2027-04-15","2027-04-16","2027-04-26"],"se":["2027-04-25"]},"5":{"wk":10,"hol":[["2027-05-01","노동절"],["2027-05-03","대체공휴일(노동절)"],["2027-05-05","어린이날"],["2027-05-13","부처님오신날"]],"long":[{"s":"2027-05-01","e":"2027-05-03","d":3,"l":"노동절"}],"sw":["2027-05-14","2027-05-24","2027-05-25"],"se":["2027-05-05","2027-05-15"]},"6":{"wk":8,"hol":[["2027-06-06","현충일"]],"long":[],"sw":["2027-06-03","2027-06-04","2027-06-14","2027-06-23","2027-06-24"],"se":["2027-06-13"]},"7":{"wk":9,"hol":[["2027-07-17","제헌절"],["2027-07-19","대체공휴일(제헌절)"]],"long":[{"s":"2027-07-17","e":"2027-07-19","d":3,"l":"제헌절"}],"sw":["2027-07-12","2027-07-13","2027-07-22","2027-07-23"],"se":["2027-07-03"]},"8":{"wk":9,"hol":[["2027-08-15","광복절"],["2027-08-16","대체공휴일(광복절)"]],"long":[{"s":"2027-08-14","e":"2027-08-16","d":3,"l":"광복절"}],"sw":["2027-08-10","2027-08-11","2027-08-20","2027-08-30","2027-08-31"],"se":["2027-08-01","2027-08-21"]},"9":{"wk":8,"hol":[["2027-09-14","추석 연휴"],["2027-09-15","추석"],["2027-09-16","추석 연휴"]],"long":[{"s":"2027-09-14","e":"2027-09-16","d":3,"l":"추석 연휴"}],"sw":["2027-09-09","2027-09-10","2027-09-20","2027-09-29"],"se":["2027-09-19"]},"10":{"wk":10,"hol":[["2027-10-03","개천절"],["2027-10-04","대체공휴일(개천절)"],["2027-10-09","한글날"],["2027-10-11","대체공휴일(한글날)"]],"long":[{"s":"2027-10-02","e":"2027-10-04","d":3,"l":"개천절"},{"s":"2027-10-09","e":"2027-10-11","d":3,"l":"한글날"}],"sw":["2027-10-08","2027-10-18","2027-10-19","2027-10-28"],"se":["2027-10-09"]},"11":{"wk":8,"hol":[],"long":[],"sw":["2027-11-16","2027-11-17","2027-11-26"],"se":["2027-11-06","2027-11-07","2027-11-27"]},"12":{"wk":8,"hol":[["2027-12-25","성탄절"],["2027-12-27","대체공휴일(성탄절)"]],"long":[{"s":"2027-12-25","e":"2027-12-27","d":3,"l":"성탄절"}],"sw":["2027-12-06","2027-12-07","2027-12-16","2027-12-17"],"se":["2027-12-26","2027-12-27"]}};
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.mq-chip'));
+  var out = document.getElementById('mqOut');
+  var copyBtn = document.getElementById('mqCopy');
+  var status = document.getElementById('mqStatus');
+  var current = '1';
+  function md(iso) { var p = iso.split('-'); return (+p[1]) + '/' + (+p[2]); }
+  function dow(iso) { var p = iso.split('-'); return DOW[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
+  function fmt(iso) { return md(iso) + '(' + dow(iso) + ')'; }
+  function fmtRange(s, e) { return md(s) + '(' + dow(s) + ')~' + md(e) + '(' + dow(e) + ')'; }
+  function listIso(a) { return a.length ? a.map(fmt).join(', ') : '없음'; }
+  function summary(mo) {
+    var d = DATA[mo];
+    var head = '2027년 ' + (+mo) + '월';
+    if (d.long.length) {
+      var lg = d.long.map(function (x) { return x.l + ' ' + fmtRange(x.s, x.e) + ' ' + x.d + '일'; }).join(' · ');
+      return { title: head + ' — 연휴가 있는 달', longText: lg };
+    }
+    return { title: head + ' — 주말만 있는 달', longText: '붙어 있는 공휴일 연휴는 없습니다. 주말은 ' + d.wk + '일입니다.' };
+  }
+  function render() {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-mq') === current ? 'true' : 'false'); });
+    var d = DATA[current];
+    var s = summary(current);
+    var holTxt = d.hol.length ? d.hol.map(function (h) { return fmt(h[0]) + ' ' + h[1]; }).join(', ') : '없음';
+    var html = '<h4>' + s.title + '</h4>'
+      + '<p><b>연휴</b> ' + s.longText + '</p>'
+      + '<p><b>공휴일</b> ' + holTxt + ' · <b>주말</b> ' + d.wk + '일</p>'
+      + '<p><b>손없는 날 · 평일</b> ' + listIso(d.sw) + '</p>'
+      + '<p><b>손없는 날 · 주말·공휴일</b> ' + listIso(d.se) + '</p>';
+    out.innerHTML = html;
+  }
+  function memo() {
+    var d = DATA[current];
+    var s = summary(current);
+    var lines = [];
+    lines.push('[2027년 ' + (+current) + '월 여행·이사 메모 — notopened]');
+    lines.push('· 연휴: ' + s.longText);
+    lines.push('· 공휴일: ' + (d.hol.length ? d.hol.map(function (h) { return fmt(h[0]) + ' ' + h[1]; }).join(', ') : '없음') + ' / 주말 ' + d.wk + '일');
+    lines.push('· 손없는 날(평일): ' + listIso(d.sw));
+    lines.push('· 손없는 날(주말·공휴일): ' + listIso(d.se));
+    lines.push('· 참고용 — 업체 예약·관공서 일정이 우선 · notopened.com/fortune/calendar/');
+    return lines.join('\n');
+  }
+  function copyText(body) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(body);
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement('textarea');
+        area.value = body; area.setAttribute('readonly', '');
+        area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { current = c.getAttribute('data-mq'); status.textContent = ''; render(); });
+  });
+  copyBtn.addEventListener('click', function () {
+    copyText(memo()).then(function () {
+      status.textContent = '복사했어요 — 메모에 붙여 넣어 보세요.';
+      window.setTimeout(function () { if (status.textContent.indexOf('복사했어요') === 0) status.textContent = ''; }, 3600);
+    }).catch(function () {
+      status.textContent = '자동 복사가 안 되면 위 문구를 길게 눌러 복사해 주세요.';
+    });
+  });
+  // 처음에는 다음 달(지금이 2027년이면 이번 달, 아니면 1월)을 보여 준다
+  var nowK = new Date(Date.now() + 9 * 3600000);
+  if (nowK.getUTCFullYear() === 2027) current = String(nowK.getUTCMonth() + 1);
+  render();
 })();
 </script>
 </body>
