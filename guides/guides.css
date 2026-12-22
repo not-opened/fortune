@@ -108,3 +108,15 @@ footer.foot { font-size: .78rem; color: var(--muted); text-align: center; paddin
 .newyear-hub .ny-body small { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
 .newyear-hub .ny-go { font-size: .9rem; font-weight: 800; color: var(--warm); white-space: nowrap; }
 .newyear-hub .ny-hub-note { margin: 0; font-size: .8rem; color: var(--muted); word-break: keep-all; }
+/* 2026-12-23 새벽 6차: 상단 '한눈에 보기' 요약 상자 */
+.glance { background: linear-gradient(180deg, rgba(56, 189, 248, .13), rgba(27, 36, 54, .95)); border: 1px solid rgba(56, 189, 248, .45); border-left: 4px solid var(--accent); border-radius: 16px; padding: 16px 16px 18px; min-width: 0; }
+.glance > * + * { margin-top: 10px; }
+.glance h2 { font-size: 1.05rem; line-height: 1.38; color: var(--accent); letter-spacing: .01em; word-break: keep-all; }
+.glance .glance-answer { font-size: .95rem; }
+.glance ul { list-style: disc; margin-top: 10px; padding-left: 1.15em; display: grid; gap: 6px; }
+.glance li { font-size: .92rem; }
+.glance li + li { margin-top: 0; }
+.glance .glance-links { font-size: .86rem; color: var(--muted); line-height: 1.85; word-break: keep-all; }
+.glance .glance-links a { font-weight: 700; }
+.glance .cta-row { margin-top: 12px; }
+@media (max-width: 380px) { .glance { padding: 14px 13px 16px; border-radius: 14px; } .glance li { font-size: .9rem; } }
