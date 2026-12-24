@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>음력 생신·제사 .ics 달력 생성기 (2024~2049) | notopened 무료 도구</title>
+<meta name="description" content="음력 생신·제사(기일)·설날·추석·2027 손없는 날을 양력 날짜로 바꿔 구글·아이폰·삼성 캘린더에 넣을 .ics 파일로 바로 받으세요. 한국천문연구원 기준 음력 데이터(2024~2049), 윤달 3가지 규칙, 알림 선택, 100% 브라우저 계산.">
+<meta name="keywords" content="음력 생신 달력, 제사 달력, 음력 양력 변환, ics 달력 만들기, 음력 기념일 알림, 윤달 생신, 2027 설날, 2027 추석, 2027 손없는 날, 기일 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://notopened.com/fortune/lunar-ics/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="음력 생신·제사 .ics 달력 생성기 (2024~2049) | notopened 무료 도구">
+<meta property="og:description" content="음력 생신·제사·설·추석·손없는 날을 양력으로 바꿔 구글·애플·삼성 캘린더에 바로 넣을 .ics 파일로 받으세요. 윤달 규칙과 알림을 고르고, 모든 계산은 브라우저 안에서.">
+<meta property="og:url" content="https://notopened.com/fortune/lunar-ics/">
+<meta property="og:site_name" content="notopened 무료 운세">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://notopened.com/fortune/og.png">
+<meta property="og:image:alt" content="notopened 음력 생신·제사 .ics 달력 생성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="음력 생신·제사 .ics 달력 생성기 (2024~2049) | notopened 무료 도구">
+<meta name="twitter:description" content="음력 생신·제사·설·추석·손없는 날을 양력으로 바꿔 구글·애플·삼성 캘린더에 바로 넣을 .ics 파일로 받으세요. 윤달 규칙과 알림을 고르고, 모든 계산은 브라우저 안에서.">
+<meta name="twitter:image" content="https://notopened.com/fortune/og.png">
+<meta name="theme-color" content="#101928">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101928'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../guides/guides.css?v=3">
+<link rel="stylesheet" href="/fortune/trust-footer.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "음력 생신·제사 .ics 달력 생성기",
+      "url": "https://notopened.com/fortune/lunar-ics/",
+      "description": "음력 생신·제사(기일)·설날·추석과 손없는 날을 한국천문연구원 기준 음력 데이터(2024~2049)로 양력 날짜로 바꾸고, 알림을 골라 구글·애플·삼성 캘린더용 .ics 파일로 내려받는 브라우저 도구입니다. 입력값은 서버나 주소(URL)로 보내지 않습니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript. Calculations and .ics generation stay in the browser.",
+      "featureList": [
+        "여러 음력 기념일 추가·삭제와 이름 지정",
+        "음력 월·일 변환, 윤달 규칙 3가지(평달만·윤달 포함·윤달 우선)",
+        "5년·10년 반복 변환과 특정 연도 1회 변환, 지원 범위(2024~2049) 자동 클램프",
+        "작은달(29일까지)에 음력 30일이 없을 때 29일 보정 또는 건너뛰기",
+        "빠른 프리셋: 부모님 음력 생신, 제사(전날 장보기 알림), 2027 설·추석, 2027 손없는 날",
+        "연도별 양력 날짜·요일·윤달 여부 미리보기 표",
+        "RFC 5545 UTF-8 CRLF .ics 원클릭 다운로드와 알림(VALARM) 5단계 선택(없음·당일 오전 9시·1일 전·3일 전·7일 전)",
+        "입력값 서버 전송 0, URL·저장소에 생일·기일 파라미터 없음"
+      ],
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "notopened", "item": "https://notopened.com/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 운세", "item": "https://notopened.com/fortune/" },
+        { "@type": "ListItem", "position": 3, "name": "음력 생신·제사 .ics 달력 생성기", "item": "https://notopened.com/fortune/lunar-ics/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "입력한 이름과 날짜는 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 음력→양력 변환과 .ics 파일 생성은 전부 이 브라우저 안에서만 이뤄집니다. 입력한 이름·생신·기일은 서버로 보내지 않고 주소(URL)에도 담지 않으며, 브라우저 저장소에도 남기지 않아 새로고침하면 사라집니다. 내려받은 .ics 파일만 기기에 남습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "윤달에 태어났는데 해마다 언제 챙기나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "집안 관례에 따라 달라서 세 가지 규칙을 골라 쓸 수 있습니다. 평달만은 윤달이 있는 해에도 같은 숫자의 평달만 챙깁니다. 윤달 포함은 윤달이 있는 해에 평달과 윤달을 모두 일정에 넣습니다. 윤달 우선은 윤달이 있는 해에는 윤달만, 윤달이 없는 해에는 같은 숫자의 평달을 넣습니다. 예를 들어 2025년에는 윤6월이 있고 2028년에는 윤5월이 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "음력 30일이 없는 해에는 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "음력 달은 29일(작은달)이거나 30일(큰달)이라, 음력 30일이 없는 해에는 29일까지밖에 없습니다. 이 도구는 기본으로 30일이 없는 작은달을 29일(그 달의 말일)로 맞추고 표에 '작은달 29일 보정'이라고 표시합니다. 29일로 맞추지 않으려면 설정에서 체크를 끄면 그해 날짜를 건너뛰고 건너뛴 개수를 알려 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "구글·아이폰·삼성 캘린더에 어떻게 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "구글 캘린더는 컴퓨터에서 calendar.google.com을 열고 설정 → 가져오기 및 내보내기 → 컴퓨터에서 파일 선택으로 받은 .ics 파일을 고른 뒤 넣을 캘린더를 선택해 가져옵니다. 아이폰은 Mail 등의 .ics 첨부를 눌러 목록에서 '모두 추가'를 고르고 캘린더를 지정합니다. 삼성 캘린더는 메뉴 → 설정 → 가져오기/내보내기에서 .ics 파일을 가져오며, 메뉴 구성은 One UI 버전에 따라 다를 수 있어 없으면 구글 캘린더에 가져온 뒤 계정 동기화로 표시하면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "날짜 변환은 얼마나 정확하고 몇 년까지 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한국천문연구원(KASI) 공개 달력자료와 대조해 확인한 한국 음력 월초 데이터로 음력 2024년부터 2049년까지를 지원합니다. 2024~2028년 공개 달력자료의 음력 월초 62개월을 전건 대조해 일치했습니다. 음력 초하루는 한국 표준시(UTC+9) 기준 합삭이 드는 날로 정하므로 중국 음력과 하루 다를 수 있고(예: 2027년 설날 2월 7일), 2049년 이후는 지원하지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root { color-scheme: dark; }
+html, body { overflow-x: hidden; }
+.wrap.lunar-page { max-width: 820px; }
+.lunar-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.lunar-page .jump { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.lunar-page .jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #182239; color: #dfe7f2; font-size: .83rem; font-weight: 750; text-decoration: none; }
+.lunar-page .jump a:hover, .lunar-page .jump a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.lunar-page .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.lunar-page .preset { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 13px; border: 1px solid var(--warm); border-radius: 12px; background: #182239; color: var(--warm); font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.3; }
+.lunar-page .preset:hover, .lunar-page .preset:focus-visible { background: var(--warm); color: #101928; }
+.lunar-page .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; align-items: end; padding: 12px 13px; border: 1px dashed #3d4d6b; border-radius: 12px; background: rgba(16, 25, 40, .45); }
+.lunar-page .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: .8rem; font-weight: 750; color: var(--muted); }
+.lunar-page .field > span { line-height: 1.35; }
+.lunar-page input[type="text"], .lunar-page select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #3d4b66; border-radius: 10px; background: #0e1624; color: var(--text); font: inherit; font-size: .92rem; font-weight: 500; }
+.lunar-page input[type="text"]::placeholder { color: #71809a; }
+.lunar-page select { cursor: pointer; }
+.lunar-page input[type="text"]:focus-visible, .lunar-page select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.lunar-page .check { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 8px 2px; font-size: .86rem; font-weight: 600; color: #dfe7f2; line-height: 1.45; cursor: pointer; }
+.lunar-page .check input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); }
+.lunar-page .hint { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.lunar-page .entries-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.lunar-page .entries-head h3 { margin: 0; }
+.lunar-page .entries { display: grid; gap: 10px; }
+.lunar-page .entry { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 25, 40, .55); min-width: 0; }
+.lunar-page .entry-top { display: flex; align-items: flex-end; gap: 8px; }
+.lunar-page .entry-top .entry-name { flex: 1 1 auto; }
+.lunar-page .entry-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 9px 10px; margin-top: 9px; align-items: end; }
+.lunar-page .entry-check { align-self: end; }
+.lunar-page .btn-outline, .lunar-page .btn-primary, .lunar-page .btn-delete { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 13px; border-radius: 11px; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; line-height: 1.3; }
+.lunar-page .btn-primary { border: 1px solid var(--accent); background: var(--accent); color: #08111f; }
+.lunar-page .btn-primary:hover, .lunar-page .btn-primary:focus-visible { background: #7dd3fc; border-color: #7dd3fc; }
+.lunar-page .btn-primary:disabled { opacity: .45; cursor: default; }
+.lunar-page .btn-outline { border: 1px solid var(--line); background: #182239; color: var(--text); }
+.lunar-page .btn-outline:hover, .lunar-page .btn-outline:focus-visible { border-color: var(--accent); color: var(--accent); }
+.lunar-page .btn-delete { flex: 0 0 auto; border: 1px solid #5a3a3a; background: transparent; color: #fca5a5; font-size: .8rem; padding: 7px 11px; }
+.lunar-page .btn-delete:hover, .lunar-page .btn-delete:focus-visible { background: #3b1f24; }
+.lunar-page .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lunar-page .actions .btn-primary { font-size: .95rem; padding: 9px 17px; }
+.lunar-page .summary { margin: 0; font-size: .86rem; color: var(--warm); font-weight: 700; line-height: 1.55; }
+.lunar-page .dl-status { margin: 0; font-size: .82rem; color: #86efac; min-height: 1.3em; }
+.lunar-page .privacy { margin: 0; font-size: .82rem; color: var(--muted); line-height: 1.65; }
+.lunar-page .table-scroll { overflow: auto; max-height: 440px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 25, 40, .55); -webkit-overflow-scrolling: touch; }
+.lunar-page .lunar-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .86rem; }
+.lunar-page .lunar-table caption { padding: 9px 10px; text-align: left; color: var(--muted); font-size: .78rem; }
+.lunar-page .lunar-table th, .lunar-page .lunar-table td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.lunar-page .lunar-table thead th { position: sticky; top: 0; z-index: 1; background: #1a2438; color: var(--warm); font-size: .78rem; white-space: nowrap; }
+.lunar-page .lunar-table tbody tr:last-child td { border-bottom: 0; }
+.lunar-page .lunar-table tr.is-past td { color: #7d8ba3; }
+.lunar-page .lunar-table .cell-title { font-weight: 750; color: #fff; overflow-wrap: anywhere; word-break: keep-all; }
+.lunar-page .lunar-table .cell-note { color: var(--muted); font-size: .8rem; }
+.lunar-page .lunar-table .empty { text-align: center; color: var(--muted); padding: 20px 10px; }
+.lunar-page .mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lunar-page .badge { display: inline-block; padding: 1px 6px; border: 1px solid #7c5c1c; border-radius: 999px; background: rgba(253, 230, 138, .12); color: var(--warm); font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.lunar-page .import-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-top: 6px; }
+.lunar-page .import-card { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 25, 40, .45); min-width: 0; }
+.lunar-page .import-card h4 { margin: 0 0 6px; font-size: .95rem; color: var(--warm); line-height: 1.35; }
+.lunar-page .import-card ol { margin: 0; padding-left: 1.15em; }
+.lunar-page .import-card li { font-size: .85rem; line-height: 1.55; color: #cfd9e8; }
+.lunar-page .rule-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.lunar-page .rule-list li { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: rgba(16, 25, 40, .4); font-size: .89rem; line-height: 1.6; }
+.lunar-page .rule-list b { color: var(--warm); }
+.lunar-page .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; }
+.lunar-page .related-grid a { display: block; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 25, 40, .45); text-decoration: none; }
+.lunar-page .related-grid a:hover, .lunar-page .related-grid a:focus-visible { border-color: var(--accent); }
+.lunar-page .related-grid strong { display: block; font-size: .92rem; color: var(--text); }
+.lunar-page .related-grid span { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.lunar-page .foot { display: block; margin: 0; padding: 8px 0 0; border: 0; color: var(--muted); font-size: .8rem; line-height: 1.7; text-align: center; }
+.lunar-page .foot a { color: var(--muted); }
+.lunar-page [hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .lunar-page .settings { grid-template-columns: 1fr 1fr; }
+  .lunar-page .settings .check { grid-column: 1 / -1; }
+  .lunar-page .preset { flex: 1 1 calc(50% - 8px); padding-left: 8px; padding-right: 8px; font-size: .84rem; }
+  .lunar-page .entry-fields { grid-template-columns: 1fr 1fr; }
+  .lunar-page .entry-check { grid-column: 1 / -1; }
+  .lunar-page .table-scroll { max-height: 360px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap lunar-page">
+<header class="topbar">
+  <a class="brand" href="https://notopened.com/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#facc15"/><polygon points="13,9 13,23 24,16" fill="#0b1220"/></svg><span>notopened</span></a>
+  <a class="back" href="/fortune/">← 무료 운세</a>
+</header>
+<p class="crumbs"><a href="/fortune/">무료 운세</a> · 음력 생신·제사 .ics 달력 생성기</p>
+
+<h1>음력 생신·제사 .ics 달력 생성기</h1>
+<p class="eyebrow">100% 브라우저 계산 · 서버 전송 0 · 2024~2049년</p>
+<p class="lede">음력 생신, 제사(기일), 설날·추석, 2027년 손없는 날을 양력 날짜로 바꿔 구글·애플·삼성 캘린더에 바로 넣을 수 있는 <b>.ics</b> 파일로 만들어 드립니다. 음력 2024~2049년을 한국천문연구원(KASI) 공개 자료와 대조한 음력 월초 데이터로 계산하며, 모든 과정은 이 브라우저 안에서만 이뤄집니다.</p>
+
+<nav class="jump" aria-label="이 페이지에서">
+  <a href="#maker">1. 만들기</a>
+  <a href="#preview">2. 미리보기</a>
+  <a href="#guide">3. 캘린더 넣는 법</a>
+  <a href="#faq">4. 자주 묻는 질문</a>
+  <a href="#related">이어서 보기</a>
+</nav>
+
+<section class="card" id="maker" aria-labelledby="maker-h">
+  <h2 id="maker-h">1. 음력 기념일 만들기</h2>
+  <p>프리셋을 누르거나 아래에서 이름·음력 월·일을 직접 고치세요. 바꾸는 즉시 미리보기 표와 .ics 내용이 갱신됩니다.</p>
+
+  <div>
+    <h3 style="margin-top:0">빠른 프리셋</h3>
+    <div class="presets" role="group" aria-label="빠른 프리셋">
+      <button type="button" class="preset" data-preset="parents">부모님 음력 생신</button>
+      <button type="button" class="preset" data-preset="jesa">제사 (전날 장보기 알림)</button>
+      <button type="button" class="preset" data-preset="holidays2027">2027 설·추석</button>
+      <button type="button" class="preset" data-preset="handfree2027">2027 손없는 날</button>
+    </div>
+    <p class="hint" id="presetNote" role="status" aria-live="polite" style="margin-top:8px"></p>
+  </div>
+
+  <div class="settings">
+    <label class="field" id="spanField"><span>변환 기간</span>
+      <select id="spanSel">
+        <option value="5">5년</option>
+        <option value="10" selected>10년</option>
+      </select>
+    </label>
+    <label class="field"><span>캘린더 알림</span>
+      <select id="alarmSel">
+        <option value="none">알림 없음</option>
+        <option value="same9">당일 오전 9시</option>
+        <option value="1d" selected>1일 전 오전 9시</option>
+        <option value="3d">3일 전 오전 9시</option>
+        <option value="7d">7일 전 오전 9시</option>
+      </select>
+    </label>
+    <label class="check" id="fallbackField" for="fallback29">
+      <input type="checkbox" id="fallback29" checked>
+      <span>음력 30일이 없는 작은달은 29일(말일)로 맞추기</span>
+    </label>
+  </div>
+  <p class="hint">변환 기간은 오늘 기준 <b>앞으로 도래하는 음력 연도부터 5년 또는 10년</b>입니다. 지원 범위(음력 2024~2049년) 끝에 닿으면 자동으로 그 해까지만 표시합니다. 오늘 이전 양력 날짜는 미리보기에 '지남'으로 표시하고 .ics에는 넣지 않습니다.</p>
+
+  <div id="lunarPanel">
+    <div class="entries-head">
+      <h3>기념일 목록</h3>
+      <button type="button" class="btn-outline" id="addEntry">+ 기념일 추가</button>
+    </div>
+    <div class="entries" id="entries"></div>
+    <p class="hint" id="leapHelp">윤달 규칙 — <b>평달만</b>: 윤달이 있는 해에도 같은 숫자의 평달만 · <b>윤달 포함</b>: 윤달이 있는 해에 평달과 윤달을 모두 · <b>윤달 우선</b>: 윤달이 있는 해에는 윤달만, 없는 해에는 평달.</p>
+  </div>
+
+  <div id="handfreePanel" hidden>
+    <h3 style="margin-top:0">손없는 날 달력</h3>
+    <div class="settings" style="grid-template-columns:minmax(140px,220px)">
+      <label class="field"><span>양력 연도</span>
+        <select id="hfYear"></select>
+      </label>
+    </div>
+    <p class="hint">음력 9·10·19·20·29·30일, 곧 음력 날짜의 끝자리가 9와 0인 날을 그 해 양력 달력 전체에서 찾습니다. 작은달에는 29일까지만 있어 한 달에 다섯 번, 큰달에는 여섯 번 돌아옵니다. 이사·개업 날짜를 고를 때 참고용으로 쓰고, 실제 일정은 업체·관공서 일정이 우선입니다.</p>
+    <button type="button" class="btn-outline" id="backToLunar">← 음력 기념일 만들기로 돌아가기</button>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-primary" id="downloadBtn">📅 .ics 파일 다운로드</button>
+  </div>
+  <p class="summary" id="summary" role="status" aria-live="polite"></p>
+  <p class="dl-status" id="downloadStatus" role="status" aria-live="polite"></p>
+  <p class="privacy">🔒 이름·생신·기일은 서버로 보내지 않고 주소(URL)에도 담지 않습니다. 새로고침하면 입력값이 사라지며, 내려받은 .ics 파일만 기기에 남습니다. 브라우저에 남는 기록은 <a href="/fortune/privacy/">운세·꿈풀이 개인정보 안내</a>에 정리해 두었습니다.</p>
+</section>
+
+<section class="card" id="preview" aria-labelledby="preview-h">
+  <h2 id="preview-h">2. 미리보기</h2>
+  <p>연도별 양력 날짜·요일·윤달 여부를 확인하세요. 표가 길면 이 상자 안에서 위아래·좌우로 스크롤할 수 있습니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="변환 결과 표">
+    <table class="lunar-table">
+      <caption>음력 → 양력 변환 결과 (한국천문연구원 기준 음력 월초 데이터 2024~2049)</caption>
+      <thead>
+        <tr><th scope="col">기념일</th><th scope="col">음력</th><th scope="col">양력</th><th scope="col">요일</th><th scope="col">비고</th></tr>
+      </thead>
+      <tbody id="previewBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">3. 구글·아이폰·삼성 캘린더에 .ics 넣는 방법</h2>
+  <p>내려받은 <b>notopened-lunar-calendar.ics</b> 파일은 표준 iCalendar(RFC 5545) 파일입니다. 앱 버전에 따라 메뉴 이름이 조금 다를 수 있으니, 아래 세 단계를 기준으로 찾아보세요.</p>
+  <div class="import-grid">
+    <div class="import-card">
+      <h4>Google 캘린더 (컴퓨터)</h4>
+      <ol>
+        <li>컴퓨터에서 calendar.google.com을 열고 오른쪽 위 <b>설정(톱니바퀴) → 설정</b>으로 들어가 왼쪽 메뉴의 <b>가져오기 및 내보내기</b>를 엽니다.</li>
+        <li><b>컴퓨터에서 파일 선택</b>을 눌러 내려받은 .ics 파일을 고르고, 일정을 넣을 캘린더를 선택합니다(기본 캘린더 대신 새 캘린더를 만들어 넣으면 되돌리기 쉽습니다).</li>
+        <li><b>가져오기</b>를 누른 뒤 캘린더에 일정이 들어왔는지 확인합니다. Google 캘린더 휴대폰 앱은 .ics 가져오기를 지원하지 않으므로 컴퓨터 브라우저에서 해야 합니다.</li>
+      </ol>
+    </div>
+    <div class="import-card">
+      <h4>아이폰·애플 캘린더</h4>
+      <ol>
+        <li>내려받은 .ics 파일을 Mail 등 메일 첨부로 열거나, 파일 앱에 있으면 Mail로 보내 첨부를 누릅니다.</li>
+        <li>뜨는 일정 목록에서 <b>모두 추가</b>를 고릅니다.</li>
+        <li>일정을 넣을 캘린더를 선택하고 <b>완료</b>를 눌러 저장합니다. Mac에서는 캘린더 앱 → 파일 → 가져오기로 같은 파일을 넣을 수 있습니다.</li>
+      </ol>
+    </div>
+    <div class="import-card">
+      <h4>삼성 캘린더 (갤럭시)</h4>
+      <ol>
+        <li>내려받은 .ics 파일을 휴대폰의 내려받기(Downloads)나 내 파일에 저장합니다.</li>
+        <li>삼성 캘린더 앱 → 메뉴(≡) → <b>설정(톱니바퀴) → 가져오기/내보내기</b>에서 가져오기를 고릅니다(One UI 버전에 따라 '캘린더 관리 → 가져오기'로 보일 수 있습니다).</li>
+        <li>저장한 .ics 파일을 고르고 넣을 캘린더를 지정해 가져옵니다. 메뉴가 없다면 컴퓨터의 Google 캘린더에 먼저 가져온 뒤, 삼성 캘린더의 Google 계정 동기화로 표시할 수도 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>윤달 생신 계산 원리와 규칙 3가지</h3>
+  <p>음력은 달이 차고 기우는 주기(약 29.53일)를 한 달로 삼아 29일(작은달)과 30일(큰달)을 번갈아 두고, 12개월이면 약 354일이라 양력보다 11일가량 짧습니다. 그래서 19년에 7번꼴로 윤달을 넣는데, 24절기 가운데 중기(中氣)가 들지 않는 달을 앞 달과 같은 숫자의 윤달(예: 윤6월)로 붙입니다. 한국 음력은 한국 표준시(UTC+9) 기준으로 합삭이 드는 날을 초하루로 정하므로 중국 음력과 하루 다를 수 있습니다. 실제로 2027년 설날은 2월 7일(일)로, 중국 춘절(2월 6일)보다 하루 늦습니다.</p>
+  <ul class="rule-list">
+    <li><b>평달만</b> — 윤달이 있는 해에도 같은 숫자의 평달만 일정에 넣습니다. 윤달은 특별한 달로 보고 평달 생일로 지내는 경우에 맞습니다.</li>
+    <li><b>윤달 포함</b> — 윤달이 있는 해에는 평달과 윤달을 모두 넣어 두 번 챙깁니다. 2025년(윤6월), 2028년(윤5월), 2031년(윤3월), 2033년(윤11월), 2036년(윤6월)처럼 윤달이 든 해에만 일정이 하나 더 생깁니다.</li>
+    <li><b>윤달 우선</b> — 윤달이 있는 해에는 윤달만, 윤달이 없는 해에는 같은 숫자의 평달을 넣습니다. 윤달에 태어났을 때 윤달이 있는 해에 윤달로 챙기는 집안 방식입니다.</li>
+  </ul>
+  <p>음력 30일이 생신·기일인데 그해 그 달이 작은달(29일까지)이면 30일이 없습니다. 기본 설정은 그런 해의 날짜를 29일(그 달 말일)로 맞추고 표에 '작은달 29일 보정'이라고 표시합니다. 원하지 않으면 설정에서 체크를 끄면 그해를 건너뛰고 건너뛴 개수를 요약 문구에 알려 줍니다.</p>
+
+  <h3>정확도와 지원 연도</h3>
+  <p>이 도구는 음력 2024년~2049년의 음력 월초·월 길이 표를 내장하고 있습니다. 이 표는 한국천문연구원(KASI) 공개 달력자료를 따르는 검증된 음력 변환 데이터로 만들었으며, 2024~2028년 KASI 공개 달력자료의 음력 월초 62개월(윤달 포함)과 스크립트로 전건 대조해 모두 일치했습니다. 2026년·2027년 설날(2월 17일·2월 7일)과 추석(9월 25일·9월 15일)도 공식 달력자료와 같습니다. 지원 범위 밖인 2050년 이후는 추정하지 않고 지원하지 않습니다.</p>
+  <p>제사(기일)를 음력으로 지낸다면 기일 전날을 '전날 장보기 일정'으로 함께 넣을 수 있습니다. 제사 프리셋은 제사 당일과 전날 장보기 일정을 함께 만들고, 알림을 '당일 오전 9시'로 맞춰 두어 전날 오전 9시에 장보기 알림이 오도록 합니다. 알림 시각은 휴대폰·캘린더 앱의 시간대 설정을 따릅니다.</p>
+</section>
+
+<section class="card" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">4. 자주 묻는 질문</h2>
+  <details>
+    <summary>입력한 이름과 날짜는 서버로 전송되나요?</summary>
+    <p>아니요. 음력→양력 변환과 .ics 파일 생성은 전부 이 브라우저 안에서만 이뤄집니다. 입력한 이름·생신·기일은 서버로 보내지 않고 주소(URL)에도 담지 않으며, 브라우저 저장소에도 남기지 않아 새로고침하면 사라집니다. 내려받은 .ics 파일만 기기에 남습니다.</p>
+  </details>
+  <details>
+    <summary>윤달에 태어났는데 해마다 언제 챙기나요?</summary>
+    <p>집안 관례에 따라 달라서 세 가지 규칙을 골라 쓸 수 있습니다. 평달만은 윤달이 있는 해에도 같은 숫자의 평달만 챙깁니다. 윤달 포함은 윤달이 있는 해에 평달과 윤달을 모두 일정에 넣습니다. 윤달 우선은 윤달이 있는 해에는 윤달만, 윤달이 없는 해에는 같은 숫자의 평달을 넣습니다. 예를 들어 2025년에는 윤6월이 있고 2028년에는 윤5월이 있습니다.</p>
+  </details>
+  <details>
+    <summary>음력 30일이 없는 해에는 어떻게 되나요?</summary>
+    <p>음력 달은 29일(작은달)이거나 30일(큰달)이라, 음력 30일이 없는 해에는 29일까지밖에 없습니다. 이 도구는 기본으로 30일이 없는 작은달을 29일(그 달의 말일)로 맞추고 표에 '작은달 29일 보정'이라고 표시합니다. 29일로 맞추지 않으려면 설정에서 체크를 끄면 그해 날짜를 건너뛰고 건너뛴 개수를 알려 줍니다.</p>
+  </details>
+  <details>
+    <summary>구글·아이폰·삼성 캘린더에 어떻게 넣나요?</summary>
+    <p>구글 캘린더는 컴퓨터에서 calendar.google.com을 열고 설정 → 가져오기 및 내보내기 → 컴퓨터에서 파일 선택으로 받은 .ics 파일을 고른 뒤 넣을 캘린더를 선택해 가져옵니다. 아이폰은 Mail 등의 .ics 첨부를 눌러 목록에서 '모두 추가'를 고르고 캘린더를 지정합니다. 삼성 캘린더는 메뉴 → 설정 → 가져오기/내보내기에서 .ics 파일을 가져오며, 메뉴 구성은 One UI 버전에 따라 다를 수 있어 없으면 구글 캘린더에 가져온 뒤 계정 동기화로 표시하면 됩니다.</p>
+  </details>
+  <details>
+    <summary>날짜 변환은 얼마나 정확하고 몇 년까지 되나요?</summary>
+    <p>한국천문연구원(KASI) 공개 달력자료와 대조해 확인한 한국 음력 월초 데이터로 음력 2024년부터 2049년까지를 지원합니다. 2024~2028년 공개 달력자료의 음력 월초 62개월을 전건 대조해 일치했습니다. 음력 초하루는 한국 표준시(UTC+9) 기준 합삭이 드는 날로 정하므로 중국 음력과 하루 다를 수 있고(예: 2027년 설날 2월 7일), 2049년 이후는 지원하지 않습니다.</p>
+  </details>
+</section>
+
+<section class="card" id="related" aria-labelledby="related-h">
+  <h2 id="related-h">이어서 보기</h2>
+  <div class="related-grid">
+    <a href="/fortune/"><strong>무료 운세 홈</strong><span>사주·오늘의 운세·꿈풀이·MBTI 궁합</span></a>
+    <a href="/fortune/calendar/"><strong>손없는 날 달력</strong><span>2026~2027 손없는 날·공휴일·절기, 만 나이·띠, 음력→양력 변환</span></a>
+    <a href="/fortune/monthly/"><strong>2027 월간 운세</strong><span>절기와 주제별로 읽는 열두 달 흐름</span></a>
+    <a href="/en/tools/lunar-ics/"><strong>English version</strong><span>Lunar birthdays, jesa days and hand-free days to .ics</span></a>
+  </div>
+</section>
+
+<footer class="foot">notopened AI ENTERPRISE · 음력 생신·제사 .ics 달력 · 계산은 기기 안에서만 · <a href="/fortune/privacy/">개인정보 안내</a></footer>
+</div>
+<!-- notopened 표준 신뢰 푸터 (4종) -->
+<footer class="trust-footer" aria-label="사이트 신뢰 안내">
+  <nav class="trust-footer-explore" aria-label="낫오픈드 둘러보기">
+    <a href="/quiz/">상식 퀴즈</a>
+    <a href="/go-chess/">바둑·체스·장기</a>
+    <a href="/fortune/">사주·꿈풀이</a>
+    <a href="/fortune/calendar/">손없는 날 달력</a>
+    <a href="/en/">English</a>
+  </nav>
+  <nav aria-label="사이트 안내">
+    <a href="/about/">소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="공식 채널">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 @notopened</a>
+    <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var LUNAR_TABLE = [
+  [2024,[1,0,29,"2024-02-10"],[2,0,30,"2024-03-10"],[3,0,29,"2024-04-09"],[4,0,29,"2024-05-08"],[5,0,30,"2024-06-06"],[6,0,29,"2024-07-06"],[7,0,30,"2024-08-04"],[8,0,30,"2024-09-03"],[9,0,29,"2024-10-03"],[10,0,30,"2024-11-01"],[11,0,30,"2024-12-01"],[12,0,29,"2024-12-31"]],
+  [2025,[1,0,30,"2025-01-29"],[2,0,29,"2025-02-28"],[3,0,30,"2025-03-29"],[4,0,29,"2025-04-28"],[5,0,29,"2025-05-27"],[6,0,30,"2025-06-25"],[6,1,29,"2025-07-25"],[7,0,30,"2025-08-23"],[8,0,29,"2025-09-22"],[9,0,30,"2025-10-21"],[10,0,30,"2025-11-20"],[11,0,30,"2025-12-20"],[12,0,29,"2026-01-19"]],
+  [2026,[1,0,30,"2026-02-17"],[2,0,29,"2026-03-19"],[3,0,30,"2026-04-17"],[4,0,29,"2026-05-17"],[5,0,29,"2026-06-15"],[6,0,30,"2026-07-14"],[7,0,29,"2026-08-13"],[8,0,30,"2026-09-11"],[9,0,29,"2026-10-11"],[10,0,30,"2026-11-09"],[11,0,30,"2026-12-09"],[12,0,30,"2027-01-08"]],
+  [2027,[1,0,29,"2027-02-07"],[2,0,30,"2027-03-08"],[3,0,29,"2027-04-07"],[4,0,30,"2027-05-06"],[5,0,29,"2027-06-05"],[6,0,29,"2027-07-04"],[7,0,30,"2027-08-02"],[8,0,29,"2027-09-01"],[9,0,29,"2027-09-30"],[10,0,30,"2027-10-29"],[11,0,30,"2027-11-28"],[12,0,30,"2027-12-28"]],
+  [2028,[1,0,29,"2028-01-27"],[2,0,30,"2028-02-25"],[3,0,30,"2028-03-26"],[4,0,29,"2028-04-25"],[5,0,30,"2028-05-24"],[5,1,29,"2028-06-23"],[6,0,29,"2028-07-22"],[7,0,30,"2028-08-20"],[8,0,29,"2028-09-19"],[9,0,29,"2028-10-18"],[10,0,30,"2028-11-16"],[11,0,30,"2028-12-16"],[12,0,29,"2029-01-15"]],
+  [2029,[1,0,30,"2029-02-13"],[2,0,30,"2029-03-15"],[3,0,29,"2029-04-14"],[4,0,30,"2029-05-13"],[5,0,30,"2029-06-12"],[6,0,29,"2029-07-12"],[7,0,29,"2029-08-10"],[8,0,30,"2029-09-08"],[9,0,29,"2029-10-08"],[10,0,29,"2029-11-06"],[11,0,30,"2029-12-05"],[12,0,30,"2030-01-04"]],
+  [2030,[1,0,29,"2030-02-03"],[2,0,30,"2030-03-04"],[3,0,29,"2030-04-03"],[4,0,30,"2030-05-02"],[5,0,30,"2030-06-01"],[6,0,29,"2030-07-01"],[7,0,30,"2030-07-30"],[8,0,29,"2030-08-29"],[9,0,30,"2030-09-27"],[10,0,29,"2030-10-27"],[11,0,30,"2030-11-25"],[12,0,29,"2030-12-25"]],
+  [2031,[1,0,30,"2031-01-23"],[2,0,29,"2031-02-22"],[3,0,30,"2031-03-23"],[3,1,29,"2031-04-22"],[4,0,30,"2031-05-21"],[5,0,29,"2031-06-20"],[6,0,30,"2031-07-19"],[7,0,30,"2031-08-18"],[8,0,29,"2031-09-17"],[9,0,30,"2031-10-16"],[10,0,29,"2031-11-15"],[11,0,30,"2031-12-14"],[12,0,29,"2032-01-13"]],
+  [2032,[1,0,30,"2032-02-11"],[2,0,29,"2032-03-12"],[3,0,29,"2032-04-10"],[4,0,30,"2032-05-09"],[5,0,29,"2032-06-08"],[6,0,30,"2032-07-07"],[7,0,30,"2032-08-06"],[8,0,29,"2032-09-05"],[9,0,30,"2032-10-04"],[10,0,30,"2032-11-03"],[11,0,29,"2032-12-03"],[12,0,30,"2033-01-01"]],
+  [2033,[1,0,29,"2033-01-31"],[2,0,30,"2033-03-01"],[3,0,29,"2033-03-31"],[4,0,29,"2033-04-29"],[5,0,30,"2033-05-28"],[6,0,29,"2033-06-27"],[7,0,30,"2033-07-26"],[8,0,29,"2033-08-25"],[9,0,30,"2033-09-23"],[10,0,30,"2033-10-23"],[11,0,30,"2033-11-22"],[11,1,29,"2033-12-22"],[12,0,30,"2034-01-20"]],
+  [2034,[1,0,29,"2034-02-19"],[2,0,30,"2034-03-20"],[3,0,29,"2034-04-19"],[4,0,29,"2034-05-18"],[5,0,30,"2034-06-16"],[6,0,29,"2034-07-16"],[7,0,30,"2034-08-14"],[8,0,29,"2034-09-13"],[9,0,30,"2034-10-12"],[10,0,30,"2034-11-11"],[11,0,30,"2034-12-11"],[12,0,29,"2035-01-10"]],
+  [2035,[1,0,30,"2035-02-08"],[2,0,29,"2035-03-10"],[3,0,30,"2035-04-08"],[4,0,29,"2035-05-08"],[5,0,29,"2035-06-06"],[6,0,30,"2035-07-05"],[7,0,29,"2035-08-04"],[8,0,29,"2035-09-02"],[9,0,30,"2035-10-01"],[10,0,30,"2035-10-31"],[11,0,29,"2035-11-30"],[12,0,30,"2035-12-29"]],
+  [2036,[1,0,30,"2036-01-28"],[2,0,30,"2036-02-27"],[3,0,29,"2036-03-28"],[4,0,30,"2036-04-26"],[5,0,29,"2036-05-26"],[6,0,29,"2036-06-24"],[6,1,30,"2036-07-23"],[7,0,29,"2036-08-22"],[8,0,29,"2036-09-20"],[9,0,30,"2036-10-19"],[10,0,30,"2036-11-18"],[11,0,29,"2036-12-18"],[12,0,30,"2037-01-16"]],
+  [2037,[1,0,30,"2037-02-15"],[2,0,30,"2037-03-17"],[3,0,29,"2037-04-16"],[4,0,30,"2037-05-15"],[5,0,29,"2037-06-14"],[6,0,29,"2037-07-13"],[7,0,30,"2037-08-11"],[8,0,29,"2037-09-10"],[9,0,29,"2037-10-09"],[10,0,30,"2037-11-07"],[11,0,29,"2037-12-07"],[12,0,30,"2038-01-05"]],
+  [2038,[1,0,30,"2038-02-04"],[2,0,30,"2038-03-06"],[3,0,29,"2038-04-05"],[4,0,30,"2038-05-04"],[5,0,29,"2038-06-03"],[6,0,30,"2038-07-02"],[7,0,29,"2038-08-01"],[8,0,30,"2038-08-30"],[9,0,29,"2038-09-29"],[10,0,29,"2038-10-28"],[11,0,30,"2038-11-26"],[12,0,29,"2038-12-26"]],
+  [2039,[1,0,30,"2039-01-24"],[2,0,30,"2039-02-23"],[3,0,29,"2039-03-25"],[4,0,30,"2039-04-23"],[5,0,30,"2039-05-23"],[5,1,29,"2039-06-22"],[6,0,30,"2039-07-21"],[7,0,29,"2039-08-20"],[8,0,30,"2039-09-18"],[9,0,29,"2039-10-18"],[10,0,30,"2039-11-16"],[11,0,29,"2039-12-16"],[12,0,29,"2040-01-14"]],
+  [2040,[1,0,30,"2040-02-12"],[2,0,29,"2040-03-13"],[3,0,30,"2040-04-11"],[4,0,30,"2040-05-11"],[5,0,29,"2040-06-10"],[6,0,30,"2040-07-09"],[7,0,30,"2040-08-08"],[8,0,29,"2040-09-07"],[9,0,30,"2040-10-06"],[10,0,29,"2040-11-05"],[11,0,30,"2040-12-04"],[12,0,29,"2041-01-03"]],
+  [2041,[1,0,30,"2041-02-01"],[2,0,29,"2041-03-03"],[3,0,29,"2041-04-01"],[4,0,30,"2041-04-30"],[5,0,29,"2041-05-30"],[6,0,30,"2041-06-28"],[7,0,30,"2041-07-28"],[8,0,29,"2041-08-27"],[9,0,30,"2041-09-25"],[10,0,30,"2041-10-25"],[11,0,29,"2041-11-24"],[12,0,30,"2041-12-23"]],
+  [2042,[1,0,29,"2042-01-22"],[2,0,30,"2042-02-20"],[2,1,29,"2042-03-22"],[3,0,29,"2042-04-20"],[4,0,30,"2042-05-19"],[5,0,29,"2042-06-18"],[6,0,30,"2042-07-17"],[7,0,29,"2042-08-16"],[8,0,30,"2042-09-14"],[9,0,30,"2042-10-14"],[10,0,29,"2042-11-13"],[11,0,30,"2042-12-12"],[12,0,30,"2043-01-11"]],
+  [2043,[1,0,29,"2043-02-10"],[2,0,30,"2043-03-11"],[3,0,29,"2043-04-10"],[4,0,29,"2043-05-09"],[5,0,30,"2043-06-07"],[6,0,29,"2043-07-07"],[7,0,29,"2043-08-05"],[8,0,30,"2043-09-03"],[9,0,30,"2043-10-03"],[10,0,29,"2043-11-02"],[11,0,30,"2043-12-01"],[12,0,30,"2043-12-31"]],
+  [2044,[1,0,30,"2044-01-30"],[2,0,29,"2044-02-29"],[3,0,30,"2044-03-29"],[4,0,29,"2044-04-28"],[5,0,29,"2044-05-27"],[6,0,30,"2044-06-25"],[7,0,29,"2044-07-25"],[7,1,29,"2044-08-23"],[8,0,30,"2044-09-21"],[9,0,29,"2044-10-21"],[10,0,30,"2044-11-19"],[11,0,30,"2044-12-19"],[12,0,30,"2045-01-18"]],
+  [2045,[1,0,30,"2045-02-17"],[2,0,29,"2045-03-19"],[3,0,30,"2045-04-17"],[4,0,29,"2045-05-17"],[5,0,29,"2045-06-15"],[6,0,30,"2045-07-14"],[7,0,29,"2045-08-13"],[8,0,29,"2045-09-11"],[9,0,30,"2045-10-10"],[10,0,29,"2045-11-09"],[11,0,30,"2045-12-08"],[12,0,30,"2046-01-07"]],
+  [2046,[1,0,30,"2046-02-06"],[2,0,29,"2046-03-08"],[3,0,30,"2046-04-06"],[4,0,30,"2046-05-06"],[5,0,29,"2046-06-05"],[6,0,29,"2046-07-04"],[7,0,30,"2046-08-02"],[8,0,29,"2046-09-01"],[9,0,29,"2046-09-30"],[10,0,30,"2046-10-29"],[11,0,29,"2046-11-28"],[12,0,30,"2046-12-27"]],
+  [2047,[1,0,30,"2047-01-26"],[2,0,29,"2047-02-25"],[3,0,30,"2047-03-26"],[4,0,30,"2047-04-25"],[5,0,29,"2047-05-25"],[5,1,30,"2047-06-23"],[6,0,29,"2047-07-23"],[7,0,30,"2047-08-21"],[8,0,29,"2047-09-20"],[9,0,29,"2047-10-19"],[10,0,30,"2047-11-17"],[11,0,29,"2047-12-17"],[12,0,30,"2048-01-15"]],
+  [2048,[1,0,29,"2048-02-14"],[2,0,30,"2048-03-14"],[3,0,30,"2048-04-13"],[4,0,29,"2048-05-13"],[5,0,30,"2048-06-11"],[6,0,30,"2048-07-11"],[7,0,29,"2048-08-10"],[8,0,30,"2048-09-08"],[9,0,29,"2048-10-08"],[10,0,30,"2048-11-06"],[11,0,29,"2048-12-06"],[12,0,29,"2049-01-04"]],
+  [2049,[1,0,30,"2049-02-02"],[2,0,29,"2049-03-04"],[3,0,30,"2049-04-02"],[4,0,29,"2049-05-02"],[5,0,30,"2049-05-31"],[6,0,30,"2049-06-30"],[7,0,29,"2049-07-30"],[8,0,30,"2049-08-28"],[9,0,30,"2049-09-27"],[10,0,29,"2049-10-27"],[11,0,30,"2049-11-25"],[12,0,29,"2049-12-25"]]
+];
+
+  var LUNAR_START = 2024, LUNAR_END = 2049;
+  var DAY = 86400000;
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var ALARM_TRIGGER = { same9: 'PT9H', '1d': '-PT15H', '3d': '-P2DT15H', '7d': '-P6DT15H' };
+  var ALARM_LABEL = { none: '없음', same9: '당일 오전 9시', '1d': '1일 전 오전 9시', '3d': '3일 전 오전 9시', '7d': '7일 전 오전 9시' };
+
+  var MONTHS = [];
+  (function () {
+    for (var i = 0; i < LUNAR_TABLE.length; i++) {
+      var row = LUNAR_TABLE[i], y = row[0];
+      for (var j = 1; j < row.length; j++) {
+        var m = row[j];
+        MONTHS.push({ year: y, month: m[0], leap: !!m[1], days: m[2], start: m[3] });
+      }
+    }
+    MONTHS.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  })();
+  var MONTH_MAP = {};
+  MONTHS.forEach(function (m) { MONTH_MAP[m.year + '-' + m.month + '-' + (m.leap ? '1' : '0')] = m; });
+
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function toUTC(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function isoFromUTC(t) { var d = new Date(t); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); }
+  function addDaysISO(iso, n) { return isoFromUTC(toUTC(iso) + n * DAY); }
+  function dowOf(iso) { return new Date(toUTC(iso)).getUTCDay(); }
+  function todayKST() { var d = new Date(Date.now() + 9 * 3600000); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); }
+  function findMonth(y, m, leap) { return MONTH_MAP[y + '-' + m + '-' + (leap ? '1' : '0')] || null; }
+  function lunarOfSolar(iso) {
+    var t = toUTC(iso), lo = 0, hi = MONTHS.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1, m = MONTHS[mid], st = toUTC(m.start);
+      if (t < st) hi = mid - 1;
+      else if (t >= st + m.days * DAY) lo = mid + 1;
+      else return { year: m.year, month: m.month, leap: m.leap, day: Math.round((t - st) / DAY) + 1 };
+    }
+    return null;
+  }
+  function currentLunarYear(todayIso) { var l = lunarOfSolar(todayIso); return l ? l.year : LUNAR_START; }
+
+  var state = {
+    mode: 'lunar',
+    span: 10,
+    alarm: '1d',
+    fallback29: true,
+    hfYear: 2027,
+    entries: [],
+    nextId: 1
+  };
+
+  function newEntry(o) {
+    o = o || {};
+    return {
+      id: state.nextId++,
+      name: o.name || '',
+      month: o.month || 1,
+      day: o.day || 1,
+      leap: o.leap || 'plain',
+      mode: o.mode || 'repeat',
+      year: o.year || 2027,
+      shopping: !!o.shopping
+    };
+  }
+
+  function resolveYear(entry, y, todayIso) {
+    var res = { items: [], skipped: 0 };
+    var reg = findMonth(y, entry.month, false);
+    var lp = findMonth(y, entry.month, true);
+    var targets = [];
+    if (entry.leap === 'plain') targets = [reg];
+    else if (entry.leap === 'include') targets = lp ? [reg, lp] : [reg];
+    else targets = lp ? [lp] : [reg];
+    for (var i = 0; i < targets.length; i++) {
+      var row = targets[i];
+      if (!row) continue;
+      var d = entry.day, adjusted = false;
+      if (d > row.days) {
+        if (d === 30 && row.days === 29 && state.fallback29) { d = 29; adjusted = true; }
+        else { res.skipped++; continue; }
+      }
+      var solar = addDaysISO(row.start, d - 1);
+      res.items.push({
+        lunarYear: y, lunarMonth: entry.month, lunarDay: d, requestedDay: entry.day,
+        leap: row.leap, adjusted: adjusted, rowDays: row.days, solar: solar, past: solar < todayIso
+      });
+    }
+    return res;
+  }
+
+  function makeLunarEvent(entry, it) {
+    var name = String(entry.name || '').trim() || '기념일';
+    var lunarText = (it.leap ? '윤' : '') + it.lunarMonth + '월 ' + it.lunarDay + '일';
+    var notes = [];
+    if (it.leap) notes.push('윤달');
+    if (it.adjusted) notes.push('작은달 29일 보정');
+    var desc = '음력 ' + it.lunarYear + '년 ' + lunarText + (it.leap ? ' (윤달)' : '') + ' · 양력 ' + it.solar + ' (' + DOW[dowOf(it.solar)] + ')';
+    if (it.adjusted) desc += ' · 음력 30일이 없는 작은달이라 29일로 맞춤';
+    desc += ' · 한국천문연구원 기준 음력 데이터(2024~2049) · notopened.com/fortune/lunar-ics/';
+    return {
+      title: name,
+      lunarLabel: lunarText,
+      lunarBadge: it.leap ? '윤달' : '',
+      solar: it.solar,
+      dow: dowOf(it.solar),
+      note: notes.join(' · '),
+      past: it.past,
+      kind: 'lunar',
+      description: desc,
+      uid: 'lunar-' + it.solar.replace(/-/g, '') + '-m' + it.lunarMonth + 'd' + it.lunarDay + (it.leap ? 'l' : 'r') + '-' + entry.id + '@notopened.com'
+    };
+  }
+
+  function makeShoppingEvent(entry, it, todayIso) {
+    var name = String(entry.name || '').trim() || '제사';
+    var solar = addDaysISO(it.solar, -1);
+    return {
+      title: name + ' 전날 장보기',
+      lunarLabel: '제사 전날',
+      lunarBadge: '',
+      solar: solar,
+      dow: dowOf(solar),
+      note: '전날 장보기',
+      past: solar < todayIso,
+      kind: 'shopping',
+      description: name + ' 전날 장보기 · 기일은 음력 ' + it.lunarYear + '년 ' + (it.leap ? '윤' : '') + it.lunarMonth + '월 ' + it.lunarDay + '일(양력 ' + it.solar + '). 준비물을 확인하세요. · notopened.com/fortune/lunar-ics/',
+      uid: 'lunar-shop-' + solar.replace(/-/g, '') + '-m' + it.lunarMonth + 'd' + it.lunarDay + '-' + entry.id + '@notopened.com'
+    };
+  }
+
+  function collectEntry(entry, todayIso, span) {
+    var out = [], skipped = 0, clamped = false, yearsUsed = [];
+    if (entry.mode === 'single') {
+      var r1 = resolveYear(entry, entry.year, todayIso);
+      skipped += r1.skipped;
+      r1.items.forEach(function (it) {
+        out.push(makeLunarEvent(entry, it));
+        if (entry.shopping) out.push(makeShoppingEvent(entry, it, todayIso));
+      });
+      yearsUsed.push(entry.year);
+    } else {
+      var cur = currentLunarYear(todayIso);
+      if (cur > LUNAR_END) cur = LUNAR_END;
+      if (cur < LUNAR_START) cur = LUNAR_START;
+      var validYears = [];
+      for (var y = cur; y <= LUNAR_END; y++) {
+        var rr = resolveYear(entry, y, todayIso);
+        var hasFuture = rr.items.some(function (it) { return !it.past; });
+        if (hasFuture) validYears.push(y);
+      }
+      var targetYears = validYears.slice(0, span);
+      if (validYears.length < span) clamped = true;
+      var lastTarget = targetYears.length ? targetYears[targetYears.length - 1] : cur - 1;
+      for (var sy = cur; sy <= lastTarget; sy++) skipped += resolveYear(entry, sy, todayIso).skipped;
+      targetYears.forEach(function (yy) {
+        yearsUsed.push(yy);
+        var r = resolveYear(entry, yy, todayIso);
+        r.items.forEach(function (it) {
+          if (it.past) return;
+          out.push(makeLunarEvent(entry, it));
+          if (entry.shopping) {
+            var sh = makeShoppingEvent(entry, it, todayIso);
+            if (!sh.past) out.push(sh);
+          }
+        });
+      });
+    }
+    return { events: out, skipped: skipped, clamped: clamped, yearsUsed: yearsUsed };
+  }
+
+  function collectHandfreeEvents(todayIso) {
+    var y = state.hfYear, out = [], start = y + '-01-01', end = y + '-12-31';
+    for (var t = toUTC(start); t <= toUTC(end); t += DAY) {
+      var iso = isoFromUTC(t);
+      var l = lunarOfSolar(iso);
+      if (!l) continue;
+      if ([9, 10, 19, 20, 29, 30].indexOf(l.day) < 0) continue;
+      var lt = (l.leap ? '윤' : '') + l.month + '월 ' + l.day + '일';
+      out.push({
+        title: '손없는 날 (음력 ' + lt + ')',
+        lunarLabel: lt,
+        lunarBadge: l.leap ? '윤달' : '',
+        solar: iso,
+        dow: dowOf(iso),
+        note: '손없는 날',
+        past: iso < todayIso,
+        kind: 'handfree',
+        order: out.length,
+        description: '손없는 날 · 음력 ' + l.year + '년 ' + lt + ' (양력 ' + iso + ') · 이사·개업 날짜 참고 · notopened.com/fortune/lunar-ics/',
+        uid: 'handfree-' + iso.replace(/-/g, '') + '-m' + l.month + 'd' + l.day + (l.leap ? 'l' : 'r') + '@notopened.com'
+      });
+    }
+    return out;
+  }
+
+  function cmpEvents(a, b) {
+    if (a.solar !== b.solar) return a.solar < b.solar ? -1 : 1;
+    return (a.order || 0) - (b.order || 0);
+  }
+
+  function collectAll(todayIso) {
+    todayIso = todayIso || todayKST();
+    if (state.mode === 'handfree') {
+      var ev = collectHandfreeEvents(todayIso);
+      ev.sort(cmpEvents);
+      return { events: ev, skipped: 0, clamped: false, yearsUsed: [state.hfYear] };
+    }
+    var all = [], skipped = 0, clamped = false, yearsUsed = [], seq = 0;
+    for (var i = 0; i < state.entries.length; i++) {
+      var r = collectEntry(state.entries[i], todayIso, state.span);
+      if (r.clamped) clamped = true;
+      skipped += r.skipped;
+      for (var j = 0; j < r.events.length; j++) { r.events[j].order = seq++; all.push(r.events[j]); }
+      for (var k = 0; k < r.yearsUsed.length; k++) yearsUsed.push(r.yearsUsed[k]);
+    }
+    all.sort(cmpEvents);
+    return { events: all, skipped: skipped, clamped: clamped, yearsUsed: yearsUsed };
+  }
+
+  function icsEscape(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r\n|\r|\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  var _enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  function utf8Bytes(ch) {
+    if (_enc) return _enc.encode(ch).length;
+    return unescape(encodeURIComponent(ch)).length;
+  }
+  function foldLine(line) {
+    var chars = Array.from(line), out = [], cur = '', curLen = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i], b = utf8Bytes(ch);
+      if (curLen + b > 75) { out.push(cur); cur = ' ' + ch; curLen = 1 + b; }
+      else { cur += ch; curLen += b; }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+
+  function buildICS(events, alarm) {
+    var dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//notopened//Lunar Calendar ICS Generator//KO',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEscape('음력 기념일 (notopened)'),
+      'X-WR-CALDESC:' + icsEscape('음력 생신·제사·설·추석·손없는 날을 양력으로 변환한 달력 (한국천문연구원 기준 음력 데이터 2024~2049)'),
+      'X-WR-TIMEZONE:Asia/Seoul'
+    ];
+    events.forEach(function (e) {
+      var start = e.solar.replace(/-/g, '');
+      var end = addDaysISO(e.solar, 1).replace(/-/g, '');
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + e.uid);
+      lines.push('DTSTAMP:' + dtstamp);
+      lines.push('DTSTART;VALUE=DATE:' + start);
+      lines.push('DTEND;VALUE=DATE:' + end);
+      lines.push('SUMMARY:' + icsEscape(e.title));
+      lines.push('DESCRIPTION:' + icsEscape(e.description));
+      lines.push('STATUS:CONFIRMED');
+      lines.push('TRANSP:TRANSPARENT');
+      if (alarm && alarm !== 'none') {
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push('DESCRIPTION:' + icsEscape('알림: ' + e.title));
+        lines.push('TRIGGER:' + ALARM_TRIGGER[alarm]);
+        lines.push('END:VALARM');
+      }
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldLine).join('\r\n') + '\r\n';
+  }
+
+  var entriesEl, previewBody, summaryEl, dlStatusEl, dlBtn, presetNoteEl;
+
+  function $(id) { return document.getElementById(id); }
+  function addOption(sel, value, text, selected) {
+    var o = document.createElement('option');
+    o.value = value; o.textContent = text;
+    if (selected) o.selected = true;
+    sel.appendChild(o);
+    return o;
+  }
+  function makeField(labelText, controlId, control) {
+    var label = document.createElement('label');
+    label.className = 'field';
+    label.htmlFor = controlId;
+    var sp = document.createElement('span'); sp.textContent = labelText;
+    label.appendChild(sp);
+    label.appendChild(control);
+    return label;
+  }
+
+  function buildEntryCard(entry) {
+    var card = document.createElement('div');
+    card.className = 'entry';
+    card.setAttribute('data-id', String(entry.id));
+
+    var top = document.createElement('div'); top.className = 'entry-top';
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text'; nameInput.id = 'name-' + entry.id; nameInput.maxLength = 40;
+    nameInput.value = entry.name; nameInput.placeholder = '예: 어머니 생신'; nameInput.autocomplete = 'off';
+    nameInput.setAttribute('data-field', 'name');
+    var nameLabel = makeField('이름', nameInput.id, nameInput);
+    nameLabel.classList.add('entry-name');
+    top.appendChild(nameLabel);
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'btn-delete'; del.setAttribute('data-action', 'delete');
+    del.setAttribute('aria-label', (entry.name || '기념일') + ' 삭제');
+    del.textContent = '삭제';
+    top.appendChild(del);
+    card.appendChild(top);
+
+    var fields = document.createElement('div'); fields.className = 'entry-fields';
+
+    var mSel = document.createElement('select');
+    mSel.id = 'month-' + entry.id; mSel.setAttribute('data-field', 'month');
+    for (var m = 1; m <= 12; m++) addOption(mSel, String(m), m + '월', m === entry.month);
+    fields.appendChild(makeField('음력 월', mSel.id, mSel));
+
+    var dSel = document.createElement('select');
+    dSel.id = 'day-' + entry.id; dSel.setAttribute('data-field', 'day');
+    for (var d = 1; d <= 30; d++) addOption(dSel, String(d), d + '일', d === entry.day);
+    fields.appendChild(makeField('음력 일', dSel.id, dSel));
+
+    var lSel = document.createElement('select');
+    lSel.id = 'leap-' + entry.id; lSel.setAttribute('data-field', 'leap');
+    addOption(lSel, 'plain', '평달만', entry.leap === 'plain');
+    addOption(lSel, 'include', '윤달 포함', entry.leap === 'include');
+    addOption(lSel, 'prefer', '윤달 우선', entry.leap === 'prefer');
+    fields.appendChild(makeField('윤달 규칙', lSel.id, lSel));
+
+    var modeSel = document.createElement('select');
+    modeSel.id = 'mode-' + entry.id; modeSel.setAttribute('data-field', 'mode');
+    addOption(modeSel, 'repeat', '매년 반복 (기간)', entry.mode === 'repeat');
+    addOption(modeSel, 'single', '특정 연도만', entry.mode === 'single');
+    fields.appendChild(makeField('변환 방식', modeSel.id, modeSel));
+
+    var ySel = document.createElement('select');
+    ySel.id = 'year-' + entry.id; ySel.setAttribute('data-field', 'year');
+    for (var y = LUNAR_START; y <= LUNAR_END; y++) addOption(ySel, String(y), y + '년', y === entry.year);
+    var yField = makeField('연도', ySel.id, ySel);
+    yField.classList.add('year-field');
+    if (entry.mode !== 'single') yField.hidden = true;
+    fields.appendChild(yField);
+
+    var shopLabel = document.createElement('label');
+    shopLabel.className = 'check entry-check'; shopLabel.htmlFor = 'shop-' + entry.id;
+    var shopInput = document.createElement('input');
+    shopInput.type = 'checkbox'; shopInput.id = 'shop-' + entry.id; shopInput.checked = !!entry.shopping;
+    shopInput.setAttribute('data-field', 'shopping');
+    shopLabel.appendChild(shopInput);
+    shopLabel.appendChild(document.createTextNode('전날 장보기 일정 추가'));
+    fields.appendChild(shopLabel);
+
+    card.appendChild(fields);
+    return card;
+  }
+
+  function rebuildEntries() {
+    entriesEl.textContent = '';
+    state.entries.forEach(function (entry) { entriesEl.appendChild(buildEntryCard(entry)); });
+  }
+
+  function onEntryUpdate(ev) {
+    var t = ev.target;
+    var field = t && t.getAttribute && t.getAttribute('data-field');
+    if (!field) return;
+    var card = t.closest('.entry');
+    if (!card) return;
+    var id = +card.getAttribute('data-id');
+    var entry = null;
+    for (var i = 0; i < state.entries.length; i++) { if (state.entries[i].id === id) { entry = state.entries[i]; break; } }
+    if (!entry) return;
+    if (field === 'name') entry.name = t.value;
+    else if (field === 'month') entry.month = parseInt(t.value, 10);
+    else if (field === 'day') entry.day = parseInt(t.value, 10);
+    else if (field === 'leap') entry.leap = t.value;
+    else if (field === 'mode') {
+      entry.mode = t.value;
+      var yf = card.querySelector('.year-field');
+      if (yf) yf.hidden = entry.mode !== 'single';
+    }
+    else if (field === 'year') entry.year = parseInt(t.value, 10);
+    else if (field === 'shopping') entry.shopping = t.checked;
+    state.mode = 'lunar';
+    renderPreview();
+  }
+
+  function onEntryClick(ev) {
+    var btn = ev.target.closest('[data-action="delete"]');
+    if (!btn) return;
+    var card = btn.closest('.entry');
+    if (!card) return;
+    var id = +card.getAttribute('data-id');
+    state.entries = state.entries.filter(function (e) { return e.id !== id; });
+    card.remove();
+    renderPreview();
+  }
+
+  function setPanelMode() {
+    var hf = state.mode === 'handfree';
+    $('lunarPanel').hidden = hf;
+    $('handfreePanel').hidden = !hf;
+    $('spanField').hidden = hf;
+    $('fallbackField').hidden = hf;
+    $('hfYear').value = String(state.hfYear);
+  }
+
+  function renderPreview() {
+    var today = todayKST();
+    var res = collectAll(today);
+    var events = res.events;
+    var future = events.filter(function (e) { return !e.past; });
+    previewBody.textContent = '';
+    if (!events.length) {
+      var tr0 = document.createElement('tr');
+      var td0 = document.createElement('td');
+      td0.colSpan = 5; td0.className = 'empty';
+      td0.textContent = state.mode === 'handfree' ? '해당 연도의 손없는 날을 찾지 못했습니다.' : '기념일을 추가하거나 위의 프리셋을 고르세요.';
+      tr0.appendChild(td0); previewBody.appendChild(tr0);
+    } else {
+      events.forEach(function (e) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-solar', e.solar);
+        tr.setAttribute('data-kind', e.kind);
+        if (e.past) { tr.className = 'is-past'; tr.setAttribute('data-past', '1'); }
+        var tdTitle = document.createElement('td');
+        tdTitle.className = 'cell-title'; tdTitle.textContent = e.title; tr.appendChild(tdTitle);
+        var tdL = document.createElement('td');
+        tdL.textContent = e.lunarLabel;
+        if (e.lunarBadge) {
+          tdL.appendChild(document.createTextNode(' '));
+          var b = document.createElement('span'); b.className = 'badge'; b.textContent = e.lunarBadge; tdL.appendChild(b);
+        }
+        tr.appendChild(tdL);
+        var tdS = document.createElement('td'); tdS.className = 'mono'; tdS.textContent = e.solar; tr.appendChild(tdS);
+        var tdD = document.createElement('td'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
+        var note = e.note || '';
+        if (e.past) note = (note ? note + ' · ' : '') + '지남(.ics 제외)';
+        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.textContent = note || '—'; tr.appendChild(tdN);
+        previewBody.appendChild(tr);
+      });
+    }
+
+    var parts = [];
+    if (state.mode === 'handfree') {
+      parts.push(state.hfYear + '년 손없는 날 ' + events.length + '일');
+    } else {
+      parts.push('총 ' + events.length + '개 일정');
+      if (res.yearsUsed.length) {
+        var ys = res.yearsUsed.slice().sort(function (a, b) { return a - b; });
+        var y0 = ys[0], y1 = ys[ys.length - 1];
+        parts.push('음력 ' + (y0 === y1 ? y0 : y0 + '~' + y1) + '년');
+      }
+    }
+    parts.push('.ics 포함 ' + future.length + '개');
+    var pastCount = events.length - future.length;
+    if (pastCount) parts.push('지남 ' + pastCount + '개 제외');
+    if (res.skipped) parts.push('작은달 건너뜀 ' + res.skipped + '개');
+    if (res.clamped) parts.push('지원 범위(' + LUNAR_END + '년)에 맞춰 조정');
+    if (state.mode === 'lunar') parts.push('알림: ' + ALARM_LABEL[state.alarm]);
+    summaryEl.textContent = parts.join(' · ');
+    dlBtn.disabled = future.length === 0;
+    dlStatusEl.textContent = '';
+  }
+
+  function downloadIcs() {
+    var res = collectAll(todayKST());
+    var events = res.events.filter(function (e) { return !e.past; });
+    if (!events.length) {
+      dlStatusEl.textContent = '내려받을 미래 일정이 없습니다. 날짜나 연도를 바꿔 보세요.';
+      return;
+    }
+    var ics = buildICS(events, state.alarm);
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'notopened-lunar-calendar.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    dlStatusEl.textContent = 'notopened-lunar-calendar.ics 파일을 만들었습니다 (' + events.length + '개 일정, ' + (Math.round(blob.size / 102.4) / 10) + 'KB).';
+  }
+
+  function applyPreset(key) {
+    if (key === 'handfree2027') {
+      state.mode = 'handfree';
+      state.hfYear = 2027;
+      state.alarm = 'none';
+      $('hfYear').value = '2027';
+      $('alarmSel').value = 'none';
+      setPanelMode();
+      presetNoteEl.textContent = '빠른 프리셋: 2027년 양력 달력 전체에서 음력 9·10·19·20·29·30일인 날을 모두 찾습니다. 손없는 날은 알림 없음으로 맞춰 두었습니다.';
+      renderPreview();
+      return;
+    }
+    state.mode = 'lunar';
+    if (key === 'parents') {
+      state.span = 10; state.alarm = '1d';
+      state.entries = [
+        newEntry({ name: '어머니 생신', month: 4, day: 8, leap: 'plain', mode: 'repeat', year: 2027, shopping: false }),
+        newEntry({ name: '아버지 생신', month: 9, day: 9, leap: 'plain', mode: 'repeat', year: 2027, shopping: false })
+      ];
+      presetNoteEl.textContent = '빠른 프리셋: 부모님 음력 생신 예시(어머니 4월 8일·아버지 9월 9일)로 채웠습니다. 실제 생신 날짜로 바꿔 주세요.';
+    } else if (key === 'jesa') {
+      state.span = 10; state.alarm = 'same9';
+      state.entries = [
+        newEntry({ name: '제사', month: 10, day: 10, leap: 'plain', mode: 'repeat', year: 2027, shopping: true })
+      ];
+      presetNoteEl.textContent = '빠른 프리셋: 제사(예시 음력 10월 10일)와 전날 장보기 일정을 함께 만듭니다. 알림은 각 날짜 오전 9시(당일)로 맞춰 두었습니다.';
+    } else if (key === 'holidays2027') {
+      state.span = 5; state.alarm = '1d';
+      state.entries = [
+        newEntry({ name: '2027 설날', month: 1, day: 1, leap: 'plain', mode: 'single', year: 2027, shopping: false }),
+        newEntry({ name: '2027 추석', month: 8, day: 15, leap: 'plain', mode: 'single', year: 2027, shopping: false })
+      ];
+      presetNoteEl.textContent = '빠른 프리셋: 2027년 설날(양력 2월 7일)과 추석(양력 9월 15일)만 .ics에 담았습니다.';
+    }
+    $('spanSel').value = String(state.span);
+    $('alarmSel').value = state.alarm;
+    $('fallback29').checked = state.fallback29;
+    setPanelMode();
+    rebuildEntries();
+    renderPreview();
+  }
+
+  function init() {
+    entriesEl = $('entries');
+    previewBody = $('previewBody');
+    summaryEl = $('summary');
+    dlStatusEl = $('downloadStatus');
+    dlBtn = $('downloadBtn');
+    presetNoteEl = $('presetNote');
+
+    var hfSel = $('hfYear');
+    for (var y = 2025; y <= LUNAR_END; y++) addOption(hfSel, String(y), y + '년', y === state.hfYear);
+    hfSel.addEventListener('change', function () {
+      state.hfYear = parseInt(hfSel.value, 10);
+      state.mode = 'handfree';
+      renderPreview();
+    });
+    $('spanSel').addEventListener('change', function () { state.span = parseInt(this.value, 10); renderPreview(); });
+    $('alarmSel').addEventListener('change', function () { state.alarm = this.value; renderPreview(); });
+    $('fallback29').addEventListener('change', function () { state.fallback29 = this.checked; renderPreview(); });
+    $('addEntry').addEventListener('click', function () {
+      state.mode = 'lunar';
+      setPanelMode();
+      var e = newEntry({ name: '새 기념일', month: 1, day: 1 });
+      state.entries.push(e);
+      entriesEl.appendChild(buildEntryCard(e));
+      renderPreview();
+      var input = document.getElementById('name-' + e.id);
+      if (input) { input.focus(); input.select(); }
+    });
+    $('backToLunar').addEventListener('click', function () {
+      state.mode = 'lunar';
+      setPanelMode();
+      presetNoteEl.textContent = '음력 기념일을 직접 고쳐 미리보기를 갱신하세요.';
+      renderPreview();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (btn) {
+      btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
+    });
+    entriesEl.addEventListener('input', onEntryUpdate);
+    entriesEl.addEventListener('change', onEntryUpdate);
+    entriesEl.addEventListener('click', onEntryClick);
+    dlBtn.addEventListener('click', downloadIcs);
+
+    applyPreset('parents');
+  }
+
+  window.NotOpenedLunarICS = {
+    collectAll: function (todayIso) { return collectAll(todayIso); },
+    buildICS: function (events, alarm) { return buildICS(events, alarm); },
+    escapeText: icsEscape,
+    foldLine: foldLine,
+    alarmTriggers: ALARM_TRIGGER,
+    range: [LUNAR_START, LUNAR_END]
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
