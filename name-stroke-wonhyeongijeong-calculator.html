@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무료 이름 획수 풀이 · 원형이정 81수리 성명학 계산기 | NotOpened 운세</title>
+  <meta name="description" content="성씨와 이름 한자 획수(원획 기준)를 입력하면 성명학 4격(원격·형격·이격·정격)과 81수리 길흉 풀이를 무료로 즉시 계산해 드립니다. 초년·청년·중년·말년운을 한눈에 확인하세요." />
+  <link rel="canonical" href="https://notopened.com/fortune/name-stroke-wonhyeongijeong-calculator.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "성명학 원형이정(4격)은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "외자 성씨 + 두 글자 이름(성 A, 이름 첫째 B, 이름 둘째 C) 기준 원격(초년운)=B+C, 형격(청년운)=A+B, 이격(중년운)=A+C, 정격(말년운·총운)=A+B+C로 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이름 획수는 필획인가요, 원획(옥편 획수)인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "전통 수리성명학에서는 삼수변(氵=4획), 초두머리(艹=6획), 손수변(扌=4획)처럼 부수의 원래 글자 획수를 세는 '원획법(강희자전 기준)'을 주로 사용합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#141320; --card:#1f1d31; --ink:#f5f3fa; --muted:#b2adc9; --accent:#e8b85a; --good:#37c98f; --warn:#f0b44c; --bad:#eb6363; --border:#33304f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+    header { background:linear-gradient(135deg,#2b2048,#4a2c5a); padding:2.4rem 1.2rem 2rem; text-align:center; border-bottom:1px solid var(--border); }
+    header h1 { margin:0 0 .5rem; font-size:clamp(1.5rem,3.4vw,2.2rem); color:#fff; }
+    header p { margin:0 auto; max-width:690px; color:#ddd6f3; font-size:.96rem; }
+    main { max-width:920px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.45rem; margin-bottom:1.35rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:.9rem; }
+    label { display:block; font-weight:700; font-size:.88rem; margin-bottom:.35rem; }
+    input { width:100%; padding:.75rem .85rem; border:1px solid #47426b; border-radius:10px; background:#141322; color:#fff; font-size:1rem; }
+    .btn { background:var(--accent); color:#191612; border:none; border-radius:10px; padding:.88rem 1.2rem; font-size:1rem; font-weight:800; width:100%; cursor:pointer; margin-top:1rem; }
+    .btn:hover { background:#d4a342; }
+    .gyeok-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.9rem; margin-top:1.15rem; }
+    .g-card { background:#151424; border:1px solid var(--border); border-radius:12px; padding:1rem; }
+    .g-num { font-size:1.55rem; font-weight:800; color:var(--accent); margin:.25rem 0; }
+    .pill { display:inline-block; padding:.18rem .58rem; border-radius:999px; font-size:.76rem; font-weight:800; }
+    .p-good { background:rgba(55,201,143,.18); color:var(--good); border:1px solid rgba(55,201,143,.45); }
+    .p-mix { background:rgba(240,180,76,.18); color:var(--warn); border:1px solid rgba(240,180,76,.45); }
+    .p-bad { background:rgba(235,99,99,.18); color:var(--bad); border:1px solid rgba(235,99,99,.45); }
+    .summary-box { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:#17162a; border-left:4px solid var(--accent); font-size:.94rem; }
+    .aff-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.1rem; }
+    .aff-btn { flex:1 1 200px; text-align:center; text-decoration:none; background:var(--accent); color:#191612; padding:.78rem 1rem; border-radius:10px; font-weight:800; font-size:.92rem; }
+    .aff-btn.sec { background:transparent; color:#fff; border:1.5px solid #796fa8; }
+    .disclaimer { font-size:.82rem; color:var(--muted); background:#151424; border-left:3px solid #796fa8; padding:.8rem 1rem; border-radius:8px; margin-top:1rem; }
+    table { width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.9rem; }
+    th,td { border-bottom:1px solid var(--border); padding:.6rem .5rem; text-align:left; }
+    th { background:#272440; }
+    .seo-guide h2 { font-size:1.3rem; color:var(--accent); margin-top:1.4rem; }
+    .seo-guide h3 { font-size:1.05rem; color:#fff; margin-top:1.1rem; }
+    footer { text-align:center; padding:1.8rem 1rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+    footer a { color:var(--accent); text-decoration:none; margin:0 .5rem; }
+  </style>
+<style id="seo50-resp-table-style">@media (max-width:640px){table.resp-table{display:block;width:100%;border-collapse:separate}table.resp-table thead{display:none}table.resp-table tbody{display:block}table.resp-table tr{display:block;border:1px solid rgba(127,127,127,.4);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:rgba(127,127,127,.04)}table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed rgba(127,127,127,.3);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}table.resp-table td:last-child{border-bottom:0}table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;opacity:.72;margin-bottom:2px;letter-spacing:.01em}table.resp-table td.hide-sm{display:block!important}}</style>
+<style id="seo50-faq-style">.seo50-faq-list{margin:8px 0 0}.seo50-faq-list dt{font-weight:750;margin:14px 0 4px;font-size:1rem}.seo50-faq-list dt:first-child{margin-top:2px}.seo50-faq-list dd{margin:0;opacity:.92;line-height:1.7}</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 이름 획수 풀이 · 원형이정 81수리 성명학 계산기 | NotOpened 운세">
+<meta property="og:description" content="성씨와 이름 한자 획수(원획 기준)를 입력하면 성명학 4격(원격·형격·이격·정격)과 81수리 길흉 풀이를 무료로 즉시 계산해 드립니다. 초년·청년·중년·말년운을 한눈에 확인하세요.">
+<meta property="og:url" content="https://notopened.com/fortune/name-stroke-wonhyeongijeong-calculator.html">
+<meta property="og:image" content="https://notopened.com/fortune/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 이름 획수 풀이 · 원형이정 81수리 성명학 계산기 | NotOpened 운세">
+<meta name="twitter:description" content="성씨와 이름 한자 획수(원획 기준)를 입력하면 성명학 4격(원격·형격·이격·정격)과 81수리 길흉 풀이를 무료로 즉시 계산해 드립니다. 초년·청년·중년·말년운을 한눈에 확인하세요.">
+<meta name="twitter:image" content="https://notopened.com/fortune/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+</head>
+<body>
+  <header>
+    <h1>무료 이름 획수 풀이 · 원형이정 81수리 계산기</h1>
+    <p>성씨와 이름의 한자 획수(원획 기준)를 입력하면 초년·청년·중년·말년의 4격(원형이정) 길흉을 바로 풀이해 드립니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 성씨·이름 한자 획수 입력</h2>
+      <div class="grid">
+        <div>
+          <label for="s1">성(姓) 획수 (예: 金 8획, 李 7획)</label>
+          <input type="number" id="s1" value="8" min="1" max="35" />
+        </div>
+        <div>
+          <label for="n1">이름 첫째 글자 획수</label>
+          <input type="number" id="n1" value="10" min="1" max="35" />
+        </div>
+        <div>
+          <label for="n2">이름 둘째 글자 획수 (외자면 0)</label>
+          <input type="number" id="n2" value="13" min="0" max="35" />
+        </div>
+      </div>
+      <button class="btn" id="calcBtn" type="button">원형이정 4격 수리 풀이 보기</button>
+
+      <div id="outWrap" style="display:none;">
+        <div class="gyeok-grid" id="gyeokGrid"></div>
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+
+      <div class="aff-row">
+        <a class="aff-btn" href="/fortune/tools/2027-manse-saju/">내 사주 오행 만세력으로 보기</a>
+        <a class="aff-btn sec" href="/fortune/manse-saju-calculator.html">무료 만세력 사주팔자 함께 확인하기</a>
+      </div>
+      <div class="disclaimer">※ 본 이름 획수 풀이는 전통 81수리 성명학(원형이정 4격)에 기반한 오락·참고용 콘텐츠입니다. 개인의 노력과 환경이 훨씬 중요하므로 가볍게 참고해 주세요.</div>
+    </section>
+
+    <section class="card">
+      <h2>2. 자주 헷갈리는 성씨·부수 원획(성명학 기준) 표</h2>
+      <div style="overflow-x:auto;">
+        <table class="resp-table">
+          <thead>
+            <tr><th>성씨 / 부수</th><th>필획(일반)</th><th>원획(성명학 기준)</th><th>비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="성씨 / 부수"><strong>金(김) · 李(이) · 朴(박)</strong></td><td data-label="필획(일반)">8 / 7 / 6획</td><td data-label="원획(성명학 기준)"><strong>8 / 7 / 6획</strong></td><td data-label="비고">필획과 원획 동일</td></tr>
+            <tr><td data-label="성씨 / 부수"><strong>崔(최) · 鄭(정) · 姜(강)</strong></td><td data-label="필획(일반)">11 / 15 / 9획</td><td data-label="원획(성명학 기준)"><strong>11 / 19 / 9획</strong></td><td data-label="비고">鄭의 阝(우부방)은 邑(7획)으로 계산</td></tr>
+            <tr><td data-label="성씨 / 부수"><strong>氵(삼수변 · 水)</strong></td><td data-label="필획(일반)">3획</td><td data-label="원획(성명학 기준)"><strong>4획</strong></td><td data-label="비고">물 수(水)의 원획 적용</td></tr>
+            <tr><td data-label="성씨 / 부수"><strong>艹(초두머리 · 艸)</strong></td><td data-label="필획(일반)">3~4획</td><td data-label="원획(성명학 기준)"><strong>6획</strong></td><td data-label="비고">풀 초(艸)의 원획 적용</td></tr>
+            <tr><td data-label="성씨 / 부수"><strong>忄(심방변 · 心) / 扌(재방변 · 手)</strong></td><td data-label="필획(일반)">3획</td><td data-label="원획(성명학 기준)"><strong>4획</strong></td><td data-label="비고">心·手 원획 적용</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <article class="card seo-guide">
+      <h2>성명학 원형이정(元亨利貞) 4격과 81수리 해설 가이드</h2>
+      <p>한국 성명학에서 가장 널리 쓰이는 수리 풀이 방식이 바로 주역의 네 덕목에서 이름을 딴 <strong>원형이정(元亨利貞) 4격</strong>입니다. <strong>원격(元格)</strong>은 이름 두 글자의 획수를 합한 수로 유년기~20대 초반의 초년운과 타고난 기질을 봅니다. <strong>형격(亨格)</strong>은 성씨와 이름 첫째 글자의 합으로 20대 중반~30대의 청년운과 사회 진출을, <strong>이격(利格)</strong>은 성씨와 이름 둘째 글자의 합으로 40~50대의 중년운과 재물·가정 안정을, <strong>정격(貞格)</strong>은 성명 전체 획수의 합으로 말년운과 인생 총운을 나타냅니다.</p>
+
+      <h3>대표적인 대길수(吉數)와 주의수(凶數)</h3>
+      <p>81수리 체계에서 학업·재물·명예가 조화를 이룬다고 평가받는 대표 길수로는 <strong>1, 3, 5, 6, 7, 8, 11, 13, 15, 16, 17, 18, 21, 23, 24, 25, 29, 31, 32, 33, 35, 37, 38, 39, 41, 45, 47, 48, 52, 57, 61, 63, 65, 67, 68, 81</strong> 등이 꼽힙니다. 특히 15·16·24·31·32·37·41은 부드러운 인덕과 재물운이 함께 따른다고 하여 작명 시 선호도가 높습니다. 반대로 4, 9, 10, 12, 14, 19, 20, 22, 26, 28, 34, 44 등은 변화와 기복이 크다고 보는 흉수로 분류되지만, 사주팔자 자체의 오행 균형이 좋거나 발음오행이 부드럽다면 수리 하나만으로 과도하게 걱정할 필요는 없습니다.</p>
+
+      <h3>외자 이름(2글자 성명)과 복성(2글자 성씨) 계산 팁</h3>
+      <p>외자 이름(예: 김철)의 경우 이름 둘째 글자가 없으므로 원격은 이름 획수(또는 +1 가상획), 형격은 성+이름, 정격 역시 성+이름으로 계산하는 방식이 일반적입니다. 본 계산기에서 이름 둘째 글자 획수에 <code>0</code>을 입력하면 외자 이름 기준으로 자동 계산됩니다.</p>
+    </article>
+  
+<section class="card seo50-faq" aria-labelledby="seo50-faq">
+<h2 id="seo50-faq">자주 묻는 질문 (FAQ)</h2>
+<dl class="seo50-faq-list"><dt>성명학 원형이정(4격)은 어떻게 계산하나요?</dt><dd>외자 성씨 + 두 글자 이름(성 A, 이름 첫째 B, 이름 둘째 C) 기준 원격(초년운)=B+C, 형격(청년운)=A+B, 이격(중년운)=A+C, 정격(말년운·총운)=A+B+C로 계산합니다.</dd><dt>이름 획수는 필획인가요, 원획(옥편 획수)인가요?</dt><dd>전통 수리성명학에서는 삼수변(氵=4획), 초두머리(艹=6획), 손수변(扌=4획)처럼 부수의 원래 글자 획수를 세는 '원획법(강희자전 기준)'을 주로 사용합니다.</dd></dl>
+</section>
+</main>
+
+  <footer>
+    <a href="/fortune/">NotOpened 운세 홈</a> · <a href="/fortune/manse-saju-calculator.html">만세력 사주 계산기</a> · <a href="/fortune/2027-tojeongbigyeol.html">2027 토정비결</a>
+  </footer>
+
+  <script>
+    const GOOD = new Set([1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,38,39,41,45,47,48,52,57,61,63,65,67,68,81]);
+    const MIX  = new Set([2,27,30,36,40,42,43,49,50,51,53,55,58,71,73,75,77,78]);
+
+    const MEANING = {
+      1:"태초격 · 만물의 시작과 독립적 개척운", 3:"성취격 · 지혜와 인덕으로 뜻을 이루는 길수", 5:"복수격 · 건강·재물·명예가 고루 따르는 대길수",
+      6:"안정격 · 유산·귀인운과 평온한 기반", 7:"독립격 · 강한 의지로 목표를 돌파하는 수", 8:"발전격 · 성실한 노력 끝에 큰 성취",
+      11:"신성격 · 만사형통과 재기·성장의 대길수", 13:"지모격 · 뛰어난 재능과 인기·리더십", 15:"통솔격 · 인덕·재복·가정 화목의 최고 길수",
+      16:"덕망격 · 귀인의 도움과 큰 조직을 이끄는 수", 17:"건창격 · 돌파력과 전문성으로 성공", 18:"발전격 · 권위와 실속을 겸비한 길수",
+      21:"두령격 · 독립심과 명예가 빛나는 리더의 수", 23:"공명격 · 추진력과 명성이 크게 뻗는 대길수", 24:"입신격 · 자수성가와 탄탄한 재물 축적의 길수",
+      25:"안전격 · 명석한 두뇌와 안정적 승승장구", 29:"성공격 · 지략과 재복이 따르는 전문직 길수", 31:"융성격 · 지혜·인덕·재물이 조화로운 대길수",
+      32:"요행격 · 뜻밖의 귀인과 기회가 열리는 길수", 33:"승천격 · 강한 카리스마와 큰 성취", 35:"평화격 · 예술성·온화함·안정된 중말년",
+      37:"인덕격 · 성실함과 신망으로 크게 이루는 수", 38:"문창격 · 학문·예술·전문 분야 성취", 39:"부귀격 · 풍요와 명예가 따르는 길수",
+      41:"덕망격 · 큰 그릇과 탄탄한 실속의 대길수", 45:"순풍격 · 순탄한 성장과 안정적 결실"
+    };
+
+    function evalNum(n) {
+      const m = n > 81 ? ((n - 1) % 80) + 1 : n;
+      if (GOOD.has(m)) return { type:"길수 (吉)", cls:"p-good", text: MEANING[m] || "노력이 결실로 이어지고 귀인의 도움이 따르는 긍정적 길수입니다." };
+      if (MIX.has(m))  return { type:"반길반흉", cls:"p-mix", text: "성취와 기복이 함께 나타나는 수로, 균형 잡힌 선택과 꾸준함이 핵심입니다." };
+      return { type:"주의수 (凶)", cls:"p-bad", text: "변동성이나 우회로가 생기기 쉬운 수리입니다. 성급한 결정보다 탄탄한 준비가 유리합니다." };
+    }
+
+    function calc() {
+      const s1 = parseInt(document.getElementById("s1").value, 10) || 0;
+      const n1 = parseInt(document.getElementById("n1").value, 10) || 0;
+      const n2 = parseInt(document.getElementById("n2").value, 10) || 0;
+      if (s1 < 1 || n1 < 1) return;
+
+      const isSingle = n2 === 0;
+      const items = [
+        { title:"원격 (초년운)", num: isSingle ? n1 : (n1 + n2), formula: isSingle ? "이름 획수" : "이름1 + 이름2" },
+        { title:"형격 (청년운)", num: s1 + n1, formula: "성 + 이름1" },
+        { title:"이격 (중년운)", num: isSingle ? (s1 + n1) : (s1 + n2), formula: isSingle ? "성 + 이름" : "성 + 이름2" },
+        { title:"정격 (말년·총운)", num: s1 + n1 + n2, formula: "전체 합계" }
+      ];
+
+      let goodCnt = 0;
+      document.getElementById("gyeokGrid").innerHTML = items.map(it => {
+        const ev = evalNum(it.num);
+        if (ev.cls === "p-good") goodCnt++;
+        return `<div class="g-card">
+          <div style="font-size:.86rem;color:#b2adc9;">${it.title} <small>(${it.formula})</small></div>
+          <div class="g-num">${it.num}획</div>
+          <span class="pill ${ev.cls}">${ev.type}</span>
+          <p style="font-size:.86rem;margin:.55rem 0 0;color:#dfdcf0;">${ev.text}</p>
+        </div>`;
+      }).join("");
+
+      const msg = goodCnt === 4
+        ? "4격(원·형·이·정)이 모두 길수로 구성된 매우 조화로운 수리 조합입니다!"
+        : goodCnt >= 3
+          ? `4격 중 ${goodCnt}개가 길수로, 전반적인 흐름이 탄탄하고 안정적인 수리입니다.`
+          : `4격 중 ${goodCnt}개가 길수입니다. 수리 외에 한글 발음오행과 사주 보완 오행까지 함께 살펴보세요.`;
+      document.getElementById("summaryBox").innerHTML = `<strong>종합 요약:</strong> ${msg}`;
+      document.getElementById("outWrap").style.display = "block";
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", calc);
+    calc();
+  </script>
+</body>
+</html>

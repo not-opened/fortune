@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 이사 방위 계산기 · 대장군·삼살방·나이별 길방위 확인 | NotOpened 운세</title>
+  <meta name="description" content="2027년 정미년(丁未年) 기준 대장군방(남쪽)·삼살방(서쪽)과 출생연도별 몸진방(구성 방위)을 한 번에 계산하세요. 피해야 할 흉방위와 전통 비방 체크리스트까지 무료 제공합니다." />
+  <link rel="canonical" href="https://notopened.com/fortune/2027-moving-direction-calculator.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 정미년의 대장군방과 삼살방은 어느 방향인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 정미년(未年)은 사오미(巳午未) 해에 해당해 대장군방은 정남쪽(南), 해묘미(亥卯未) 삼합에 따라 삼살방은 정서쪽(西)입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "부득이하게 대장군방이나 삼살방으로 이사해야 할 때는 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "전통 택일 관습에서는 손없는 날(음력 끝자리 9·0일)을 선택하거나, 이사 당일 소금·팥을 문 앞에 뿌리고 밥솥·쌀독을 먼저 들이는 의례로 마음을 정리합니다. 방위 해석은 오락·전통 참고용이므로 실제 주거 조건과 계약을 최우선으로 판단하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#121524; --card:#1b2036; --ink:#f3f4fb; --muted:#a8afd4; --accent:#e8b351; --good:#37c98f; --warn:#f0a83e; --bad:#eb5e5e; --border:#2e3559; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+    header { background:linear-gradient(135deg,#1d2445,#332a63); padding:2.4rem 1.2rem 2rem; text-align:center; border-bottom:1px solid var(--border); }
+    header h1 { margin:0 0 .5rem; font-size:clamp(1.5rem,3.4vw,2.2rem); color:#fff; }
+    header p { margin:0 auto; max-width:690px; color:#d2d6f4; font-size:.96rem; }
+    main { max-width:920px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.45rem; margin-bottom:1.35rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; }
+    label { display:block; font-weight:700; font-size:.9rem; margin-bottom:.35rem; color:#e7e9f8; }
+    select,input { width:100%; padding:.75rem .9rem; border:1px solid #3f4775; border-radius:10px; background:#12162b; color:#fff; font-size:1rem; }
+    .btn { background:var(--accent); color:#181612; border:none; border-radius:10px; padding:.88rem 1.2rem; font-size:1rem; font-weight:800; width:100%; cursor:pointer; margin-top:1rem; }
+    .btn:hover { background:#d49e3c; }
+    .res-box { margin-top:1.2rem; padding:1.25rem; border-radius:12px; background:#13172c; border:1.5px solid var(--border); display:none; }
+    .pill { display:inline-block; padding:.24rem .72rem; border-radius:999px; font-size:.82rem; font-weight:800; margin-bottom:.45rem; }
+    .p-good { background:rgba(55,201,143,.18); color:var(--good); border:1px solid rgba(55,201,143,.45); }
+    .p-warn { background:rgba(240,168,62,.18); color:var(--warn); border:1px solid rgba(240,168,62,.45); }
+    .p-bad { background:rgba(235,94,94,.18); color:var(--bad); border:1px solid rgba(235,94,94,.45); }
+    .compass { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin-top:1rem; text-align:center; }
+    .c-cell { padding:.75rem .4rem; border-radius:10px; background:#14182f; border:1px solid var(--border); font-size:.86rem; }
+    .c-cell.bad { border-color:rgba(235,94,94,.65); background:rgba(235,94,94,.12); }
+    .c-cell.good { border-color:rgba(55,201,143,.55); background:rgba(55,201,143,.1); }
+    .c-cell.center { background:#242b4d; font-weight:800; color:var(--accent); }
+    .aff-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.1rem; }
+    .aff-btn { flex:1 1 200px; text-align:center; text-decoration:none; background:var(--accent); color:#181612; padding:.78rem 1rem; border-radius:10px; font-weight:800; font-size:.92rem; }
+    .aff-btn.sec { background:transparent; color:#fff; border:1.5px solid #6f78b8; }
+    .disclaimer { font-size:.82rem; color:var(--muted); background:#13172c; border-left:3px solid #6f78b8; padding:.8rem 1rem; border-radius:8px; margin-top:1rem; }
+    .seo-guide h2 { font-size:1.3rem; color:var(--accent); margin-top:1.4rem; }
+    .seo-guide h3 { font-size:1.05rem; color:#fff; margin-top:1.1rem; }
+    footer { text-align:center; padding:1.8rem 1rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+    footer a { color:var(--accent); text-decoration:none; margin:0 .5rem; }
+  </style>
+<style id="seo50-faq-style">.seo50-faq-list{margin:8px 0 0}.seo50-faq-list dt{font-weight:750;margin:14px 0 4px;font-size:1rem}.seo50-faq-list dt:first-child{margin-top:2px}.seo50-faq-list dd{margin:0;opacity:.92;line-height:1.7}</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027년 이사 방위 계산기 · 대장군·삼살방·나이별 길방위 확인 | NotOpened 운세">
+<meta property="og:description" content="2027년 정미년(丁未年) 기준 대장군방(남쪽)·삼살방(서쪽)과 출생연도별 몸진방(구성 방위)을 한 번에 계산하세요. 피해야 할 흉방위와 전통 비방 체크리스트까지 무료 제공합니다.">
+<meta property="og:url" content="https://notopened.com/fortune/2027-moving-direction-calculator.html">
+<meta property="og:image" content="https://notopened.com/fortune/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 이사 방위 계산기 · 대장군·삼살방·나이별 길방위 확인 | NotOpened 운세">
+<meta name="twitter:description" content="2027년 정미년(丁未年) 기준 대장군방(남쪽)·삼살방(서쪽)과 출생연도별 몸진방(구성 방위)을 한 번에 계산하세요. 피해야 할 흉방위와 전통 비방 체크리스트까지 무료 제공합니다.">
+<meta name="twitter:image" content="https://notopened.com/fortune/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+</head>
+<body>
+  <header>
+    <h1>2027년 이사 방위 계산기 · 대장군·삼살방 확인</h1>
+    <p>현재 집을 기준으로 이사 갈 집의 방향과 세대주(본인) 출생연도를 입력하면 2027년 정미년 길방위·흉방위를 바로 판정해 드립니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 내 2027년 이사 방위 즉시 판정</h2>
+      <div class="grid">
+        <div>
+          <label for="dir">현재 집 → 이사 갈 집 방향</label>
+          <select id="dir">
+            <option value="N">정북 (北)</option>
+            <option value="NE">동북 (東北)</option>
+            <option value="E" selected>정동 (東)</option>
+            <option value="SE">동남 (東南)</option>
+            <option value="S">정남 (南)</option>
+            <option value="SW">서남 (西南)</option>
+            <option value="W">정서 (西)</option>
+            <option value="NW">서북 (西北)</option>
+          </select>
+        </div>
+        <div>
+          <label for="birthYear">세대주(본인) 출생연도</label>
+          <input type="number" id="birthYear" value="1992" min="1940" max="2010" />
+        </div>
+        <div>
+          <label for="gender">성별 (나이별 구성방위 참고)</label>
+          <select id="gender">
+            <option value="M" selected>남성</option>
+            <option value="F">여성</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" id="calcBtn" type="button">2027년 이사 방위 판정하기</button>
+
+      <div class="res-box" id="resBox"></div>
+
+      <div class="aff-row">
+        <a class="aff-btn" href="/fortune/2027-son-eomneun-nal.html">2027 손없는 날 이사 달력 보기</a>
+        <a class="aff-btn sec" href="/fortune/2027-son-eomneun-nal.html">2027년 손없는 날 달력 함께 보기</a>
+      </div>
+      <div class="disclaimer">※ 본 이사 방위 계산기는 한국 전통 택일·민속 방위론(대장군·삼살방·오행방위)을 바탕으로 제작된 참고·오락용 도구입니다. 실제 이사는 학군·출퇴근·계약 안전성을 최우선으로 결정하세요.</div>
+    </section>
+
+    <section class="card">
+      <h2>2. 2027년 정미년(丁未年) 8방위 요약도</h2>
+      <p style="font-size:.9rem;color:var(--muted);margin-top:0;">현재 거주 중인 집을 중앙에 두고, 지도상 위쪽이 정북(北)일 때의 2027년 기준 방위입니다.</p>
+      <div class="compass">
+        <div class="c-cell good"><strong>서북 (西北)</strong><br>무난 · 길방</div>
+        <div class="c-cell good"><strong>정북 (北)</strong><br>대길 · 추천방위</div>
+        <div class="c-cell good"><strong>동북 (東北)</strong><br>무난 · 안정</div>
+        <div class="c-cell bad"><strong>정서 (西)</strong><br>삼살방 (주의)</div>
+        <div class="c-cell center">현재 집<br>(2027 정미년)</div>
+        <div class="c-cell good"><strong>정동 (東)</strong><br>대길 · 추천방위</div>
+        <div class="c-cell"><strong>서남 (西南)</strong><br>세파 주의</div>
+        <div class="c-cell bad"><strong>정남 (南)</strong><br>대장군방 (주의)</div>
+        <div class="c-cell good"><strong>동남 (東南)</strong><br>무난 · 길방</div>
+      </div>
+    </section>
+
+
+    <article class="card seo-guide">
+      <h2>2027년 정미년 이사 방위(대장군·삼살방) 보는 법 완전 정리</h2>
+      <p>한국 전통 택일에서 이사를 앞두고 가장 먼저 확인하는 두 가지가 바로 <strong>손없는 날(날짜)</strong>과 <strong>대장군·삼살방(방위)</strong>입니다. 방위는 항상 '지금 살고 있는 집'을 중심점으로 삼아 네이버 지도나 카카오맵에서 북쪽을 위로 고정한 뒤, 새로 이사 갈 집이 어느 쪽에 위치하는지 직선 각도로 판정합니다. 같은 아파트 단지 내 동 이동이나 직선거리 500m 이내 초근거리 이동은 전통적으로 방위 영향을 거의 받지 않는다고 봅니다.</p>
+
+      <h3>2027년 정미년(未年) 대장군방과 삼살방 원리</h3>
+      <p><strong>대장군방(大將軍方)</strong>은 3년마다 한 방위에 머무는 흉살로, 사·오·미(巳午未) 해인 2025·2026·<strong>2027년에는 정남쪽(南)</strong>이 대장군방에 해당합니다. <strong>삼살방(三殺方)</strong>은 매년 바뀌는 방위로, 해·묘·미(亥卯未) 목국 삼합의 반대편인 <strong>정서쪽(西)</strong>이 2027년의 삼살방입니다. 따라서 2027년에는 현재 집 기준 정남쪽과 정서쪽을 가급적 피하고, <strong>정동쪽(東)·정북쪽(北)·동남·동북·서북</strong> 방위를 무난한 길방위로 꼽습니다.</p>
+
+      <h3>피할 수 없는 흉방위 이사 시 전통 보완(비방) 체크리스트</h3>
+      <p>직장 발령, 청약 당첨, 전세 만기 등으로 현실적으로 남쪽이나 서쪽으로 이사해야 하는 경우가 훨씬 많습니다. 이럴 때 전통 민속에서는 세 가지 방법으로 마음을 다스립니다. 첫째, <strong>손없는 날(음력 9·10·19·20·29·30일)</strong>을 선택해 날짜의 길운으로 방위를 보완합니다. 둘째, 이사 전날이나 당일 아침 새 집에 <strong>밥솥(쌀을 가득 채운 상태)과 붉은 팥·굵은 소금</strong>을 먼저 들여놓아 액운을 막는 의례를 합니다. 셋째, 실제 생활에서는 새 집 입주 전 보일러·누수·결로·등기부등본 점검을 철저히 하는 것이 어떤 방위보다 확실한 현실적 개운법입니다.</p>
+    </article>
+  
+<section class="card seo50-faq" aria-labelledby="seo50-faq">
+<h2 id="seo50-faq">자주 묻는 질문 (FAQ)</h2>
+<dl class="seo50-faq-list"><dt>2027년 정미년의 대장군방과 삼살방은 어느 방향인가요?</dt><dd>2027년 정미년(未年)은 사오미(巳午未) 해에 해당해 대장군방은 정남쪽(南), 해묘미(亥卯未) 삼합에 따라 삼살방은 정서쪽(西)입니다.</dd><dt>부득이하게 대장군방이나 삼살방으로 이사해야 할 때는 어떻게 하나요?</dt><dd>전통 택일 관습에서는 손없는 날(음력 끝자리 9·0일)을 선택하거나, 이사 당일 소금·팥을 문 앞에 뿌리고 밥솥·쌀독을 먼저 들이는 의례로 마음을 정리합니다. 방위 해석은 오락·전통 참고용이므로 실제 주거 조건과 계약을 최우선으로 판단하세요.</dd></dl>
+</section>
+</main>
+
+  <footer>
+    <a href="/fortune/">NotOpened 운세 홈</a> · <a href="/fortune/2027-son-eomneun-nal.html">2027 손없는 날</a> · <a href="/fortune/2027-tojeongbigyeol.html">2027 토정비결</a>
+  </footer>
+
+  <script>
+    const DIR_INFO = {
+      N:  { name:"정북 (北)", status:"good", label:"추천 길방위", desc:"2027년 정미년의 대장군방(남)·삼살방(서)을 모두 비켜가는 안정적인 길방위입니다." },
+      NE: { name:"동북 (東北)", status:"good", label:"무난한 길방위", desc:"큰 살이 걸리지 않아 이사·확장·개업 모두 무난하게 진행할 수 있는 방위입니다." },
+      E:  { name:"정동 (東)", status:"good", label:"대길 추천방위", desc:"2027년 정미년 삼살방(서)의 정반대편으로 새로운 출발과 활력이 돋보이는 추천 방위입니다." },
+      SE: { name:"동남 (東南)", status:"good", label:"무난한 길방위", desc:"가정의 화목과 대인운에 무난하며 2027년 주요 흉방위를 피합니다." },
+      S:  { name:"정남 (南)", status:"bad",  label:"대장군방 (주의)", desc:"2027년(사오미 3년 주기)의 대장군방입니다. 부득이하게 이사한다면 손없는 날 택일과 입주 전 정리·소금/팥 의례를 병행해 보세요." },
+      SW: { name:"서남 (西南)", status:"warn", label:"보통 · 세파 참고", desc:"정미년 미(未) 방위와 인접해 무리한 인테리어 공사나 급한 계약은 꼼꼼히 확인하는 편이 좋습니다." },
+      W:  { name:"정서 (西)", status:"bad",  label:"삼살방 (주의)", desc:"2027년 정미년의 삼살방에 해당합니다. 이사 날짜를 손없는 날로 맞추고 계약·하자 점검을 평소보다 더 꼼꼼히 챙기세요." },
+      NW: { name:"서북 (西北)", status:"good", label:"무난한 길방위", desc:"2027년 대장군방·삼살방에 해당하지 않는 안정적인 방위입니다." }
+    };
+
+    const ZODIAC = ["원숭이띠","닭띠","개띠","돼지띠","쥐띠","소띠","호랑이띠","토끼띠","용띠","뱀띠","말띠","양띠"];
+
+    function runCalc() {
+      const dKey = document.getElementById("dir").value;
+      const by = parseInt(document.getElementById("birthYear").value, 10) || 1992;
+      const age = 2027 - by + 1;
+      const zodiac = ZODIAC[by % 12];
+      const info = DIR_INFO[dKey];
+
+      // 천살방(띠별 참고)
+      const cheonsalMap = { 0:"서북", 1:"서북", 2:"동북", 3:"동북", 4:"서남", 5:"서남", 6:"동남", 7:"동남", 8:"서북", 9:"동북", 10:"서남", 11:"동남" };
+      const cDir = cheonsalMap[by % 12];
+
+      const pillCls = info.status === "good" ? "p-good" : (info.status === "bad" ? "p-bad" : "p-warn");
+      const box = document.getElementById("resBox");
+      box.innerHTML = `
+        <span class="pill ${pillCls}">${info.label}</span>
+        <h3 style="margin:.2rem 0 .45rem;">${info.name} 방향 이사 판정 (${by}년생 · ${zodiac} · 2027년 ${age}세)</h3>
+        <p style="margin:0 0 .65rem;color:#dce0f7;">${info.desc}</p>
+        <p style="margin:0;font-size:.88rem;color:var(--accent);">띠별 참고(천살방): ${zodiac}는 전통적으로 <strong>${cDir}</strong> 방위를 조심하는 편이니, 이사 날짜는 <a href="/fortune/2027-son-eomneun-nal.html" style="color:#fff;">2027 손없는 날</a>과 함께 조합해 보세요.</p>
+      `;
+      box.style.display = "block";
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", runCalc);
+    runCalc();
+  </script>
+</body>
+</html>

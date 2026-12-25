@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>음력 양력 변환기 · 윤달 계산기 (1900~2050 무료 변환) | notopened.com</title>
+  <meta name="description" content="생일·제사·명절 날짜를 1초 만에 바꾸는 무료 양력↔음력 변환기. 윤달 여부 자동 판별과 2027년 정미년 설날·추석·손없는날 기준까지 한눈에 확인하세요." />
+  <link rel="canonical" href="https://notopened.com/fortune/lunar-solar-converter.html" />
+  <style>
+    :root { --bg:#faf8f5; --card:#ffffff; --ink:#1f242d; --muted:#5c6473; --accent:#0f766e; --border:#e5e0d8; --radius:14px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    header { background:#18181b; color:#fff; padding:14px 20px; }
+    .nav { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .nav a { color:#e4e4e7; text-decoration:none; font-size:14px; font-weight:600; }
+    .nav .brand { color:#fbbf24; font-size:16px; }
+    .nav-links { display:flex; gap:14px; flex-wrap:wrap; }
+    main { max-width:920px; margin:0 auto; padding:28px 18px 64px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px 22px; margin-bottom:20px; }
+    h1 { margin:0 0 8px; font-size:clamp(23px,4vw,30px); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:14px; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fcfbfa; }
+    label { display:block; font-size:13px; font-weight:700; margin:8px 0 4px; color:#374151; }
+    input, select { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:15px; background:#fff; }
+    .btn { margin-top:12px; width:100%; padding:11px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+    .res { margin-top:12px; padding:12px; border-radius:8px; background:#f0fdfa; border:1px solid #99f6e4; font-size:15px; font-weight:700; color:#115e59; }
+    footer { text-align:center; padding:24px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
+  </style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="음력 양력 변환기 · 윤달 계산기 (1900~2050 무료 변환) | notopened.com">
+<meta property="og:description" content="생일·제사·명절 날짜를 1초 만에 바꾸는 무료 양력↔음력 변환기. 윤달 여부 자동 판별과 2027년 정미년 설날·추석·손없는날 기준까지 한눈에 확인하세요.">
+<meta property="og:url" content="https://notopened.com/fortune/lunar-solar-converter.html">
+<meta property="og:image" content="https://notopened.com/fortune/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="음력 양력 변환기 · 윤달 계산기 (1900~2050 무료 변환) | notopened.com">
+<meta name="twitter:description" content="생일·제사·명절 날짜를 1초 만에 바꾸는 무료 양력↔음력 변환기. 윤달 여부 자동 판별과 2027년 정미년 설날·추석·손없는날 기준까지 한눈에 확인하세요.">
+<meta name="twitter:image" content="https://notopened.com/fortune/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="https://notopened.com/" class="brand">notopened.com</a>
+      <div class="nav-links">
+        <a href="/fortune/2027-son-eomneun-nal.html">2027 손없는날</a>
+        <a href="/fortune/2027-24-jeolgi.html">2027 24절기</a>
+        <a href="/fortune/manse-saju-calculator.html">무료 만세력</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>음력 ↔ 양력 변환기 · 윤달 자동 계산기</h1>
+      <p style="margin:0;color:#5c6473;font-size:15px;">부모님 음력 생신, 제사, 명절 날짜를 양력으로 바꾸거나 양력 날짜의 음력·윤달 여부를 즉시 확인하세요.</p>
+      <div class="grid">
+        <div class="panel">
+          <h2 style="margin:0 0 6px;font-size:17px;">양력 → 음력 변환</h2>
+          <label for="solarInput">양력 날짜 선택</label>
+          <input type="date" id="solarInput" value="2027-02-07" min="1901-01-01" max="2050-12-31" />
+          <button id="toLunarBtn" class="btn">음력으로 변환</button>
+          <div id="lunarOut" class="res">결과가 여기에 표시됩니다.</div>
+        </div>
+        <div class="panel">
+          <h2 style="margin:0 0 6px;font-size:17px;">음력 → 양력 변환</h2>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;">
+            <div><label for="lYear">음력 연</label><input type="number" id="lYear" value="2027" min="1901" max="2049" /></div>
+            <div><label for="lMonth">음력 월</label><input type="number" id="lMonth" value="8" min="1" max="12" /></div>
+            <div><label for="lDay">음력 일</label><input type="number" id="lDay" value="15" min="1" max="30" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:600;"><input type="checkbox" id="isLeap" style="width:auto;" /> 윤달(閏月)인 경우 체크</label>
+          <button id="toSolarBtn" class="btn">양력으로 변환</button>
+          <div id="solarOut" class="res">결과가 여기에 표시됩니다.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <article class="card">
+      <h2 style="margin-top:0;font-size:20px;">2027년 정미년 주요 음력 명절과 윤달 안내</h2>
+      <p><strong>2027년 설날(음력 1월 1일)</strong>은 양력 <strong>2027년 2월 7일(일요일)</strong>이며, <strong>추석(음력 8월 15일)</strong>은 양력 <strong>2027년 9월 15일(수요일)</strong>입니다. 2027년은 윤달이 없는 평년(음력 12개월)으로, 다음 윤달은 2028년(무신년) 음력 5월 윤달입니다.</p>
+      <p><strong>윤달(閏月)은 왜 생길까요?</strong> 달이 지구를 한 바퀴 도는 삭망월은 약 29.53일이므로 음력 12개월은 약 354일이 되어 양력(365.24일)보다 매년 약 11일씩 짧아집니다. 계절과 달력이 어긋나는 것을 막기 위해 19년에 7번꼴로 한 달을 덧붙이는데, 이를 윤달이라 부릅니다. 전통적으로 윤달에는 '귀신이 눈을 감는 달'이라 여겨 수의를 준비하거나 이사·수리를 하는 풍습이 전해집니다.</p>
+    </article>
+  </main>
+
+  <footer>© 2026-2027 notopened.com · 무료 양력·음력 변환기</footer>
+
+  <script>
+    const fmt = new Intl.DateTimeFormat("en-u-ca-chinese", { year:"numeric", month:"numeric", day:"numeric", timeZone:"Asia/Seoul" });
+    function solarToLunarParts(dateObj) {
+      const parts = fmt.formatToParts(dateObj);
+      let mStr = "", d = 0, relYear = 0;
+      parts.forEach(p => {
+        if (p.type === "month") mStr = p.value;
+        if (p.type === "day") d = parseInt(p.value, 10);
+        if (p.type === "relatedYear") relYear = parseInt(p.value, 10);
+      });
+      const isLeap = mStr.includes("bis");
+      const m = parseInt(mStr.replace("bis", ""), 10);
+      return { year: relYear, month: m, day: d, isLeap };
+    }
+
+    function runToLunar() {
+      const val = document.getElementById("solarInput").value;
+      if (!val) return;
+      const dt = new Date(val + "T12:00:00+09:00");
+      const res = solarToLunarParts(dt);
+      const wk = ["일","월","화","수","목","금","토"][dt.getDay()];
+      document.getElementById("lunarOut").textContent = `음력 ${res.year}년 ${res.isLeap ? "윤" : ""}${res.month}월 ${res.day}일 (${wk}요일)`;
+    }
+
+    function runToSolar() {
+      const ty = parseInt(document.getElementById("lYear").value, 10);
+      const tm = parseInt(document.getElementById("lMonth").value, 10);
+      const td = parseInt(document.getElementById("lDay").value, 10);
+      const tLeap = document.getElementById("isLeap").checked;
+      // Search from Jan 1 of ty to Mar 1 of ty+1
+      let found = null;
+      const start = new Date(Date.UTC(ty, 0, 1, 3, 0, 0));
+      for (let i = 0; i < 425; i++) {
+        const cur = new Date(start.getTime() + i * 86400000);
+        const lp = solarToLunarParts(cur);
+        if (lp.year === ty && lp.month === tm && lp.day === td && lp.isLeap === tLeap) {
+          found = cur;
+          break;
+        }
+      }
+      const out = document.getElementById("solarOut");
+      if (found) {
+        const y = found.getUTCFullYear();
+        const m = String(found.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(found.getUTCDate()).padStart(2, "0");
+        const wk = ["일","월","화","수","목","금","토"][found.getUTCDay()];
+        out.textContent = `양력 ${y}년 ${parseInt(m,10)}월 ${parseInt(d,10)}일 (${wk}요일)`;
+      } else {
+        out.textContent = "해당 연도에 일치하는 음력 날짜(또는 윤달)가 없습니다.";
+      }
+    }
+
+    document.getElementById("toLunarBtn").addEventListener("click", runToLunar);
+    document.getElementById("toSolarBtn").addEventListener("click", runToSolar);
+    runToLunar();
+    runToSolar();
+  </script>
+</body>
+</html>
