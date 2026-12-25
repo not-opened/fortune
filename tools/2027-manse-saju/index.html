@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 정미년 간이 만세력 · 사주 8글자 오행 분석기 | NotOpened 운세</title>
+  <meta name="description" content="양력 생년월일시로 년주·월주·일주·시주 사주팔자 8글자와 목화토금수 오행 분포를 자동 계산하고 2027 정미년 일간 조화 리포트 PNG까지 저장하세요.">
+  <link rel="canonical" href="https://notopened.com/fortune/tools/2027-manse-saju/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="2027 정미년 간이 만세력 · 사주 8글자 오행 분석기">
+  <meta property="og:description" content="사주팔자 8글자 자동 산출, 오행 밸런스 차트 &amp; 2027 정미년 일간 조화 무료 분석.">
+  <meta property="og:url" content="https://notopened.com/fortune/tools/2027-manse-saju/">
+  <meta property="og:image" content="https://notopened.com/fortune/og/og-2027-manse-saju.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 정미년 간이 만세력 · 사주 8글자 오행 분석기">
+  <meta name="twitter:description" content="사주팔자 8글자 자동 산출, 오행 밸런스 차트 &amp; 2027 정미년 일간 조화 무료 분석.">
+  <meta name="twitter:image" content="https://notopened.com/fortune/og/og-2027-manse-saju.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/fortune when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 정미년 간이 만세력 · 사주 8글자 오행 분석기", "headline": "년·월·일·시주 8글자 자동 산출 · 목화토금수 오행 차트 · 2027 정미년 일간 조화 분석", "description": "양력 생년월일시로 년주·월주·일주·시주 사주팔자 8글자와 오행(목화토금수) 비율을 즉시 계산하고 2027 정미년 운세 흐름과 1080×1350 PNG 카드를 제공하는 무료 만세력 웹앱입니다.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/fortune/tools/2027-manse-saju/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/fortune/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "간이 만세력 사주 8글자는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력한 양력 생년월일시를 기준으로 입춘 기준 년주, 절기 근사 월주, 정확한 60갑자 기준일(2027-02-07 정사일) 역산 일주, 그리고 시두법(오자둔법)을 적용한 시주까지 사주팔자 8글자를 브라우저에서 즉시 계산합니다."}}, {"@type": "Question", "name": "2027년 정미년(丁未年)의 기운은 내 일간과 어떻게 작용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년은 천간 정화(丁火)와 지지 미토(未土)가 결합된 붉은 양의 해로, 사용자의 일간(일주 천간) 오행과의 상생·비화·상극 관계를 바탕으로 2027년 핵심 전략을 안내합니다."}}, {"@type": "Question", "name": "태어난 시간을 모를 때도 이용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '시간 모름(삼주 6글자 분석)' 옵션을 선택하면 년·월·일주 6글자 기준으로 오행 분포와 2027년 흐름을 깔끔하게 분석해 드립니다."}}, {"@type": "Question", "name": "PNG 결과 카드에 생년월일이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 개인정보 보호를 위해 1080×1350 PNG 카드에는 생년월일을 표기하지 않고 사주 8글자·일간·오행 비율과 2027년 키워드만 담아 저장합니다."}}]}</script>
+  <style>
+    :root { --bg:#faf7f2; --surface:#fff; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; --accent:#b91c1c; --gold:#d97706; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:12px; font-size:0.88rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fffdf9; margin:14px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+    label { display:block; font-size:0.84rem; font-weight:700; margin-bottom:4px; }
+    input, select { width:100%; padding:10px; border:1px solid #d6d3d1; border-radius:8px; font-size:0.95rem; background:#fff; }
+    .btn-primary { padding:11px 20px; border:none; border-radius:9px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; font-size:0.94rem; }
+    .btn-gold { padding:10px 16px; border:none; border-radius:9px; background:var(--gold); color:#fff; font-weight:700; cursor:pointer; font-size:0.9rem; }
+    .pillars { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:16px 0; }
+    .p-card { background:linear-gradient(180deg,#2a0a0a 0%,#5c1414 100%); color:#fff; border-radius:12px; padding:14px 8px; text-align:center; }
+    .p-card small { display:block; color:#fecaca; font-size:0.78rem; margin-bottom:6px; }
+    .p-char { font-size:1.7rem; font-weight:800; letter-spacing:2px; color:#fcd34d; }
+    .p-sub { font-size:0.8rem; color:#fde68a; margin-top:4px; }
+    .el-bar-row { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.9rem; }
+    .el-track { flex:1; height:14px; background:#f5f5f4; border-radius:999px; overflow:hidden; }
+    .el-fill { height:100%; border-radius:999px; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#44403c; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  </style>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "fortune", "item": "https://notopened.com/fortune/"}, {"@type": "ListItem", "position": 3, "name": "tools", "item": "https://notopened.com/fortune/tools/"}, {"@type": "ListItem", "position": 4, "name": "2027 정미년 간이 만세력 · 사주 8글자 오행 분석기 | NotOpened 운세", "item": "https://notopened.com/fortune/tools/2027-manse-saju/"}]}
+</script>
+
+<style id="v5-print-style">
+@media print {
+  nav, .topbar, .nav-links, .controls, .move-btns, .cta-box, button { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .card, .item-card, .hub-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+  a { color: #000000 !important; text-decoration: underline !important; }
+}
+</style>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/fortune/hub/">NotOpened 운세</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/fortune/hub/">운세 허브</a>
+        <a href="/fortune/2027-jeongmi-analyzer/">정미년 운세</a>
+        <a href="/fortune/tools/2027-manse-saju/">만세력 사주</a>
+        <a href="/fortune/tools/2027-zodiac-monthly/">12띠 월간</a>
+        <a href="/fortune/tools/2027-auspicious-dates/">길일 달력</a>
+        <a href="/fortune/tools/2027-zodiac-compatibility/">띠·오행 궁합</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>2027 정미년 간이 만세력 · 사주 8글자 오행 분석기</h1>
+      <div class="meta-row">년주·월주·일주·시주 8글자 자동 계산 · 목화토금수 오행 분포 · 2027 정미(丁未) 조화 &amp; PNG 저장</div>
+      <div class="panel">
+        <div class="grid-4">
+          <div><label for="s-y">출생 연도 (양력)</label><input type="number" id="s-y" value="1992" min="1930" max="2026"></div>
+          <div><label for="s-m">월</label><input type="number" id="s-m" value="5" min="1" max="12"></div>
+          <div><label for="s-d">일</label><input type="number" id="s-d" value="15" min="1" max="31"></div>
+          <div><label for="s-h">출생 시진</label>
+            <select id="s-h">
+              <option value="-1">시간 모름 (삼주 6글자)</option>
+              <option value="0">자시 (23:30~01:29)</option><option value="1">축시 (01:30~03:29)</option>
+              <option value="2">인시 (03:30~05:29)</option><option value="3">묘시 (05:30~07:29)</option>
+              <option value="4">진시 (07:30~09:29)</option><option value="5" selected>사시 (09:30~11:29)</option>
+              <option value="6">오시 (11:30~13:29)</option><option value="7">미시 (13:30~15:29)</option>
+              <option value="8">신시 (15:30~17:29)</option><option value="9">유시 (17:30~19:29)</option>
+              <option value="10">술시 (19:30~21:29)</option><option value="11">해시 (21:30~23:29)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" class="btn-primary" onclick="calcSaju()">사주 8글자 &amp; 2027 분석하기 &rarr;</button>
+          <span style="font-size:0.83rem;color:#57534e;">※ 서버 전송 없이 브라우저에서만 계산되며 PNG에 생년월일은 표기되지 않습니다.</span>
+        </div>
+      </div>
+      <div id="saju-out"></div>
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>간이 만세력 사주 8글자는 어떻게 계산되나요?</dt>
+      <dd>입력한 양력 생년월일시를 기준으로 입춘 기준 년주, 절기 근사 월주, 정확한 60갑자 기준일(2027-02-07 정사일) 역산 일주, 그리고 시두법(오자둔법)을 적용한 시주까지 사주팔자 8글자를 브라우저에서 즉시 계산합니다.</dd>
+      <dt>2027년 정미년(丁未年)의 기운은 내 일간과 어떻게 작용하나요?</dt>
+      <dd>2027년은 천간 정화(丁火)와 지지 미토(未土)가 결합된 붉은 양의 해로, 사용자의 일간(일주 천간) 오행과의 상생·비화·상극 관계를 바탕으로 2027년 핵심 전략을 안내합니다.</dd>
+      <dt>태어난 시간을 모를 때도 이용할 수 있나요?</dt>
+      <dd>네. '시간 모름(삼주 6글자 분석)' 옵션을 선택하면 년·월·일주 6글자 기준으로 오행 분포와 2027년 흐름을 깔끔하게 분석해 드립니다.</dd>
+      <dt>PNG 결과 카드에 생년월일이 저장되나요?</dt>
+      <dd>아니요. 개인정보 보호를 위해 1080×1350 PNG 카드에는 생년월일을 표기하지 않고 사주 8글자·일간·오행 비율과 2027년 키워드만 담아 저장합니다.</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 운세.</span>
+    <div><a href="/fortune/hub/">운세 허브</a> &middot; <a href="/fortune/tools/2027-zodiac-monthly/">12띠 월간 운세</a> &middot; <a href="/fortune/tools/2027-auspicious-dates/">2027 길일 달력</a></div>
+  </footer>
+<script>
+const STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
+const STEMS_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const STEM_EL = ["목","목","화","화","토","토","금","금","수","수"];
+const BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+const BRANCHES_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const BRANCH_EL = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+const EL_COL = { 목:"#16a34a", 화:"#dc2626", 토:"#d97706", 금:"#64748b", 수:"#2563eb" };
+const ANCHOR_DN = Math.floor(Date.UTC(2027, 1, 7) / 86400000); // 2027-02-07 = 정사(53)
+let lastRes = null;
+
+function calcSaju() {
+  const y = Math.max(1930, Math.min(2026, Number(document.getElementById("s-y").value)||1992));
+  const m = Math.max(1, Math.min(12, Number(document.getElementById("s-m").value)||5));
+  const d = Math.max(1, Math.min(31, Number(document.getElementById("s-d").value)||15));
+  const hIdx = Number(document.getElementById("s-h").value);
+
+  // Year pillar (Ipchun Feb 4 approx)
+  const effY = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  const yS = ((effY - 4) % 10 + 10) % 10;
+  const yB = ((effY - 4) % 12 + 12) % 12;
+
+  // Month pillar (Solar term approx start ~5th of each month)
+  const termDay = [6,4,6,5,6,6,7,8,8,8,7,7][m - 1];
+  const solarM = d >= termDay ? m : (m === 1 ? 12 : m - 1);
+  // In month: Feb(2)=인(2), Mar(3)=묘(3)... Jan(1)=축(1)
+  const mB = solarM % 12;
+  const mOffset = (solarM + 10) % 12; // Feb->0 (인월)
+  const mS = ((yS % 5) * 2 + 2 + mOffset) % 10;
+
+  // Day pillar (Exact 60-ganzi from 2027-02-07 = 53 정사)
+  const dn = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  const dGZ = ((53 + (dn - ANCHOR_DN)) % 60 + 60) % 60;
+  const dS = dGZ % 10, dB = dGZ % 12;
+
+  // Hour pillar (Five Rats rule / 오자둔법)
+  let hS = -1, hB = -1;
+  if (hIdx >= 0) {
+    hB = hIdx;
+    hS = ((dS % 5) * 2 + hIdx) % 10;
+  }
+
+  const counts = { 목:0, 화:0, 토:0, 금:0, 수:0 };
+  const pillars = [
+    { lbl:"시주 (時柱)", s:hS, b:hB },
+    { lbl:"일주 (日柱·본인)", s:dS, b:dB },
+    { lbl:"월주 (月柱)", s:mS, b:mB },
+    { lbl:"년주 (年柱)", s:yS, b:yB }
+  ];
+  let totalChars = 0;
+  pillars.forEach(p => {
+    if (p.s >= 0) { counts[STEM_EL[p.s]]++; counts[BRANCH_EL[p.b]]++; totalChars += 2; }
+  });
+
+  const dayEl = STEM_EL[dS];
+  const adv2027 = {
+    목: "2027년 정미(火·土)는 목(木) 일간에게 식상·재성 흐름을 열어 주어 아이디어 실현과 수익화에 매우 유리한 해입니다.",
+    화: "정미년의 화·토 기운이 화(火) 일간과 만나 추진력과 표현력이 극대화됩니다. 과속보다 내실 있는 파트너십이 핵심입니다.",
+    토: "정화(丁火)가 토(土) 일간을 생조하는 인성·비겁의 해입니다. 학업·자격·문서운과 기반 확장에 강한 탄력이 붙습니다.",
+    금: "정미년의 화 기운이 금(金) 일간을 단련하는 관성·인성 흐름입니다. 승진·책임 확대와 함께 체계적 건강 관리가 중요합니다.",
+    수: "정미년의 화·토 기운이 수(水) 일간에게 재성·관성으로 작용해 성과와 사회적 입지가 뚜렷해지는 도전과 성취의 해입니다."
+  }[dayEl];
+
+  lastRes = { pillars, counts, totalChars, dayMaster: STEMS[dS] + "(" + STEMS_H[dS] + "·" + dayEl + ")", adv2027 };
+
+  document.getElementById("saju-out").innerHTML = `
+    <div class="pillars">
+      ${pillars.map(p => `<div class="p-card"><small>${p.lbl}</small><div class="p-char">${p.s>=0 ? STEMS_H[p.s]+BRANCHES_H[p.b] : "미상"}</div><div class="p-sub">${p.s>=0 ? STEMS[p.s]+BRANCHES[p.b]+" ("+STEM_EL[p.s]+"/"+BRANCH_EL[p.b]+")" : "삼주 분석"}</div></div>`).join("")}
+    </div>
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:8px;">내 오행 분포 (총 ${totalChars}글자 · 일간: ${lastRes.dayMaster})</div>
+      ${Object.keys(counts).map(el => {
+        const pct = Math.round((counts[el]/totalChars)*100);
+        return `<div class="el-bar-row"><span style="width:48px;font-weight:700;">${el}</span><div class="el-track"><div class="el-fill" style="width:${pct}%;background:${EL_COL[el]}"></div></div><span style="width:62px;text-align:right;font-weight:700;">${counts[el]}개 (${pct}%)</span></div>`;
+      }).join("")}
+      <div style="margin-top:14px;padding:12px 14px;background:#fef2f2;border-left:4px solid #b91c1c;border-radius:0 8px 8px 0;font-size:0.93rem;">
+        <strong>2027 정미년(丁未年) 일간 조화 핵심:</strong> ${adv2027}
+      </div>
+      <div style="margin-top:14px;"><button type="button" class="btn-gold" onclick="savePNG()">1080&times;1350 사주 오행 카드 PNG 저장</button></div>
+    </div>
+  `;
+}
+
+function savePNG() {
+  if (!lastRes) return;
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#2a0a0a"); g.addColorStop(1,"#7f1d1d");
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 36px sans-serif";
+  ctx.fillText("NotOpened FORTUNE · 2027 만세력", 72, 120);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 60px sans-serif";
+  ctx.fillText("사주 오행 & 2027 정미년 리포트", 72, 215);
+  ctx.fillStyle = "#fde68a"; ctx.font = "bold 40px sans-serif";
+  ctx.fillText("나의 일간: " + lastRes.dayMaster, 72, 300);
+  const pStr = lastRes.pillars.map(p => p.s>=0 ? STEMS_H[p.s]+BRANCHES_H[p.b] : "--").join("  |  ");
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 52px sans-serif";
+  ctx.fillText(pStr, 72, 410);
+  let y = 520;
+  for (const [el, cnt] of Object.entries(lastRes.counts)) {
+    ctx.fillStyle = "#fef3c7"; ctx.font = "bold 34px sans-serif";
+    ctx.fillText(el + " : " + cnt + "개 (" + Math.round(cnt/lastRes.totalChars*100) + "%)", 72, y);
+    y += 66;
+  }
+  ctx.fillStyle = "#fecaca"; ctx.font = "28px sans-serif";
+  ctx.fillText("※ 생년월일 개인정보 미표기 · notopened.com/fortune", 72, 1230);
+  const a = document.createElement("a");
+  a.download = "2027-manse-saju-report.png"; a.href = cv.toDataURL("image/png"); a.click();
+}
+calcSaju();
+</script>
+</body>
+</html>
