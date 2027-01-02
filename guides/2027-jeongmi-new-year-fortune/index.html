@@ -86,7 +86,20 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
   a { color: #000 !important; text-decoration: underline !important; }
   table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
 }
-  </style>
+  
+/* 2027-01-03 resp-table (360px 대응) */
+.table-wrap table.resp-table { min-width: 0; }
+@media (max-width: 640px) {
+  table.resp-table { display: block; width: 100%; min-width: 0; border-collapse: separate; font-size: 0.9rem; }
+  table.resp-table caption { display: block; width: 100%; }
+  table.resp-table thead { display: none; }
+  table.resp-table tbody { display: block; }
+  table.resp-table tr { display: block; border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: var(--surface); }
+  table.resp-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--border); padding: 8px 0; }
+  table.resp-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+}
+</style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "운세", "item": "https://notopened.com/fortune/"}, {"@type": "ListItem", "position": 3, "name": "2027년 정미년(丁未年) 신년운세·12띠별 총운 완벽 가이드", "item": "https://notopened.com/fortune/guides/2027-jeongmi-new-year-fortune/"}]}</script>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -138,7 +151,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
       <h2 id="zodiac-12">2027년 12띠별 총운 핵심 요약표</h2>
       <p>띠별 운세는 태어난 해의 지지(年支)와 2027년 미토(未土)의 합(合)·충(沖)·형(刑) 관계를 바탕으로 큰 흐름을 봅니다. 개인의 정확한 길흉은 태어난 월·일·시까지 포함한 사주 전체에서 판단해야 하므로, 아래 표는 한 해의 방향키로 참고해 주세요.</p>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>띠</th>
@@ -148,64 +161,64 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td>쥐띠 (子)</td>
-              <td>속도 조절 · 오해 주의</td>
-              <td>자미 원진(怨嗔) 흐름으로 가까운 사람과 소통 오해가 생기기 쉽습니다. 계약·협업은 문서로 남기고 감정적 대응을 피하세요.</td>
+              <td data-label="띠">쥐띠 (子)</td>
+              <td data-label="2027년 핵심 키워드">속도 조절 · 오해 주의</td>
+              <td data-label="운세 흐름 및 조언">자미 원진(怨嗔) 흐름으로 가까운 사람과 소통 오해가 생기기 쉽습니다. 계약·협업은 문서로 남기고 감정적 대응을 피하세요.</td>
             </tr>
             <tr>
-              <td>소띠 (丑)</td>
-              <td>변화수 · 축미충 주의</td>
-              <td>축미충(丑未沖)으로 이동·이직·환경 변화가 잦을 수 있습니다. 무리한 투자보다 기존 기반 점검과 건강 관리가 우선입니다.</td>
+              <td data-label="띠">소띠 (丑)</td>
+              <td data-label="2027년 핵심 키워드">변화수 · 축미충 주의</td>
+              <td data-label="운세 흐름 및 조언">축미충(丑未沖)으로 이동·이직·환경 변화가 잦을 수 있습니다. 무리한 투자보다 기존 기반 점검과 건강 관리가 우선입니다.</td>
             </tr>
             <tr>
-              <td>범띠 (寅)</td>
-              <td>실속 축적 · 커리어 확장</td>
-              <td>역동적인 에너지가 안정적 성과로 이어지는 해입니다. 새로운 직책이나 프로젝트에서 주도권을 잡기 좋습니다.</td>
+              <td data-label="띠">범띠 (寅)</td>
+              <td data-label="2027년 핵심 키워드">실속 축적 · 커리어 확장</td>
+              <td data-label="운세 흐름 및 조언">역동적인 에너지가 안정적 성과로 이어지는 해입니다. 새로운 직책이나 프로젝트에서 주도권을 잡기 좋습니다.</td>
             </tr>
             <tr>
-              <td>토끼띠 (卯)</td>
-              <td>귀인운 · 삼합(해묘미) · 날삼재 마무리</td>
-              <td>미토와 해묘미(亥卯未) 삼합을 이루어 인복과 협업운이 강합니다. 날삼재의 마지막 해이니 팀워크로 성과를 내되 계약 조건과 지출은 한 번 더 확인하세요.</td>
+              <td data-label="띠">토끼띠 (卯)</td>
+              <td data-label="2027년 핵심 키워드">귀인운 · 삼합(해묘미) · 날삼재 마무리</td>
+              <td data-label="운세 흐름 및 조언">미토와 해묘미(亥卯未) 삼합을 이루어 인복과 협업운이 강합니다. 날삼재의 마지막 해이니 팀워크로 성과를 내되 계약 조건과 지출은 한 번 더 확인하세요.</td>
             </tr>
             <tr>
-              <td>용띠 (辰)</td>
-              <td>내실 강화 · 균형 감각</td>
-              <td>같은 토(土) 기운이 만나 기반이 단단해지지만 고집이 세질 수 있습니다. 주변 조언을 수용하면 재물 흐름이 매끄러워집니다.</td>
+              <td data-label="띠">용띠 (辰)</td>
+              <td data-label="2027년 핵심 키워드">내실 강화 · 균형 감각</td>
+              <td data-label="운세 흐름 및 조언">같은 토(土) 기운이 만나 기반이 단단해지지만 고집이 세질 수 있습니다. 주변 조언을 수용하면 재물 흐름이 매끄러워집니다.</td>
             </tr>
             <tr>
-              <td>뱀띠 (巳)</td>
-              <td>방합(사오미) · 후반 반등</td>
-              <td>미토와 사오미(巳午未) 방합을 이루어 추진력이 살아나는 해입니다. 상반기는 기반을 다지고, 하반기부터 새 계획을 실행하면 좋습니다.</td>
+              <td data-label="띠">뱀띠 (巳)</td>
+              <td data-label="2027년 핵심 키워드">방합(사오미) · 후반 반등</td>
+              <td data-label="운세 흐름 및 조언">미토와 사오미(巳午未) 방합을 이루어 추진력이 살아나는 해입니다. 상반기는 기반을 다지고, 하반기부터 새 계획을 실행하면 좋습니다.</td>
             </tr>
             <tr>
-              <td>말띠 (午)</td>
-              <td>육합(오미합) · 결실과 인기</td>
-              <td>오미(午未) 육합으로 대인운과 성취운이 매우 좋습니다. 2026년에 벌여둔 일들이 실질적인 수익과 평판으로 돌아옵니다.</td>
+              <td data-label="띠">말띠 (午)</td>
+              <td data-label="2027년 핵심 키워드">육합(오미합) · 결실과 인기</td>
+              <td data-label="운세 흐름 및 조언">오미(午未) 육합으로 대인운과 성취운이 매우 좋습니다. 2026년에 벌여둔 일들이 실질적인 수익과 평판으로 돌아옵니다.</td>
             </tr>
             <tr>
-              <td>양띠 (未)</td>
-              <td>본명년 · 날삼재 마무리</td>
-              <td>자신의 해(태세)를 맞아 책임과 주목도가 동시에 커집니다. 날삼재의 마지막 해이므로 과욕만 경계하면 인생의 중요한 전환점을 만들 수 있습니다.</td>
+              <td data-label="띠">양띠 (未)</td>
+              <td data-label="2027년 핵심 키워드">본명년 · 날삼재 마무리</td>
+              <td data-label="운세 흐름 및 조언">자신의 해(태세)를 맞아 책임과 주목도가 동시에 커집니다. 날삼재의 마지막 해이므로 과욕만 경계하면 인생의 중요한 전환점을 만들 수 있습니다.</td>
             </tr>
             <tr>
-              <td>원숭이띠 (申)</td>
-              <td>안정 성장 · 실무 집중</td>
-              <td>토생금(土生金)의 생조를 받아 실력이 인정받고 자격·승진·학습운이 좋습니다. 단기 성과보다 장기 포트폴리오에 집중하세요.</td>
+              <td data-label="띠">원숭이띠 (申)</td>
+              <td data-label="2027년 핵심 키워드">안정 성장 · 실무 집중</td>
+              <td data-label="운세 흐름 및 조언">토생금(土生金)의 생조를 받아 실력이 인정받고 자격·승진·학습운이 좋습니다. 단기 성과보다 장기 포트폴리오에 집중하세요.</td>
             </tr>
             <tr>
-              <td>닭띠 (酉)</td>
-              <td>토생금 생조 · 재정 점검</td>
-              <td>미토가 유금(酉金)을 생하는 토생금 흐름이 받쳐 실속을 챙길 여지가 큽니다. 지출 구조를 점검하고 불필요한 모임을 줄이세요.</td>
+              <td data-label="띠">닭띠 (酉)</td>
+              <td data-label="2027년 핵심 키워드">토생금 생조 · 재정 점검</td>
+              <td data-label="운세 흐름 및 조언">미토가 유금(酉金)을 생하는 토생금 흐름이 받쳐 실속을 챙길 여지가 큽니다. 지출 구조를 점검하고 불필요한 모임을 줄이세요.</td>
             </tr>
             <tr>
-              <td>개띠 (戌)</td>
-              <td>협상력 · 체력 안배</td>
-              <td>술미형(戌未刑) 기운으로 자존심 다툼이나 과로가 생기기 쉽습니다. 업무 경계를 분명히 하고 휴식 루틴을 지키면 무난합니다.</td>
+              <td data-label="띠">개띠 (戌)</td>
+              <td data-label="2027년 핵심 키워드">협상력 · 체력 안배</td>
+              <td data-label="운세 흐름 및 조언">술미형(戌未刑) 기운으로 자존심 다툼이나 과로가 생기기 쉽습니다. 업무 경계를 분명히 하고 휴식 루틴을 지키면 무난합니다.</td>
             </tr>
             <tr>
-              <td>돼지띠 (亥)</td>
-              <td>삼합(해묘미) · 날삼재 마무리</td>
-              <td>토끼·양과 삼합을 이루어 문서운, 승진운, 창작·사업 확장에 유리합니다. 날삼재의 마지막 해이니 미뤄둔 계획을 정리해 착수해 보세요.</td>
+              <td data-label="띠">돼지띠 (亥)</td>
+              <td data-label="2027년 핵심 키워드">삼합(해묘미) · 날삼재 마무리</td>
+              <td data-label="운세 흐름 및 조언">토끼·양과 삼합을 이루어 문서운, 승진운, 창작·사업 확장에 유리합니다. 날삼재의 마지막 해이니 미뤄둔 계획을 정리해 착수해 보세요.</td>
             </tr>
           </tbody>
         </table>

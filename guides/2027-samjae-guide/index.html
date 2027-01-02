@@ -86,7 +86,20 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
   a { color: #000 !important; text-decoration: underline !important; }
   table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
 }
-  </style>
+  
+/* 2027-01-03 resp-table (360px 대응) */
+.table-wrap table.resp-table { min-width: 0; }
+@media (max-width: 640px) {
+  table.resp-table { display: block; width: 100%; min-width: 0; border-collapse: separate; font-size: 0.9rem; }
+  table.resp-table caption { display: block; width: 100%; }
+  table.resp-table thead { display: none; }
+  table.resp-table tbody { display: block; }
+  table.resp-table tr { display: block; border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: var(--surface); }
+  table.resp-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--border); padding: 8px 0; }
+  table.resp-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+}
+</style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "운세", "item": "https://notopened.com/fortune/"}, {"@type": "ListItem", "position": 3, "name": "2027년 정미년 삼재(三災) 띠 완벽 정리: 날삼재 뜻·주의사항·현실 대처법", "item": "https://notopened.com/fortune/guides/2027-samjae-guide/"}]}</script>
 </head>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
@@ -132,7 +145,7 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
       <h2 id="table-2027">2027년 삼재 띠 및 12년 전체 주기표</h2>
       <p>삼재는 12지지를 삼합(三合)으로 3개씩 묶은 4개 그룹이 9년 주기로 번갈아 3년씩 겪습니다.</p>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead>
             <tr>
               <th>해당 띠 그룹</th>
@@ -143,28 +156,28 @@ dl.faq dd { margin: 6px 0 0 0; color: #334155; }
           </thead>
           <tbody>
             <tr>
-              <td><strong>돼지띠 · 토끼띠 · 양띠 (해묘미)</strong></td>
-              <td>2025년 (을사)</td>
-              <td>2026년 (병오)</td>
-              <td><strong>2027년 (정미) &larr; 올해 해당</strong></td>
+              <td data-label="해당 띠 그룹"><strong>돼지띠 · 토끼띠 · 양띠 (해묘미)</strong></td>
+              <td data-label="들삼재 (1년차)">2025년 (을사)</td>
+              <td data-label="눌삼재 (2년차)">2026년 (병오)</td>
+              <td data-label="날삼재 (3년차)"><strong>2027년 (정미) &larr; 올해 해당</strong></td>
             </tr>
             <tr>
-              <td>범띠 · 말띠 · 개띠 (인오술)</td>
-              <td>2028년 (무신)</td>
-              <td>2029년 (기유)</td>
-              <td>2030년 (경술)</td>
+              <td data-label="해당 띠 그룹">범띠 · 말띠 · 개띠 (인오술)</td>
+              <td data-label="들삼재 (1년차)">2028년 (무신)</td>
+              <td data-label="눌삼재 (2년차)">2029년 (기유)</td>
+              <td data-label="날삼재 (3년차)">2030년 (경술)</td>
             </tr>
             <tr>
-              <td>뱀띠 · 닭띠 · 소띠 (사유축)</td>
-              <td>2031년 (신해)</td>
-              <td>2032년 (임자)</td>
-              <td>2033년 (계축)</td>
+              <td data-label="해당 띠 그룹">뱀띠 · 닭띠 · 소띠 (사유축)</td>
+              <td data-label="들삼재 (1년차)">2031년 (신해)</td>
+              <td data-label="눌삼재 (2년차)">2032년 (임자)</td>
+              <td data-label="날삼재 (3년차)">2033년 (계축)</td>
             </tr>
             <tr>
-              <td>원숭이띠 · 쥐띠 · 용띠 (신자진)</td>
-              <td>2034년 (갑인)</td>
-              <td>2035년 (을묘)</td>
-              <td>2036년 (병진)</td>
+              <td data-label="해당 띠 그룹">원숭이띠 · 쥐띠 · 용띠 (신자진)</td>
+              <td data-label="들삼재 (1년차)">2034년 (갑인)</td>
+              <td data-label="눌삼재 (2년차)">2035년 (을묘)</td>
+              <td data-label="날삼재 (3년차)">2036년 (병진)</td>
             </tr>
           </tbody>
         </table>

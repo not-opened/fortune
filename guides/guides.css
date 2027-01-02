@@ -120,3 +120,16 @@ footer.foot { font-size: .78rem; color: var(--muted); text-align: center; paddin
 .glance .glance-links a { font-weight: 700; }
 .glance .cta-row { margin-top: 12px; }
 @media (max-width: 380px) { .glance { padding: 14px 13px 16px; border-radius: 14px; } .glance li { font-size: .9rem; } }
+
+/* 2027-01-03 resp-table (360px 대응) */
+.table-scroll table.resp-table, .table-wrap table.resp-table { min-width: 0; }
+@media (max-width: 640px) {
+  table.resp-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  table.resp-table caption { display: block; width: 100%; }
+  table.resp-table thead { display: none; }
+  table.resp-table tbody { display: block; }
+  table.resp-table tr { display: block; border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: var(--card); }
+  table.resp-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--line); padding: 8px 0; }
+  table.resp-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+}

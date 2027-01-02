@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://notopened.com/fortune/og.png">
 <meta name="theme-color" content="#101928">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101928'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../guides/guides.css?v=3">
+<link rel="stylesheet" href="../guides/guides.css?v=4">
 <link rel="stylesheet" href="/fortune/trust-footer.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -173,6 +173,23 @@ html, body { overflow-x: hidden; }
   .lunar-page .entry-check { grid-column: 1 / -1; }
   .lunar-page .table-scroll { max-height: 360px; }
 }
+
+/* 2027-01-03 resp-table: 모바일 카드형 (<=640px) */
+.lunar-page table.lunar-table.resp-table { min-width: 0; }
+@media (max-width: 640px) {
+  .lunar-page .table-scroll { max-height: none; overflow: visible; }
+  .lunar-page table.lunar-table.resp-table { display: block; width: 100%; min-width: 0; border-collapse: separate; font-size: .88rem; }
+  .lunar-page table.lunar-table.resp-table caption { display: block; width: 100%; box-sizing: border-box; padding: 9px 10px; }
+  .lunar-page table.lunar-table.resp-table thead { display: none; }
+  .lunar-page table.lunar-table.resp-table tbody { display: block; }
+  .lunar-page table.lunar-table.resp-table tr { display: block; border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; padding: 6px 12px; background: #1a2438; }
+  .lunar-page table.lunar-table.resp-table tr:last-child { margin-bottom: 0; }
+  .lunar-page table.lunar-table.resp-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--line); padding: 8px 0; white-space: normal; text-align: left; }
+  .lunar-page table.lunar-table.resp-table tr > td:last-child { border-bottom: 0; }
+  .lunar-page table.lunar-table.resp-table td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 750; letter-spacing: .03em; color: var(--warm); margin-bottom: 2px; }
+  .lunar-page table.lunar-table.resp-table td.empty { border: 0; padding: 6px 2px; text-align: center; }
+  .lunar-page table.lunar-table.resp-table td.empty::before { display: none; }
+}
 </style>
 </head>
 <body>
@@ -263,9 +280,9 @@ html, body { overflow-x: hidden; }
 
 <section class="card" id="preview" aria-labelledby="preview-h">
   <h2 id="preview-h">2. 미리보기</h2>
-  <p>연도별 양력 날짜·요일·윤달 여부를 확인하세요. 표가 길면 이 상자 안에서 위아래·좌우로 스크롤할 수 있습니다.</p>
+  <p>연도별 양력 날짜·요일·윤달 여부를 확인하세요. 휴대폰에서는 한 줄이 카드로 보이고, 넓은 화면에서는 표가 길면 이 상자 안에서 위아래로 스크롤할 수 있습니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="변환 결과 표">
-    <table class="lunar-table">
+    <table class="lunar-table resp-table">
       <caption>음력 → 양력 변환 결과 (한국천문연구원 기준 음력 월초 데이터 2024~2049)</caption>
       <thead>
         <tr><th scope="col">기념일</th><th scope="col">음력</th><th scope="col">양력</th><th scope="col">요일</th><th scope="col">비고</th></tr>
@@ -843,19 +860,20 @@ html, body { overflow-x: hidden; }
         tr.setAttribute('data-kind', e.kind);
         if (e.past) { tr.className = 'is-past'; tr.setAttribute('data-past', '1'); }
         var tdTitle = document.createElement('td');
-        tdTitle.className = 'cell-title'; tdTitle.textContent = e.title; tr.appendChild(tdTitle);
+        tdTitle.className = 'cell-title'; tdTitle.setAttribute('data-label', '기념일'); tdTitle.textContent = e.title; tr.appendChild(tdTitle);
         var tdL = document.createElement('td');
+        tdL.setAttribute('data-label', '음력');
         tdL.textContent = e.lunarLabel;
         if (e.lunarBadge) {
           tdL.appendChild(document.createTextNode(' '));
           var b = document.createElement('span'); b.className = 'badge'; b.textContent = e.lunarBadge; tdL.appendChild(b);
         }
         tr.appendChild(tdL);
-        var tdS = document.createElement('td'); tdS.className = 'mono'; tdS.textContent = e.solar; tr.appendChild(tdS);
-        var tdD = document.createElement('td'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
+        var tdS = document.createElement('td'); tdS.className = 'mono'; tdS.setAttribute('data-label', '양력'); tdS.textContent = e.solar; tr.appendChild(tdS);
+        var tdD = document.createElement('td'); tdD.setAttribute('data-label', '요일'); tdD.textContent = DOW[e.dow]; tr.appendChild(tdD);
         var note = e.note || '';
         if (e.past) note = (note ? note + ' · ' : '') + '지남(.ics 제외)';
-        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.textContent = note || '—'; tr.appendChild(tdN);
+        var tdN = document.createElement('td'); tdN.className = 'cell-note'; tdN.setAttribute('data-label', '비고'); tdN.textContent = note || '—'; tr.appendChild(tdN);
         previewBody.appendChild(tr);
       });
     }
